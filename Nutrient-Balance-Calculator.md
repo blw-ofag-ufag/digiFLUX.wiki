@@ -1,1 +1,1 @@
-test
+The Nutrient Balance Calculator (NBC) aims to provide a backend calculation service for Farm Management Information Systems (FMIS). The service is intended to introduce a centrally maintained and Switzerland-wide standardised calculation methodology for the "SuisseBilanz" and to align the current calculation with the latest scientific findings
