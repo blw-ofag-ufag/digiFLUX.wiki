@@ -14,9 +14,10 @@ Within 30 minutes after creation, a shipment can be deleted by the provider (or 
 
 ## automatically update state of newly created shipment
 ![BPMN diagram of the process "automatically update state of newly created shipment"](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/aff15177d32062b95a81d54b2010141e90ff2d87/resources/automatically%20update%20state%20of%20newly%20created%20shipment.svg)
-
 If a newly created shipment isn't deleted within this 30 minutes time window, the digiFLUX backend system automatically sets the shipment state to, respectively, *sent* or *accepted*, depending on whether or not the recipient decided to auto-accept delivieries of the product type in question.
 
+## accept or reject shipment
+![BPMN diagram of the process "accept or reject shipment"](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/f4baf01b4bfc365c10e8d5149dc93fab8fbfa7e4/resources/accept%20or%20reject%20shipment.svg)
 If the recipient decided to accept or reject shipments manually, they can provide the appropriate feedback via the digiFLUX web application or via an API call. If the recipient chose the setting "accept manually with automated acceptance after 15 days" the system will change the state of transactions in the state *sent* to *accepted* after the deadline.
 
 Additionally on January 30th, the digiFLUX system automatically sets all transactions of the preceeding year, which are still in the state *sent* to *accepted*.
