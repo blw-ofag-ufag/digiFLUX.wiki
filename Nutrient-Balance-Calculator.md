@@ -24,6 +24,11 @@ A planning balance can be calculated with both calculation methods "Extended Bal
 
 While SuiBi corresponds to the calculation methodology, which is relevant to enforcement, ExBi corresponds to the full nutrient accumulation calculation, which is not relevant to enforcement. Thus ExBi methodology can only be used to calculate a planning balance. SuiBi methodology is simplyfied by fixing certain constants and using default input values.
 
+**Important:**
+
+This document does not define the mandatory SuiBi inputs which are specified by the Ordinance on direct payments. This document solely describes the functions of the NBCS, its API-endpoints and the required request body arrays, objects and fields which are necessary for the correct funtionality. 
+
+
 ## 2. Request Structure 
 
 ### 2.i. Request Main Structure
