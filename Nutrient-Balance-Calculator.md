@@ -65,8 +65,6 @@ The request is divided in nutrientCycle and additionalModules. While the objects
 ### 2.ii. `animalStock`
 The array `animalStock` inside `nutrientCycle ` is needed to percieve informaiton regarding general information of animal livestock, form of animal detention and feeding, and also provides the connecting point between `additionalModules `and `nutrientCycle`.
 
-#### test
-
 **JSON Object Structure**
 
 ```yaml
@@ -139,6 +137,9 @@ Objects and arrays are linked with their respective structure description
 | `durationSum`         |        number(id) | Total stay per animal category   PRIF type and year on the farm in days for all animal categories self   declared. |     yes           |     yes            |     none          |
 
 #### `formOfDetention`
+
+
+
 #### `feeding`
 
 # Difference between planning balance and control balance
