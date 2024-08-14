@@ -11,8 +11,20 @@ The functionalities of the NBCS are the following:
 7. Change status of saved control balance in digiFLUX-core
 8. View calculation results of saved control balance in digiFLUX-core
 
+# Main architectural properties of NBCS
+NBCS persists only of a backend layer. There is neither a frontend nor a database layer allowing FMIS to provide frontend solutions for customers. Subsequently NBCS does not store any calculation results. However, dontrol balances can be transmitted from NBCS to the digiFLUX-core service via API-endpoint, in order to be persisted. 
+
+
+
+# 1. Calculate a planning balance
+A planning balance can be calculated with both calculation methods "Extended Balance" and SuiBi. 
+
+## The difference between "Extended Balance" & SuiBi
+
+While SuiBi corresponds to the calculation methodology, which is relevant to enforcement, the "Extended Balance" corresponds to the full nutrient accumulation calculation, which is not relevant to enforcement. Thus "Extended Balance" methodology can only be used to calculate a planning balance. SuiBi methodology is simplyfied by fixing certain constants and using default input values.
+
 # Difference between planning balance and control balance
 
 There are two different endpoints for calculating a planning balance and a control balance. The calculation methodology is made up of nutrient production and a nutrient requirement calculation. The nutrient production is calculated from the animal excrement via the farmyard manure cascade according to the Agramon model, the supply and removal of manure and the nitrogen utilisation rate of the recycled, mineral and farmyard manure produced on the pasture or applied to the field. The nutrient requirement, which is calculated using the basic forage balance and information on the basic forage, arable and specialised areas, is compared with the amount produced.
 
-A distinction is also made between the "Extended Balance" and the SuiBi. The SuiBi corresponds to the calculation methodology, which is relevant to enforcement, while the "Extended Balance" corresponds to the full nutrient accumulation calculation, which is not relevant to enforcement. SuiBi is simplyfied by fixing certain constants and using default input values.  
+
