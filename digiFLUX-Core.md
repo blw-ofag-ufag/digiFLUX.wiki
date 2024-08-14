@@ -6,7 +6,7 @@ This section explains how shipments of plant protection products, etc. can be ad
 ## add a shipment
 ![BPMN diagram of the process "add shipmemt"](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/d77a094ea32a3a1fd0edd3fb045a827601e002f3/resources/add%20shipment.svg)
 A shipment can be added to digiFLUX via the web application, the file upload funcion or the API. It is given the initial state *created*.
-To add a shipment via the API, use XXXX.
+To add a shipment via the API, use XXXX (see below).
 
 ## delete a newly created shipment
 ![BPMN diagram of the process "delete shipmemt"](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/30a402a897d5a04b2b9605f144b5648b4ffb0e57/resources/delete%20shipment.svg)
@@ -20,5 +20,5 @@ If the recipient decided to accept or reject shipments manually, they can provid
 
 Additionally on January 30th, the digiFLUX system automatically sets all transactions of the preceeding year, which are still in the state *sent* to "accepted*.
 
-## The delivery-related API services
-### enter a delivery
+## The shipment-related API services
+### 
