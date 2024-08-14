@@ -68,10 +68,10 @@ The nutrient cycle shows the cycle of nutrients inside and outside a farm. With 
 |     `lifetimePerformance` |     object  |     Lifetime Performance   properties of `animalStock`. Object can be left empty if `animalStock` has no   specific Lifetime Performance measurement.                         |     no            |     no             |     none          |
 |     `farmManureTrading`   |     object  |     Manure and slurry trading   information Object can be left empty if business has no manure or slurry   trading.                                                           |     no            |     no             |     none          |
 
-Based on the number of animals present, their duration of stay on the farm including absences NBCS calculates for each `animalCategoryPRIF` the entirely excreted total nitrogen (NTOT) and the amount of soluble nitrogen (NLOS) as well as the nutrients phosphorus pentoxide (P2O5), potassium oxide (K2O5) and magnesium (MG). The input of emission modifying factors (EMF) for the correction of the calculated nitrogen and NH3 emissions are optional. The following objects in `nutrientCycle` have optional input fields correcting nutrients by EMF:
+Based on the number of animals present, their duration of stay on the farm including absences NBCS calculates for each `animalCategoryPRIF` the entirely excreted total nitrogen (NTOT) and the amount of soluble nitrogen (NLOS) as well as the nutrients phosphorus pentoxide (P2O5), potassium oxide (K2O5) and magnesium (MG). Ammonia Emission (NH3) is calculated based on the inputs of `nutrientCycle.animalStock.formOfDetention`, `nutrientCycle.storage` and `nutrientCycle.fieldSpreading` The input of emission modifying factors (EMF) for the correction of the calculated nitrogen and NH3 emissions are optional. The following objects in `nutrientCycle` have optional input fields correcting nutrients by EMF:
 
-* `nutrientCycle.animalStock.formOfDetention.stall`
-* `nutrientCycle.animalStock.feeding`
+* [`nutrientCycle.animalStock.formOfDetention.stall`](#nutrientCycleanimalStockformOfDetentionstall)
+* [`nutrientCycle.animalStock.feeding`](#nutrientCycleanimalStockfeeding)
 * `nutrientCycle.storage.manurePit`
 * `nutrientCycle.storage.slurryTank`
 * `nutrientCycle.fieldSpreading.slurry`
@@ -88,21 +88,14 @@ The array `animalStock` inside `nutrientCycle ` is needed to percieve informaito
                 "order": "string",
                 "animalCategoryPRIF": "id",
                 "livestockReportViaAnimalTracingOriginal": {
-                    }
-                },
                 "livestockReportedViaAnimalTracingFinal": {
-                    }
-                },
                 "selfReportedLivestock": {
-                },
                 "daysAbsent": 0,
                 "utilisation": "id",
                 "formOfDetention": {
-                },
                 "hasImpexDerivedExcretion": "boolean",
                 "hasLinearCorrectionDerivedExcretion": "boolean",
                 "feeding": {
-               }
             }
         ]
 ```
@@ -154,17 +147,23 @@ Objects and arrays are linked with their respective structure description
 
 ##### `nutrientCycle.animalStock.formOfDetention`
 
-|     name                                                        |     type    |     description                                                                                                                         |     ExBi required |     SuiBi required |     dependency                                          |
-|-----------------------------------------------------------------|-------------|-----------------------------------------------------------------------------------------------------------------------------------------|-------------------|--------------------|---------------------------------------------------------|
-| `hasGrazing`                                                    |     boolean | Set 'true' if   `animalCategoryPRIF` has grazing (freerange or stay on pasture)                                                         |     no            |     no             |     none                                                |
-| [`pasture`](#nutrientCycle.animalStock.formOfDetention.pasture) | object      | Object for quantitative input   for `animalCategoryPRIF` during pasture stay. Dependend on   `animalCategoryPRIF` if input allowed.     |     no            |     no             | `animalCategoryPRIF`                                    |
-| [`stall`](#nutrientCycle.animalStock.formOfDetention.stall)     | object      | Object housing input for   `animalCategoryPRIF`. Dependend on `hasGrazing` in combimation with   `animalCategoryPRIF` if input allowed. |     no            |     no             | `animalCategoryPRIF` in   combination with `hasGrazing` |
+|     name                                                     |     type    |     description                                                                                                                         |     ExBi required |     SuiBi required |     dependency                                          |
+|--------------------------------------------------------------|-------------|-----------------------------------------------------------------------------------------------------------------------------------------|-------------------|--------------------|---------------------------------------------------------|
+| `hasGrazing`                                                 |     boolean | Set 'true' if   `animalCategoryPRIF` has grazing (freerange or stay on pasture)                                                         |     no            |     no             |     none                                                |
+| [`pasture`](#nutrientCycleanimalStockformOfDetentionpasture) | object      | Object for quantitative input   for `animalCategoryPRIF` during pasture stay. Dependend on   `animalCategoryPRIF` if input allowed.     |     no            |     no             | `animalCategoryPRIF`                                    |
+| [`stall`](#nutrientCycleanimalStockformOfDetentionstall)     | object      | Object housing input for   `animalCategoryPRIF`. Dependend on `hasGrazing` in combimation with   `animalCategoryPRIF` if input allowed. |     no            |     no             | `animalCategoryPRIF` in   combination with `hasGrazing` |
 
 ##### `nutrientCycle.animalStock.formOfDetention.pasture`
 
+
+
 ##### `nutrientCycle.animalStock.formOfDetention.stall`
 
+The following objects in nutrientCycle have optional input fields correcting nutrients by EMF:
+
 ##### `nutrientCycle.animalStock.feeding`
+
+The following objects in nutrientCycle have optional input fields correcting nutrients by EMF:
 
 # Difference between Planning Balance and Control Balance
 
