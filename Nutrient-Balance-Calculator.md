@@ -11,7 +11,7 @@ The functionalities of the NBCS are the following:
 7. Change status of saved control balance in digiFLUX-core
 8. View calculation results of saved control balance in digiFLUX-core
 
-# Main architectural properties of NBCS
+# Main architectural properties
 NBCS persists only of a backend layer. There is neither a frontend nor a database layer allowing FMIS to provide frontend solutions for customers. Subsequently NBCS does not store any calculation results. However, dontrol balances can be transmitted from NBCS to the digiFLUX-core service via API-endpoint, in order to be persisted. 
 
 
