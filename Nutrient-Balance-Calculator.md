@@ -138,7 +138,15 @@ Objects and arrays are linked with their respective structure description
 
 #### `formOfDetention`
 
+|     name              |     type    |     description                                                                                                                         |     ExBi required |     SuiBi required |     dependency                                          |
+|-----------------------|-------------|-----------------------------------------------------------------------------------------------------------------------------------------|-------------------|--------------------|---------------------------------------------------------|
+| `hasGrazing`          |     boolean | Set 'true' if   `animalCategoryPRIF` has grazing (freerange or stay on pasture)                                                         |     no            |     no             |     none                                                |
+| [`pasture`](#pasture) | object      | Object for quantitative input   for `animalCategoryPRIF` during pasture stay. Dependend on   `animalCategoryPRIF` if input allowed.     |     no            |     no             | `animalCategoryPRIF`                                    |
+| [`stall`](#stall)     | object      | Object housing input for   `animalCategoryPRIF`. Dependend on `hasGrazing` in combimation with   `animalCategoryPRIF` if input allowed. |     no            |     no             | `animalCategoryPRIF` in   combination with `hasGrazing` |
 
+#### `pasture`
+
+#### `stall`
 
 #### `feeding`
 
