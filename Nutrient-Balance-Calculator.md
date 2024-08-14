@@ -87,7 +87,12 @@ The array object `animalStock` inside `nutrientCycle ` is needed to percieve inf
         ]
 ```
 
-
+| name               | type       | summary                   | description                                                                                                                                                                                                                                                                       | required | dependency |
+|--------------------|------------|---------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|------------|
+| order              | string     | order of the animal       | Helps to identify animal in result set. No limitations in terminology.                                                                                                                                                                                                            | no       | none       |
+| animalCategoryPRIF | number(id) | animal category PRIF type | PRIF-animal categories correspond to all listed animal categories according to the Suisse-Bilanz guidelines. The nutrient content in Ntot, P2O5, Mg and K2O per animal category is based on the PRIF. The proportion of NLOS according to the Agrammon technical parameter model. | yes      | none       |
+|                    |            |                           |                                                                                                                                                                                                                                                                                   |          |            |
+|                    |            |                           |                                                                                                                                                                                                                                                                                   |          |            |
 
 
 
