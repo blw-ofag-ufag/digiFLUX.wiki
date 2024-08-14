@@ -58,7 +58,7 @@ The main structure of a planning balance request depicts the calculation process
     }
 }
 ```
-The request is divided in nutrientCycle and additionalModules. While the objects of `nutrientCycle `calculate the main part of the Nutrient Cycle (NC), `additionalModules `can be used for an upstream "Import/Export Balance" (IMPEX) and Linear Correction (LC) calculation. IMPEX and LC results can subsequently used for `nutrientCycle `calculations, as described in the Chapter [here](#`animalStock`-(Animal-Livestock)).
+The request is divided in nutrientCycle and additionalModules. While the objects of `nutrientCycle `calculate the main part of the Nutrient Cycle (NC), `additionalModules `can be used for an upstream "Import/Export Balance" (IMPEX) and Linear Correction (LC) calculation. IMPEX and LC results can subsequently used for `nutrientCycle `calculations, as described in the Chapter [here](#animalStock-(Animal-Livestock)).
 
 ### `animalStock` (Animal Livestock)
 The array object `animalStock` inside `nutrientCycle ` is needed to percieve informaiton regarding general animal information, form of animal detention, feeding and also provides the connecting point between `additionalModules `and `nutrientCycle`.
