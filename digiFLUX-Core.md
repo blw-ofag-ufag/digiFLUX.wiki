@@ -3,8 +3,13 @@ This section explains how shipments of plant protection products, etc. can be ad
 ## Shipment state diagram
 ![Depiction of a shipments states](https://github.com/blw-ofag-ufag/digiFLUX/blob/main/resources/shipment%20state%20diagram%20with%20rejected%20substates.png)
 
-After creation, a shipment is in the state *created*. Within 30 minutes it can be deleted by the provider (or anyone else authorised to administer the same inventory, In this case the entry is physically deleted, i. e. removed from the digiFLUX data store.
+A shipment can be added to digiFLUX via the web application, the file upload funcion or the API. It is given the initial state *created*. Within 30 minutes after entry it can be deleted by the provider (or anyone else authorised to act on their behalf). In this case the entry is physically deleted, i. e. removed from the digiFLUX data store.
 
-If a newly created shipment isn't deleted within 30 minutes, the digiFLUX backend system automatically sets the shipment state to, respectively, *sent" or *accepted", depending on whether or not the recipient decided to auto-accept delivieries of the product type in question.
+If a newly created shipment isn't deleted within this 30 minutes time window, the digiFLUX backend system automatically sets the shipment state to, respectively, *sent" or *accepted", depending on whether or not the recipient decided to auto-accept delivieries of the product type in question.
 
-If the recipient decided to accept or reject shipments manually, they can do so.
+If the recipient decided to accept or reject shipments manually, they can provide the appropriate feedback via the digiFLUX web application or via an API call. If the recipient chose the setting "accept manually with automated acceptance after 15 days" the system will change the state of transactions in the state *sent" to "accepted" after the deadline.
+
+Additionally on January 30th, the digiFLUX system automatically sets all transactions of the preceeding year, which are still in the state "sent" to "accepted*.
+
+## The delivery-related API services
+### enter a delivery
