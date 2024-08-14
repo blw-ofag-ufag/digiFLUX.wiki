@@ -11,6 +11,7 @@ To add a shipment via the API, use XXXX (see below).
 
 ## delete a newly created shipment
 _provider process_
+
 ![BPMN diagram of the process *delete shipmemt*](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/30a402a897d5a04b2b9605f144b5648b4ffb0e57/resources/delete%20shipment.svg)
 Within 30 minutes after creation, a shipment can be deleted by the provider (or anyone else authorised to act on their behalf). In this case the entry is physically deleted, i. e. removed from the digiFLUX data store.
 
