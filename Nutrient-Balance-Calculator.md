@@ -237,7 +237,22 @@ Objects and arrays are linked with their respective structure description
 
 ##### `nutrientCycle.animalStock.formOfDetention.pasture`
 
+**Object Structure Description**
 
+|     name      |        type   |     description                                                                                                                                    |     ExBi required |     SuiBi required |     dependency      |
+|---------------|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------|-------------------|--------------------|---------------------|
+| `days`        | number(float) | Number of days per year spent on   pasture per `animalCategoryPRIF`. Cannot be empty, when hasGrazing is set   "true". Exceptions described below. |     no            |     no             |     `hasGrazing`    |
+| `hoursPerDay` | number(float) | Hours per day spent on pasture   per `animalCategoryPRIF`. Cannot be empty, when hasGrazing is set   "true". Exceptions described below.           | no                | no                 | `hasGrazing`        |
+
+**Exceptions for ExBi:**
+* For `animalCategoryPRIF` belonging to 'zoologicalAnimal' Pigs
+** If `hasGrazing`:true then `days` must be 365 and `hoursPerDay` must be 24
+* For `animalCategoryPRIF` belonging to 'zoologicalAnimal' Poultry
+** If `hasGrazing`:true then `days` and `hoursPerDay` must be empty, as values will be determinated automatically
+
+**Exceptions for SuiBi:**
+* For `animalCategoryPRIF` belonging to 'zoologicalAnimal' Pigs or Poultry
+** If `hasGrazing`:true then `days` and `hoursPerDay` must be empty, as values will be determinated automatically
 
 ##### `nutrientCycle.animalStock.formOfDetention.stall`
 
