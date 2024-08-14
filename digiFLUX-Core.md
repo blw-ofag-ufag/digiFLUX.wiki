@@ -27,6 +27,7 @@ If the recipient decided to accept or reject shipments manually, they can provid
 ## auto-accept overdue shipments on 30 January
 _system process_
 ![BPMN diagram of the process "accept or reject shipment"](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/3b946f916b7d6d8a604ec97e89f19e0895a89211/resources/auto-accept%20overdue%20shipments%20on%2030%20January.svg)
+
 On January 30th, the digiFLUX system automatically sets all transactions of the preceeding year, which are still in the state *sent* to *accepted*.
 
 ## The shipment-related API services
