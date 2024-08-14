@@ -22,7 +22,7 @@ A planning balance can be calculated with both calculation methods "Extended Bal
 
 ## 1. The Difference between ExBi & SuiBi
 
-While SuiBi corresponds to the calculation methodology, which is relevant to enforcement, ExBi corresponds to the full nutrient accumulation calculation, which is not relevant to enforcement. Thus ExBi methodology can only be used to calculate a planning balance. SuiBi methodology is simplyfied by fixing certain constants and using default input values.
+While SuiBi corresponds to the calculation methodology, which is relevant to enforcement, ExBi corresponds to the full nutrient accumulation calculation, which is not relevant to enforcement. Thus ExBi methodology can only be used to calculate a planning balance. SuiBi methodology is simplyfied by fixing certain constants and using default input values. The proof of SuiBi makes it possible to check whether parts of the requirements of the Proof of Ecological Performance (PEP) are fulfilled and thus whether the associated direct payments to the farms are released or not. 
 
 **Important:**
 
@@ -31,42 +31,32 @@ This document does not define the mandatory SuiBi inputs which are specified by 
 
 ## 2. Request Structure 
 
-The main structure of a planning balance request depicts the calculation process and can be divided into the following main objects:
+The main structure of a planning balance request depicts the calculation process and is divided into the following main objects:
 
-**Main JSON Structure**
+**Main JSON Object Structure**
 
 ```yaml
 {
     "nutrientCycle": {
         "animalStock": [{
-            }
-        ],
         "storage": {
-        },
         "fieldSpreading": {
-        },
         "lifetimePerformance": {
-        },
         "farmManureTrading": {
-        },
         "fodder": {
-        },
         "fieldCultivation": {
-        },
         "generateReport": "boolean"
     },
     "additionalModules": {
         "impex": [{
-            }
-        ],
         "linearCorrection": {
-        }
     }
 }
 ```
 The request is divided in `nutrientCycle` and `additionalModules`. While the objects of `nutrientCycle `calculate the main part of the Nutrient Cycle (NC), `additionalModules` can be used for an upstream "Import/Export Balance" (IMPEX) and Linear Correction (LC) calculation. IMPEX and LC results can subsequently used for `nutrientCycle` calculations, as described in the Chapter [`nutrientCycle.animalStock`](#nutrientCycleanimalStock).
 
 ### `nutrientCycle`
+The nutrient cycle shows the cycle of nutrients inside and outside a farm. With regard to the subsequent nutrient balance (ExBi & SuiBi), the number of nutrients produced and reused within the farm is analysed, taking numerous factors into account. Nutrients are generally balanced per farm. 
 
 **Object Structure Description**
 
@@ -77,6 +67,16 @@ The request is divided in `nutrientCycle` and `additionalModules`. While the obj
 |     `fieldSpreading`      |     object  |     Field spreading and   application of farm manure, recycling and mineral fertiliser properties.   Object can be left empty if business has no specific spreading measures. |     no            |     no             |     none          |
 |     `lifetimePerformance` |     object  |     Lifetime Performance   properties of `animalStock`. Object can be left empty if `animalStock` has no   specific Lifetime Performance measurement.                         |     no            |     no             |     none          |
 |     `farmManureTrading`   |     object  |     Manure and slurry trading   information Object can be left empty if business has no manure or slurry   trading.                                                           |     no            |     no             |     none          |
+
+Based on the number of animals present, their duration of stay on the farm including absences NBCS calculates for each `animalCategoryPRIF` the entirely excreted total nitrogen (NTOT) and the amount of soluble nitrogen (NLOS) as well as the nutrients phosphorus pentoxide (P2O5), potassium oxide (K2O5) and magnesium (MG). The input of emission modifying factors (EMF) for the correction of the calculated nitrogen and NH3 emissions are optional. The following objects in `nutrientCycle` have optional input fields correcting nutrients by EMF:
+
+* `nutrientCycle.animalStock.formOfDetention`
+* `nutrientCycle.animalStock.feeding`
+* `nutrientCycle.storage.manurePit`
+* `nutrientCycle.storage.slurryTank`
+* `nutrientCycle.fieldSpreading.slurry`
+* `nutrientCycle.fieldSpreading.manure`
+* `nutrientCycle.lifetimePerformance`
 
 #### `nutrientCycle.animalStock`
 The array `animalStock` inside `nutrientCycle ` is needed to percieve informaiton regarding general information of animal livestock, form of animal detention and feeding, and also provides the connecting point between `additionalModules `and `nutrientCycle`.
@@ -125,6 +125,7 @@ Objects and arrays are linked with their respective structure description
 | `hasLinearCorrectionDerivedExcretion`                                                     | boolean           | Has to be set "true"   when nutrient accumulation for animal is derived from `linearCorrection` in   additionalModules. Can only be set as true if same `animalCategoryPRIF` is   used for `linearCorrection` calculation.                                                                    | no                | no                 | `additionalModules.linearCorrection.balanceLowerBoun`                                        |
 | [`feeding`](#feeding)                                                                     | object            | Feeding information of   `animalCategoryPRIF`.                                                                                                                                                                                                                                                | no                | no                 | none                                                                                         |
 
+
 ##### `livestockReportViaAnimalTracingOriginal`
 
 **Object Structure Description**
@@ -134,7 +135,7 @@ Objects and arrays are linked with their respective structure description
 |     `quantity` |     number(float) |     Number of   `animalCategoryPRIF` relevant for the calculation of the NB according to   animal tracing.   |     yes           |     yes            |     none          |
 | `durationSum`  |        number(id) | Number of `animalCategoryPRIF`   in days relevant for the calculation of the NB according to animal tracing. |     yes           |     yes            |     none          |
 
-#### `livestockReportedViaAnimalTracingFinal`
+##### `livestockReportedViaAnimalTracingFinal`
 
 **Object Structure Description**
 
