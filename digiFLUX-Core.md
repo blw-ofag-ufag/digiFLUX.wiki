@@ -29,5 +29,14 @@ _system process_
 ![BPMN diagram of the process "accept or reject shipment"](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/3b946f916b7d6d8a604ec97e89f19e0895a89211/resources/auto-accept%20overdue%20shipments%20on%2030%20January.svg)  
 On January 30th, the digiFLUX system automatically sets all transactions of the preceeding year, which are still in the state *sent* to *accepted*.
 
+## get shipment set
+_provider process_  
+The system provides a list of shipments that match given search criteria.
+
+## get shipment set
+_provider process_  
+The system provides the details of a shipment specified by its ID.
+
+
 ## The shipment-related API services
 ### 
