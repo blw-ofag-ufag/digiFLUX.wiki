@@ -3,9 +3,16 @@ This section explains how shipments of plant protection products, etc. can be ad
 ## Shipment state diagram
 ![Depiction of a shipments states](https://github.com/blw-ofag-ufag/digiFLUX/blob/main/resources/shipment%20state%20diagram%20with%20rejected%20substates.png)
 
-## adding a shipment
+## add a shipment
 ![BPMN diagram of the process "add shipmemt"](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/d77a094ea32a3a1fd0edd3fb045a827601e002f3/resources/add%20shipment.svg)
-A shipment can be added to digiFLUX via the web application, the file upload funcion or the API. It is given the initial state *created*. Within 30 minutes after entry it can be deleted by the provider (or anyone else authorised to act on their behalf). In this case the entry is physically deleted, i. e. removed from the digiFLUX data store.
+A shipment can be added to digiFLUX via the web application, the file upload funcion or the API. It is given the initial state *created*.
+To add a shipment via the API, use XXXX.
+
+## delete a newly created shipment
+![BPMN diagram of the process "delete shipmemt"](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/30a402a897d5a04b2b9605f144b5648b4ffb0e57/resources/delete%20shipment.svg)
+Within 30 minutes after creation, a shipment can be deleted by the provider (or anyone else authorised to act on their behalf). In this case the entry is physically deleted, i. e. removed from the digiFLUX data store.
+
+
 
 If a newly created shipment isn't deleted within this 30 minutes time window, the digiFLUX backend system automatically sets the shipment state to, respectively, *sent" or *accepted", depending on whether or not the recipient decided to auto-accept delivieries of the product type in question.
 
