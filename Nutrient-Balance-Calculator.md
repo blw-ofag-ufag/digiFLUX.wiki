@@ -17,10 +17,10 @@ NBCS persists only of a backend layer. There is neither a frontend nor a databas
 
 
 
-# Calculate a planning balance
+# Calculate a Planning Balance
 A planning balance can be calculated with both calculation methods "Extended Balance" (ExBi) and SuiBi. 
 
-## 1. The difference between ExBi & SuiBi
+## 1. The Difference between ExBi & SuiBi
 
 While SuiBi corresponds to the calculation methodology, which is relevant to enforcement, ExBi corresponds to the full nutrient accumulation calculation, which is not relevant to enforcement. Thus ExBi methodology can only be used to calculate a planning balance. SuiBi methodology is simplyfied by fixing certain constants and using default input values.
 
@@ -150,7 +150,7 @@ Objects and arrays are linked with their respective structure description
 
 #### `feeding`
 
-# Difference between planning balance and control balance
+# Difference between Planning Balance and Control Balance
 
 There are two different endpoints for calculating a planning balance and a control balance. The calculation methodology is made up of nutrient production and a nutrient requirement calculation. The nutrient production is calculated from the animal excrement via the farmyard manure cascade according to the Agramon model, the supply and removal of manure and the nitrogen utilisation rate of the recycled, mineral and farmyard manure produced on the pasture or applied to the field. The nutrient requirement, which is calculated using the basic forage balance and information on the basic forage, arable and specialised areas, is compared with the amount produced.
 
