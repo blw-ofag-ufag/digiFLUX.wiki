@@ -60,13 +60,13 @@ The nutrient cycle shows the cycle of nutrients inside and outside a farm. With 
 
 **Object Structure Description**
 
-|     name                  |        type |     description                                                                                                                                                               |     ExBi required |     SuiBi required |     dependency    |
-|---------------------------|-------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------|--------------------|-------------------|
-|     `animalStock`         |     array   |     Animal livestock   properties. For each animal an object inside the array `animalStock` needs to   exist. Array can be left empty if business has no animal livestock.    |     no            |     no             |     none          |
-|     `storage`             |     object  |     Manure and slurry storage   properties Object can be left empty if business has no manure or slurry   storage.                                                            |     no            |     no             |     none          |
-|     `fieldSpreading`      |     object  |     Field spreading and   application of farm manure, recycling and mineral fertiliser properties.   Object can be left empty if business has no specific spreading measures. |     no            |     no             |     none          |
-|     `lifetimePerformance` |     object  |     Lifetime Performance   properties of `animalStock`. Object can be left empty if `animalStock` has no   specific Lifetime Performance measurement.                         |     no            |     no             |     none          |
-|     `farmManureTrading`   |     object  |     Manure and slurry trading   information Object can be left empty if business has no manure or slurry   trading.                                                           |     no            |     no             |     none          |
+|     name                                                       |        type |     description                                                                                                                                                               |     ExBi required |     SuiBi required |     dependency    |
+|----------------------------------------------------------------|-------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------|--------------------|-------------------|
+|     [`animalStock`](#nutrientCycleanimalStock)                 |     array   |     Animal livestock   properties. For each animal an object inside the array `animalStock` needs to   exist. Array can be left empty if business has no animal livestock.    |     no            |     no             |     none          |
+|     [`storage`](#nutrientCyclestorage)                         |     object  |     Manure and slurry storage   properties Object can be left empty if business has no manure or slurry   storage.                                                            |     no            |     no             |     none          |
+|     [`fieldSpreading`](#nutrientCyclefieldSpreading)           |     object  |     Field spreading and   application of farm manure, recycling and mineral fertiliser properties.   Object can be left empty if business has no specific spreading measures. |     no            |     no             |     none          |
+|     [`lifetimePerformance`](#nutrientCyclelifetimePerformance) |     object  |     Lifetime Performance   properties of `animalStock`. Object can be left empty if `animalStock` has no   specific Lifetime Performance measurement.                         |     no            |     no             |     none          |
+|     [`farmManureTrading`](#nutrientCyclefarmManureTrading)     |     object  |     Manure and slurry trading   information Object can be left empty if business has no manure or slurry   trading.                                                           |     no            |     no             |     none          |
 
 Based on the number of animals present, their duration of stay on the farm including absences NBCS calculates for each `animalCategoryPRIF` the entirely excreted total nitrogen (NTOT) and the amount of soluble nitrogen (NLOS) as well as the nutrients phosphorus pentoxide (P2O5), potassium oxide (K2O5) and magnesium (MG). Ammonia Emission (NH3) is calculated based on the inputs of `nutrientCycle.animalStock.formOfDetention`, `nutrientCycle.storage` and `nutrientCycle.fieldSpreading` The input of emission modifying factors (EMF) for the correction of the calculated nitrogen and NH3 emissions are optional. The following objects in `nutrientCycle` have optional input fields correcting nutrients by EMF:
 
@@ -146,6 +146,10 @@ Objects and arrays are linked with their respective structure description
 | `durationSum`         |        number(id) | Total stay per   `animalCategoryPRIF` and year on the farm in days for all animal categories   self declared. |     yes           |     yes            |     none          |
 
 ##### `nutrientCycle.animalStock.formOfDetention`
+
+**Object Structure Description**
+
+Objects and arrays are linked with their respective structure description
 
 |     name                                                     |     type    |     description                                                                                                                         |     ExBi required |     SuiBi required |     dependency                                          |
 |--------------------------------------------------------------|-------------|-----------------------------------------------------------------------------------------------------------------------------------------|-------------------|--------------------|---------------------------------------------------------|
