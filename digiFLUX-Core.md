@@ -12,7 +12,8 @@ To add a shipment via the API, use XXXX (see below).
 ![BPMN diagram of the process "delete shipmemt"](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/30a402a897d5a04b2b9605f144b5648b4ffb0e57/resources/delete%20shipment.svg)
 Within 30 minutes after creation, a shipment can be deleted by the provider (or anyone else authorised to act on their behalf). In this case the entry is physically deleted, i. e. removed from the digiFLUX data store.
 
-
+## automatically update state of newly created shipment
+![BPMN diagram of the process "automatically update state of newly created shipment"](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/aff15177d32062b95a81d54b2010141e90ff2d87/resources/automatically%20update%20state%20of%20newly%20created%20shipment.svg)
 
 If a newly created shipment isn't deleted within this 30 minutes time window, the digiFLUX backend system automatically sets the shipment state to, respectively, *sent" or *accepted", depending on whether or not the recipient decided to auto-accept delivieries of the product type in question.
 
