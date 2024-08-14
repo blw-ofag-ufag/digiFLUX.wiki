@@ -2,8 +2,8 @@ The Nutrient Balance Calculation Service (NBCS) aims to provide a backend calcul
 
 The different functionalities of the calculation service can be called up by the FMIS via specific Rest API endpoints. 
 The functionalities of the NBCS are the following:
-1. Calculate a planning balance ("Extended Balance" & SuiBi)
-2. Calculate a control balance ("Extended Balance" & SuiBi)
+1. Calculate a planning balance 
+2. Calculate a control balance 
 3. Retrieve master data for calculation input
 4. Retrieve digiFLUX-core data for calculation input
 5. Validate input data for calculation with transaction data from digiFLUX-core
@@ -18,11 +18,11 @@ NBCS persists only of a backend layer. There is neither a frontend nor a databas
 
 
 # 1. Calculate a planning balance
-A planning balance can be calculated with both calculation methods "Extended Balance" and SuiBi. 
+A planning balance can be calculated with both calculation methods "Extended Balance" (ExBi) and SuiBi. 
 
-## The difference between "Extended Balance" & SuiBi
+## The difference between ExBi & SuiBi
 
-While SuiBi corresponds to the calculation methodology, which is relevant to enforcement, the "Extended Balance" corresponds to the full nutrient accumulation calculation, which is not relevant to enforcement. Thus "Extended Balance" methodology can only be used to calculate a planning balance. SuiBi methodology is simplyfied by fixing certain constants and using default input values.
+While SuiBi corresponds to the calculation methodology, which is relevant to enforcement, ExBi corresponds to the full nutrient accumulation calculation, which is not relevant to enforcement. Thus ExBi methodology can only be used to calculate a planning balance. SuiBi methodology is simplyfied by fixing certain constants and using default input values.
 
 ## Request structure 
 
@@ -87,15 +87,12 @@ The array object `animalStock` inside `nutrientCycle ` is needed to percieve inf
         ]
 ```
 
-| name               | type       | summary                   | description                                                                                                                                                                                                                                                                       | required | dependency |
-|--------------------|------------|---------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|------------|
-| order              | string     | order of the animal       | Helps to identify animal in result set. No limitations in terminology.                                                                                                                                                                                                            | no       | none       |
-| animalCategoryPRIF | number(id) | animal category PRIF type | PRIF-animal categories correspond to all listed animal categories according to the Suisse-Bilanz guidelines. The nutrient content in Ntot, P2O5, Mg and K2O per animal category is based on the PRIF. The proportion of NLOS according to the Agrammon technical parameter model. | yes      | none       |
-|                    |            |                           |                                                                                                                                                                                                                                                                                   |          |            |
-|                    |            |                           |                                                                                                                                                                                                                                                                                   |          |            |
-
-
-
+| name               | type       | summary                   | description                                                                                                                                                                                                                                                                       | ExBi required | SuiBi required | dependency |
+|--------------------|------------|---------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|----------------|------------|
+| order              | string     | order of the animal       | Helps to identify animal in result set. No limitations in terminology.                                                                                                                                                                                                            | no            | no             | none       |
+| animalCategoryPRIF | number(id) | animal category PRIF type | PRIF-animal categories correspond to all listed animal categories according to the Suisse-Bilanz guidelines. The nutrient content in Ntot, P2O5, Mg and K2O per animal category is based on the PRIF. The proportion of NLOS according to the Agrammon technical parameter model. | yes           | yes            | none       |
+|                    |            |                           |                                                                                                                                                                                                                                                                                   |               |                |            |
+|                    |            |                           |                                                                                                                                                                                                                                                                                   |               |                |            |
 
 # Difference between planning balance and control balance
 
