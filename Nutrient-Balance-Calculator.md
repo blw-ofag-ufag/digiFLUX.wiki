@@ -17,19 +17,19 @@ NBCS persists only of a backend layer. There is neither a frontend nor a databas
 
 
 
-# 1. Calculate a planning balance
+# Calculate a planning balance
 A planning balance can be calculated with both calculation methods "Extended Balance" (ExBi) and SuiBi. 
 
-## The difference between ExBi & SuiBi
+## 1. The difference between ExBi & SuiBi
 
 While SuiBi corresponds to the calculation methodology, which is relevant to enforcement, ExBi corresponds to the full nutrient accumulation calculation, which is not relevant to enforcement. Thus ExBi methodology can only be used to calculate a planning balance. SuiBi methodology is simplyfied by fixing certain constants and using default input values.
 
-## Request Structure 
+## 2. Request Structure 
 
-### i. Request Main Structure
+### 2.i. Request Main Structure
 The main structure of a planning balance request depicts the calculation process and can be divided into the following main objects. 
 
-**a. Main JSON Structure**
+**Main JSON Structure**
 
 ```yaml
 {
@@ -62,12 +62,12 @@ The main structure of a planning balance request depicts the calculation process
 ```
 The request is divided in nutrientCycle and additionalModules. While the objects of `nutrientCycle `calculate the main part of the Nutrient Cycle (NC), `additionalModules `can be used for an upstream "Import/Export Balance" (IMPEX) and Linear Correction (LC) calculation. IMPEX and LC results can subsequently used for `nutrientCycle `calculations, as described in the Chapter [`animalStock`](#ii-animalStock).
 
-### ii. `animalStock`
+### 2.ii. `animalStock`
 The array object `animalStock` inside `nutrientCycle ` is needed to percieve informaiton regarding general information of animal livestock, form of animal detention and feeding, and also provides the connecting point between `additionalModules `and `nutrientCycle`.
 
 #### test
 
-**a. JSON Object Structure**
+**JSON Object Structure**
 
 ```yaml
         "animalStock": [{
@@ -92,7 +92,7 @@ The array object `animalStock` inside `nutrientCycle ` is needed to percieve inf
             }
         ]
 ```
-**b. Object Structure Description**
+**Object Structure Description**
 
 |     name                                      |     type          |     description                                                                                                                                                                                                                                                                               |     ExBi required |     SuiBi required |     dependency                                                                               |
 |-----------------------------------------------|-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------|--------------------|----------------------------------------------------------------------------------------------|
@@ -107,6 +107,12 @@ The array object `animalStock` inside `nutrientCycle ` is needed to percieve inf
 | `hasImpexDerivedExcretion`                    | boolean           | Has to be set "true"   when nutrient accumulation for animal is derived from `impex` in   `additionalModules`. Can only be set as true if same `animalCategoryPRIF` is   used for calculation of IMPEX `balanceLowerBound`                                                                    | no                | no                 | `additionalModules.impex.balanceLowerBound`                                                  |
 | `hasLinearCorrectionDerivedExcretion`         | boolean           | Has to be set "true"   when nutrient accumulation for animal is derived from `linearCorrection` in   additionalModules. Can only be set as true if same `animalCategoryPRIF` is   used for `linearCorrection` calculation.                                                                    | no                | no                 | `additionalModules.linearCorrection.balanceLowerBoun`                                        |
 | `feeding`                                     | object            | Feeding information of the   animal category PRIF type.                                                                                                                                                                                                                                       | no                | no                 | none                                                                                         |
+
+#### 2.ii.a `livestockReportViaAnimalTracingOriginal`
+#### 2.ii.b `livestockReportedViaAnimalTracingFinal`
+#### 2.ii.c `selfReportedLivestock`
+#### 2.ii.d `formOfDetention`
+#### 2.ii.d `feeding`
 
 # Difference between planning balance and control balance
 
