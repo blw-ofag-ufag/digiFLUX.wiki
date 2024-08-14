@@ -24,9 +24,9 @@ A planning balance can be calculated with both calculation methods "Extended Bal
 
 While SuiBi corresponds to the calculation methodology, which is relevant to enforcement, ExBi corresponds to the full nutrient accumulation calculation, which is not relevant to enforcement. Thus ExBi methodology can only be used to calculate a planning balance. SuiBi methodology is simplyfied by fixing certain constants and using default input values.
 
-## Request structure 
+## Request Structure 
 
-### Main request objects
+### i. Main Structure
 The main structure of a planning balance request depicts the calculation process and can be divided into the following main objects. 
 
 ```yaml
@@ -58,9 +58,9 @@ The main structure of a planning balance request depicts the calculation process
     }
 }
 ```
-The request is divided in nutrientCycle and additionalModules. While the objects of `nutrientCycle `calculate the main part of the Nutrient Cycle (NC), `additionalModules `can be used for an upstream "Import/Export Balance" (IMPEX) and Linear Correction (LC) calculation. IMPEX and LC results can subsequently used for `nutrientCycle `calculations, as described in the Chapter [`animalStock`](#animalStock).
+The request is divided in nutrientCycle and additionalModules. While the objects of `nutrientCycle `calculate the main part of the Nutrient Cycle (NC), `additionalModules `can be used for an upstream "Import/Export Balance" (IMPEX) and Linear Correction (LC) calculation. IMPEX and LC results can subsequently used for `nutrientCycle `calculations, as described in the Chapter [`animalStock`](#ii.-animalStock).
 
-### `animalStock`
+### ii. animalStock
 The array object `animalStock` inside `nutrientCycle ` is needed to percieve informaiton regarding general information of animal livestock, form of animal detention and feeding, and also provides the connecting point between `additionalModules `and `nutrientCycle`.
 
 ```yaml
