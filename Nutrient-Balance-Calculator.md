@@ -31,7 +31,6 @@ This document does not define the mandatory SuiBi inputs which are specified by 
 
 ## 2. Request Structure 
 
-### 2.i. Request Main Structure
 The main structure of a planning balance request depicts the calculation process and can be divided into the following main objects:
 
 **Main JSON Structure**
@@ -67,6 +66,8 @@ The main structure of a planning balance request depicts the calculation process
 ```
 The request is divided in `nutrientCycle` and `additionalModules`. While the objects of `nutrientCycle `calculate the main part of the Nutrient Cycle (NC), `additionalModules` can be used for an upstream "Import/Export Balance" (IMPEX) and Linear Correction (LC) calculation. IMPEX and LC results can subsequently used for `nutrientCycle` calculations, as described in the Chapter [`nutrientCycle.animalStock`](#nutrientCycleanimalStock).
 
+### `nutrientCycle`
+
 **Object Structure Description**
 
 |     name                  |        type |     description                                                                                                                                                               |     ExBi required |     SuiBi required |     dependency    |
@@ -77,7 +78,7 @@ The request is divided in `nutrientCycle` and `additionalModules`. While the obj
 |     `lifetimePerformance` |     object  |     Lifetime Performance   properties of `animalStock`. Object can be left empty if `animalStock` has no   specific Lifetime Performance measurement.                         |     no            |     no             |     none          |
 |     `farmManureTrading`   |     object  |     Manure and slurry trading   information Object can be left empty if business has no manure or slurry   trading.                                                           |     no            |     no             |     none          |
 
-### `nutrientCycle.animalStock`
+#### `nutrientCycle.animalStock`
 The array `animalStock` inside `nutrientCycle ` is needed to percieve informaiton regarding general information of animal livestock, form of animal detention and feeding, and also provides the connecting point between `additionalModules `and `nutrientCycle`.
 
 **JSON Object Structure**
@@ -124,7 +125,7 @@ Objects and arrays are linked with their respective structure description
 | `hasLinearCorrectionDerivedExcretion`                                                     | boolean           | Has to be set "true"   when nutrient accumulation for animal is derived from `linearCorrection` in   additionalModules. Can only be set as true if same `animalCategoryPRIF` is   used for `linearCorrection` calculation.                                                                    | no                | no                 | `additionalModules.linearCorrection.balanceLowerBoun`                                        |
 | [`feeding`](#feeding)                                                                     | object            | Feeding information of   `animalCategoryPRIF`.                                                                                                                                                                                                                                                | no                | no                 | none                                                                                         |
 
-#### `livestockReportViaAnimalTracingOriginal`
+##### `livestockReportViaAnimalTracingOriginal`
 
 **Object Structure Description**
 
@@ -142,7 +143,7 @@ Objects and arrays are linked with their respective structure description
 |     `quantity` |     number(float) |     Number of   `animalCategoryPRIF` relevant for the calculation of the NB according to   animal tracing and after cantonal correction.         |     yes           |     yes            |     none          |
 | `durationSum`  |     number(id)    | Number of   `animalCategoryPRIF`  in days relevant   for the calculation of the NB according to animal tracing and after cantonal   correction.  |     yes           |     yes            |     none          |
 
-#### `selfReportedLivestock`
+##### `selfReportedLivestock`
 
 **Object Structure Description**
 
@@ -151,7 +152,7 @@ Objects and arrays are linked with their respective structure description
 |     `averageQuantity` |     number(float) |     Total number of animals   per `animalCategoryPRIF` of all animal categories self declared.                |     yes           |     yes            |     none          |
 | `durationSum`         |        number(id) | Total stay per   `animalCategoryPRIF` and year on the farm in days for all animal categories   self declared. |     yes           |     yes            |     none          |
 
-#### `formOfDetention`
+##### `formOfDetention`
 
 |     name              |     type    |     description                                                                                                                         |     ExBi required |     SuiBi required |     dependency                                          |
 |-----------------------|-------------|-----------------------------------------------------------------------------------------------------------------------------------------|-------------------|--------------------|---------------------------------------------------------|
@@ -159,11 +160,11 @@ Objects and arrays are linked with their respective structure description
 | [`pasture`](#pasture) | object      | Object for quantitative input   for `animalCategoryPRIF` during pasture stay. Dependend on   `animalCategoryPRIF` if input allowed.     |     no            |     no             | `animalCategoryPRIF`                                    |
 | [`stall`](#stall)     | object      | Object housing input for   `animalCategoryPRIF`. Dependend on `hasGrazing` in combimation with   `animalCategoryPRIF` if input allowed. |     no            |     no             | `animalCategoryPRIF` in   combination with `hasGrazing` |
 
-#### `pasture`
+##### `pasture`
 
-#### `stall`
+##### `stall`
 
-#### `feeding`
+##### `feeding`
 
 # Difference between Planning Balance and Control Balance
 
