@@ -26,7 +26,8 @@ While SuiBi corresponds to the calculation methodology, which is relevant to enf
 
 ## Request structure 
 
-`{
+```yaml
+{
     "nutrientCycle": {
         "animalStock": [{
             }
@@ -52,7 +53,8 @@ While SuiBi corresponds to the calculation methodology, which is relevant to enf
         "linearCorrection": {
         }
     }
-}`
+}
+```
 
 The main structure of a planning balance request depicts the calculation process and can be divided into the following main objects.
 
