@@ -27,7 +27,7 @@ While SuiBi corresponds to the calculation methodology, which is relevant to enf
 ## 2. Request Structure 
 
 ### 2.i. Request Main Structure
-The main structure of a planning balance request depicts the calculation process and can be divided into the following main objects. 
+The main structure of a planning balance request depicts the calculation process and can be divided into the following main objects:
 
 **Main JSON Structure**
 
@@ -61,6 +61,16 @@ The main structure of a planning balance request depicts the calculation process
 }
 ```
 The request is divided in nutrientCycle and additionalModules. While the objects of `nutrientCycle `calculate the main part of the Nutrient Cycle (NC), `additionalModules `can be used for an upstream "Import/Export Balance" (IMPEX) and Linear Correction (LC) calculation. IMPEX and LC results can subsequently used for `nutrientCycle `calculations, as described in the Chapter [`animalStock`](#ii-animalStock).
+
+**Object Structure Description**
+
+|     name                  |        type |     description                                                                                                                                                               |     ExBi required |     SuiBi required |     dependency    |
+|---------------------------|-------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------|--------------------|-------------------|
+|     `animalStock`         |     array   |     Animal livestock   properties. For each animal an object inside the array `animalStock` needs to   exist. Array can be left empty if business has no animal livestock.    |     no            |     no             |     none          |
+|     `storage`             |     object  |     Manure and slurry storage   properties Object can be left empty if business has no manure or slurry   storage.                                                            |     no            |     no             |     none          |
+|     `fieldSpreading`      |     object  |     Field spreading and   application of farm manure, recycling and mineral fertiliser properties.   Object can be left empty if business has no specific spreading measures. |     no            |     no             |     none          |
+|     `lifetimePerformance` |     object  |     Lifetime Performance   properties of `animalStock`. Object can be left empty if `animalStock` has no   specific Lifetime Performance measurement.                         |     no            |     no             |     none          |
+|     `farmManureTrading`   |     object  |     Manure and slurry trading   information Object can be left empty if business has no manure or slurry   trading.                                                           |     no            |     no             |     none          |
 
 ### 2.ii. `animalStock`
 The array `animalStock` inside `nutrientCycle ` is needed to percieve informaiton regarding general information of animal livestock, form of animal detention and feeding, and also provides the connecting point between `additionalModules `and `nutrientCycle`.
