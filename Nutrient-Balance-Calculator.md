@@ -60,7 +60,7 @@ The main structure of a planning balance request depicts the calculation process
     }
 }
 ```
-The request is divided in nutrientCycle and additionalModules. While the objects of `nutrientCycle `calculate the main part of the Nutrient Cycle (NC), `additionalModules `can be used for an upstream "Import/Export Balance" (IMPEX) and Linear Correction (LC) calculation. IMPEX and LC results can subsequently used for `nutrientCycle `calculations, as described in the Chapter [`animalStock`](#ii-animalStock).
+The request is divided in `nutrientCycle` and `additionalModules`. While the objects of `nutrientCycle `calculate the main part of the Nutrient Cycle (NC), `additionalModules` can be used for an upstream "Import/Export Balance" (IMPEX) and Linear Correction (LC) calculation. IMPEX and LC results can subsequently used for `nutrientCycle` calculations, as described in the Chapter [`nutrientCycle.animalStock`](#nutrientCycleanimalStock).
 
 **Object Structure Description**
 
@@ -72,7 +72,7 @@ The request is divided in nutrientCycle and additionalModules. While the objects
 |     `lifetimePerformance` |     object  |     Lifetime Performance   properties of `animalStock`. Object can be left empty if `animalStock` has no   specific Lifetime Performance measurement.                         |     no            |     no             |     none          |
 |     `farmManureTrading`   |     object  |     Manure and slurry trading   information Object can be left empty if business has no manure or slurry   trading.                                                           |     no            |     no             |     none          |
 
-### 2.ii. `animalStock`
+### `nutrientCycle.animalStock`
 The array `animalStock` inside `nutrientCycle ` is needed to percieve informaiton regarding general information of animal livestock, form of animal detention and feeding, and also provides the connecting point between `additionalModules `and `nutrientCycle`.
 
 **JSON Object Structure**
