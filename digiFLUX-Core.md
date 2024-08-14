@@ -1,5 +1,5 @@
 # Shipments
-This section explains how shipments of plant protection products, etc. can be administered via the digiFLUX API.
+This section explains how shipments of plant protection products, etc. can be administered. API calls to add, update, delete, and search shipments are described in detail. 
 ## Shipment state diagram
 ![Depiction of a shipments states](https://github.com/blw-ofag-ufag/digiFLUX/blob/main/resources/shipment%20state%20diagram%20with%20rejected%20substates.png)
 
