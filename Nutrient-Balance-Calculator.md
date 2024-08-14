@@ -26,6 +26,9 @@ While SuiBi corresponds to the calculation methodology, which is relevant to enf
 
 ## Request structure 
 
+### Main request objects
+The main structure of a planning balance request depicts the calculation process and can be divided into the following main objects. 
+
 ```yaml
 {
     "nutrientCycle": {
@@ -55,8 +58,10 @@ While SuiBi corresponds to the calculation methodology, which is relevant to enf
     }
 }
 ```
+The request is divided in nutrientCycle and additionalModules. While the objects of nutrientCycle calculate the main part of the Nutrient Balance (NB), additionalModules can be used for an upstream "Import/Export Balance" (IMPEX) and Linear Correction (LC) calculation. IMPEX and LC results can subsequently used for nutrientCycle calculations, as described in animalStock.
 
-The main structure of a planning balance request depicts the calculation process and can be divided into the following main objects.
+
+
 
 
 
