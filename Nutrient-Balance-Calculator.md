@@ -16,12 +16,47 @@ NBCS persists only of a backend layer. There is neither a frontend nor a databas
 
 
 
+
 # 1. Calculate a planning balance
 A planning balance can be calculated with both calculation methods "Extended Balance" and SuiBi. 
 
 ## The difference between "Extended Balance" & SuiBi
 
 While SuiBi corresponds to the calculation methodology, which is relevant to enforcement, the "Extended Balance" corresponds to the full nutrient accumulation calculation, which is not relevant to enforcement. Thus "Extended Balance" methodology can only be used to calculate a planning balance. SuiBi methodology is simplyfied by fixing certain constants and using default input values.
+
+## Request structure 
+
+`{
+    "nutrientCycle": {
+        "animalStock": [{
+            }
+        ],
+        "storage": {
+        },
+        "fieldSpreading": {
+        },
+        "lifetimePerformance": {
+        },
+        "farmManureTrading": {
+        },
+        "fodder": {
+        },
+        "fieldCultivation": {
+        },
+        "generateReport": "boolean"
+    },
+    "additionalModules": {
+        "impex": [{
+            }
+        ],
+        "linearCorrection": {
+        }
+    }
+}`
+
+The main structure of a planning balance request depicts the calculation process and can be divided into the following main objects.
+
+
 
 # Difference between planning balance and control balance
 
