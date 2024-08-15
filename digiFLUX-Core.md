@@ -5,7 +5,7 @@ This section explains how shipments of plant protection products, etc. can be ad
 
 ## add a shipment
 _sender process_  
-![BPMN diagram of the process *add shipmemt*](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/d77a094ea32a3a1fd0edd3fb045a827601e002f3/resources/add%20shipment.svg)
+![BPMN diagram of the process *add shipmemt*](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/43faf590a3d3b37bfd29396a3b79251eccf4f0af/resources/add%20shipment.svg)
 A shipment can be added to digiFLUX via the web application, the file upload funcion or the API. It is given the initial state *created*.
 To add a shipment via the API, use XXXX (see below).
 
