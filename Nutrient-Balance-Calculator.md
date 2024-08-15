@@ -318,6 +318,46 @@ Objects and arrays are linked with their respective structure description
 
 ##### `nutrientCycle.animalStock.feeding`
 
+**Object Structure Description**
+
+| name                                                             | type          | description                                                                                                                     | ExBi     | SuiBi     | dependency           |
+|------------------------------------------------------------------|---------------|---------------------------------------------------------------------------------------------------------------------------------|----------|-----------|----------------------|
+| `fodderConsumption`                                              | number(float) | Consumed fodder in KG per   declared `animalCategoryPRIF` unit. Only allowed for specific   `animalCategoryPRIF`                | optional | optional  | `animalCategoryPRIF` |
+| `concentratedFeedstuffConsumption`                               | number(float) | Totally consumed concentraded   Feedstuff in KG per `animalCategoryPRIF`. Only allowed for specific   `animalCategoryPRIF`      | optional | optional  | `animalCategoryPRIF` |
+| [`winterFeeding`](#nutrientCycleanimalStockfeedingwinterFeeding) | object        | Information regarding feeding   hatibs during winter per `animalCategoryPRIF`. Only allowed for specific   `animalCategoryPRIF` | optional | forbidden | `animalCategoryPRIF` |
+| [`summerFeeding`](#nutrientCycleanimalStockfeedingsummerFeeding) | object        | Information regarding feeding   hatibs during summer per `animalCategoryPRIF`. Only allowed for specific   `animalCategoryPRIF` | optional | forbidden | `animalCategoryPRIF` |
+
+##### `nutrientCycle.animalStock.feeding.winterFeeding`
+
+| name                                                                                                    | type   | description                                                                                    | ExBi     | SuiBi     | dependency |
+|---------------------------------------------------------------------------------------------------------|--------|------------------------------------------------------------------------------------------------|----------|-----------|------------|
+| [`feedingRoutine`](#nutrientCycleanimalStockfeedingwinterFeedingfeedingRoutine)                         | array  | Information regarding product   type and amount of feedstuff per `animalCategoryPRIF`.         | optional | forbidden | none       |
+| [`dailyConcentratedFeedStuff`](#nutrientCycleanimalStockfeedingwinterFeedingdailyConcentratedFeedStuff) | object | Information regarding fed amount   of concentraded feedstuff per day per `animalCategoryPRIF`. | optional | forbidden | none       |
+
+##### `nutrientCycle.animalStock.feeding.summerFeeding`
+See [`winterFeeding`](#nutrientCycleanimalStockfeedingwinterFeeding)
+
+
+##### `nutrientCycle.animalStock.feeding.winterFeeding.feedingRoutine`
+
+| name                   | type          | description                                       | ExBi     | SuiBi     | dependency |
+|------------------------|---------------|---------------------------------------------------|----------|-----------|------------|
+| `feedstuffProductType` | string(code)  | Type of product fed to   `animalCategoryPRIF`.    | optional | forbidden | none       |
+| `quantityTotal`        | number(float) | Amount per product fed to   `animalCategoryPRIF`. | optional | forbidden | none       |
+
+##### `nutrientCycle.animalStock.feeding.summerFeeding.feedingRoutine`
+See [`feedingRoutine`](#nutrientCycleanimalStockfeedingwinterFeedingfeedingRoutine)
+
+##### `nutrientCycle.animalStock.feeding.winterFeeding.dailyConcentratedFeedStuff`
+| name                         | type          | description                                                              | ExBi     | SuiBi     | dependency |
+|------------------------------|---------------|--------------------------------------------------------------------------|----------|-----------|------------|
+| `dailyConcentratedFeedStuff` | number(float) | Fed amount of concentraded   feedstuff per day per `animalCategoryPRIF`. | optional | forbidden | none       |
+
+
+##### `nutrientCycle.animalStock.feeding.summerFeeding.feedingRoutine`
+See [`dailyConcentratedFeedStuff`](#nutrientCycleanimalStockfeedingwinterFeedingdailyConcentratedFeedStuff)
+
+
 The following objects in nutrientCycle have optional input fields correcting nutrients by EMF:
 
 # Difference between Planning Balance and Control Balance
