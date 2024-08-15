@@ -30,11 +30,12 @@ _system process_
 On January 30th, the digiFLUX system automatically sets all transactions of the preceeding year, which are still in the state *sent* to *accepted*.
 
 ## get shipment set
-_provider process_  
+_provider and recipient process_  
 The system provides a list of shipments that match given search criteria.
 
 ## get shipment set
-_provider process_  
+_provider and recipient process_  
+![](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/2d1e03032ed24302a8ad07fb34e7ee0591e5c4ea/resources/get%20shipment%20details.svg)
 The system provides the details of a shipment specified by its ID.
 
 
