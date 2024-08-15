@@ -47,6 +47,14 @@ This document does not define the mandatory SuiBi inputs which are specified by 
 
 ## 2. Request Structure 
 
+### General request logic
+Transmitted input fields determine not only the constants which are chosen for the NB calculation but also the methodology being used for different calculation steps. Several input fields are specific for `animalCategoryPRIF` and `stableSystem`. Depending on which `animalCategoryPRIF` and `stableSystem` are chosen, different constants are chosen and alternative calculation steps will be carried out. Errors do only appear, for fields where conditions for dependency are not met or fields which are forbidden. Fields which are methodolocially not relevant for a certain `animalCategoryPRIF` or a certain `stableSystem` are simply ignored by the NBCS-
+
+e.g. ExBi
+> For `stableSystem` of the `zoologicalAnimal` bovine an input for the field `stableManureRemovalFrequency` does technically make no sense, as `stableManureRemovalFrequency` is only methodologically relevant for `stableSystem` of the `zoologicalAnimal` poultry. No error occurs, the field is simply ignored.
+
+> For `stableSystem` of the `zoologicalAnimal` bovine `hasStableDeepLitter` and `hasStableManureAndSlurryProduction` are both set to true. Both fields are methodologically relevant for `stableSystem` of the `zoologicalAnimal` bovine but can not be both true as the calculation method does not allow it. An error occurs.
+
 The main structure of a planning balance request depicts the calculation process and is divided into the following main objects:
 
 **Main JSON Object Structure**
@@ -297,7 +305,16 @@ Objects and arrays are linked with their respective structure description
 | `yardDays`                           | number(float) | Access time in days per year to   the exercise yard. Mandatory when `hasYard` is set "true" otherwise   not permitted.                                                                                                            | conditional | conditional | `stableSystem` `hasYard` |
 | `yardHoursPerDay`                    | number(float) | Access time in hours per day to   the exercise yard. Only permitted for certain `stableSystem` and when   `hasYard` is set "true".                                                                                                | conditional | forbidden   | `stableSystem` `hasYard` |
 
-The following objects in nutrientCycle have optional input fields correcting nutrients by EMF:
+**Exceptions for SuiBi:**
+
+`hasStableDeepLitter`
+* For `stableSystem` belonging to `zoologicalAnimal` Pigs:
+> * `hasStableDeepLitter` set to "true" is not allowed
+
+`stableAirPurification`
+* For stableSystem` belonging to 'zoologicalAnimal' Pigs or Poultry:
+> * Input for `stableAirPurification` is mandatory
+
 
 ##### `nutrientCycle.animalStock.feeding`
 
