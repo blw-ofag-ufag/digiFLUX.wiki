@@ -4,15 +4,15 @@ This section explains how shipments of plant protection products, etc. can be ad
 ![Depiction of a shipments states](https://github.com/blw-ofag-ufag/digiFLUX/blob/main/resources/shipment%20state%20diagram%20with%20rejected%20substates.png)
 
 ## add a shipment
-_provider process_  
+_sender process_  
 ![BPMN diagram of the process *add shipmemt*](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/d77a094ea32a3a1fd0edd3fb045a827601e002f3/resources/add%20shipment.svg)
 A shipment can be added to digiFLUX via the web application, the file upload funcion or the API. It is given the initial state *created*.
 To add a shipment via the API, use XXXX (see below).
 
 ## delete a newly created shipment
-_provider process_  
+_sender process_  
 ![BPMN diagram of the process *delete shipmemt*](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/30a402a897d5a04b2b9605f144b5648b4ffb0e57/resources/delete%20shipment.svg)
-Within 30 minutes after creation, a shipment can be deleted by the provider (or anyone else authorised to act on their behalf). In this case the entry is physically deleted, i. e. removed from the digiFLUX data store.
+Within 30 minutes after creation, a shipment can be deleted by the sender (or anyone else authorised to act on their behalf). In this case the entry is physically deleted, i. e. removed from the digiFLUX data store.
 
 ## automatically update state of newly created shipment
 _system process_  
@@ -30,11 +30,11 @@ _system process_
 On January 30th, the digiFLUX system automatically sets all transactions of the preceeding year, which are still in the state *sent* to *accepted*.
 
 ## get shipment set
-_provider and recipient process_  
+_sender and recipient process_  
 The system provides a list of shipments that match given search criteria.
 
 ## get shipment set
-_provider and recipient process_  
+_sender and recipient process_  
 ![](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/2d1e03032ed24302a8ad07fb34e7ee0591e5c4ea/resources/get%20shipment%20details.svg)
 The system provides the details of a shipment specified by its ID.
 
