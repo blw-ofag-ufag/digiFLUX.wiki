@@ -260,6 +260,7 @@ Objects and arrays are linked with their respective structure description
 | [`stall`](#nutrientCycleanimalStockformOfDetentionstall)     | object  | Object housing input for   `animalCategoryPRIF`. Dependend on `hasGrazing` in combimation with   `animalCategoryPRIF` if input allowed. | optional      | optional       | `animalCategoryPRIF` in   combination with `hasGrazing` |
 
 **Exceptions for ExBi and Suibi:**
+`stall`
 * For `animalCategoryPRIF` belonging to `zoologicalAnimal` Pigs with `hasGrazin` is set "true":
 > * Object `stall` must be empty.
 
@@ -273,12 +274,14 @@ Objects and arrays are linked with their respective structure description
 | `hoursPerDay` | number(float) | Hours per day spent on pasture   per `animalCategoryPRIF`. Cannot be empty, when hasGrazing is set   "true". Exceptions described below.           | conditional | conditional | `hasGrazing` `animalCategoryPRIF` |
 
 **Exceptions for ExBi:**
+`days` & `hoursPerDay`
 * For `animalCategoryPRIF` belonging to `zoologicalAnimal` Pigs:
 > * If `hasGrazing`:true then `days` must be 365 and `hoursPerDay` must be 24
 * For `animalCategoryPRIF` belonging to `zoologicalAnimal` Poultry:
 > * If `hasGrazing`:true then `days` and `hoursPerDay` must be empty, as values will be determinated automatically
 
 **Exceptions for SuiBi:**
+`hoursPerDay`
 * For `animalCategoryPRIF` belonging to 'zoologicalAnimal' Pigs or Poultry:
 > * If `hasGrazing`:true then `days` and `hoursPerDay` must be empty, as values will be determinated automatically
 
@@ -312,7 +315,7 @@ Objects and arrays are linked with their respective structure description
 > * `hasStableDeepLitter` set to "true" is not allowed
 
 `stableAirPurification`
-* For stableSystem` belonging to 'zoologicalAnimal' Pigs or Poultry:
+* For `stableSystem` belonging to `zoologicalAnimal` Pigs or Poultry:
 > * Input for `stableAirPurification` is mandatory
 
 
