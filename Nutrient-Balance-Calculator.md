@@ -17,7 +17,15 @@ The functionalities of the NBCS are the following:
 
 ## Terminology of Explanations
 
+**Terminology for Object Structure Description**
 
+| term        | meaning                                                                                                   |
+|-------------|-----------------------------------------------------------------------------------------------------------|
+| mandatory   | Input is mandatory if object body is not empty. If input is not given an   error is generated.            |
+| optional    | Input is optional if object body is not empty. If input is not given no   error is generated.             |
+| forbidden   | Input is not allowed and will generate error if declared.                                                 |
+| conditional | In certain conditions input is mandatory or forbidden. If conditions are   not met an error is generated. |
+| dependency  | Input possibility depends on input of other items.  If conditions are not met an error is   generated.    |
 
 # Main architectural properties
 NBCS persists only of a backend layer. There is neither a frontend nor a database layer allowing FMIS to provide frontend solutions for customers. Subsequently NBCS does not store any calculation results. However, dontrol balances can be transmitted from NBCS to the digiFLUX-core service via API-endpoint, in order to be persisted. 
@@ -243,6 +251,10 @@ Objects and arrays are linked with their respective structure description
 | [`pasture`](#nutrientCycleanimalStockformOfDetentionpasture) | object  | Object for quantitative input   for `animalCategoryPRIF` during pasture stay. Dependend on   `animalCategoryPRIF` if input allowed.     | optional      | optional       | `animalCategoryPRIF`                                    |
 | [`stall`](#nutrientCycleanimalStockformOfDetentionstall)     | object  | Object housing input for   `animalCategoryPRIF`. Dependend on `hasGrazing` in combimation with   `animalCategoryPRIF` if input allowed. | optional      | optional       | `animalCategoryPRIF` in   combination with `hasGrazing` |
 
+**Exceptions for ExBi and Suibi:**
+* For `animalCategoryPRIF` belonging to `zoologicalAnimal` Pigs with `hasGrazin` is set "true":
+> * Object `stall` must be empty.
+
 ##### `nutrientCycle.animalStock.formOfDetention.pasture`
 
 **Object Structure Description**
@@ -253,16 +265,37 @@ Objects and arrays are linked with their respective structure description
 | `hoursPerDay` | number(float) | Hours per day spent on pasture   per `animalCategoryPRIF`. Cannot be empty, when hasGrazing is set   "true". Exceptions described below.           | conditional | conditional | `hasGrazing` `animalCategoryPRIF` |
 
 **Exceptions for ExBi:**
-* For `animalCategoryPRIF` belonging to `zoologicalAnimal` Pigs
+* For `animalCategoryPRIF` belonging to `zoologicalAnimal` Pigs:
 > * If `hasGrazing`:true then `days` must be 365 and `hoursPerDay` must be 24
-* For `animalCategoryPRIF` belonging to `zoologicalAnimal` Poultry
+* For `animalCategoryPRIF` belonging to `zoologicalAnimal` Poultry:
 > * If `hasGrazing`:true then `days` and `hoursPerDay` must be empty, as values will be determinated automatically
 
 **Exceptions for SuiBi:**
-* For `animalCategoryPRIF` belonging to 'zoologicalAnimal' Pigs or Poultry
-** If `hasGrazing`:true then `days` and `hoursPerDay` must be empty, as values will be determinated automatically
+* For `animalCategoryPRIF` belonging to 'zoologicalAnimal' Pigs or Poultry:
+> * If `hasGrazing`:true then `days` and `hoursPerDay` must be empty, as values will be determinated automatically
 
 ##### `nutrientCycle.animalStock.formOfDetention.stall`
+
+**Object Structure Description**
+
+| name                                 | type          | description                                                                                                                                                                                                                       | ExBi        | SuiBi       | dependency               |
+|--------------------------------------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|-------------|--------------------------|
+| `stableSystem`                       | string(code)  | The housing system determing the   emission factor in the barn. Housing system must be permitted for the   `animalCategoryPRIF`.                                                                                                  | mandatory   | mandatory   | `animalCategoryPRIF`     |
+| `stableCapacity`                     | number(float) | Maximum number of animal places   in `stableSystem`. The number of animal places in `stableSystem` is greater   than the stock if, for example, additional animal places are available of a   future expansion of `stableSystem`. | mandatory   | forbidden   | none                     |
+| `stableVentilationType`              | string(code)  | NH3-Emission-modifying air   ventilation for `stableSystem`. Only permitted for certain `stableSystem`.                                                                                                                           | optional    | forbidden   | `stableSystem`           |
+| `stableAirPurification`              | string(code)  | NH3-Emission-modifying exhaust   air purifiers for `stableSystem`. Only permitted for certain `stableSystem`.                                                                                                                     | optional    | conditional | `stableSystem`           |
+| `hasStableDeepLitter`                | boolean       | If `stableSystem` has spreaded   straw or sawdust material in indoor booths. Only permitted for certain   `stableSystem`.                                                                                                         | optional    | optional    | `stableSystem`           |
+| `hasStableManureBeltDrying`          | boolean       | If `stableSystem` has manure   drying system where manure falls down on the underlying belt. Only permitted   for certain `stableSystem`.                                                                                         | optional    | optional    | `stableSystem`           |
+| `stableManureRemovalFrequency`       | string(code)  | NH3-Emission-modifying manure   removal intervals for `stableSystem`. Only permitted for certain   `stableSystem`.                                                                                                                | optional    | forbidden   | `stableSystem`           |
+| `stableWaterSupply`                  | string(code)  | NH3-Emission-modifying watering   system for `stableSystem`. Only permitted for certain `stableSystem`.                                                                                                                           | optional    | forbidden   | `stableSystem`           |
+| `hasStableManureAndSlurryProduction` | boolean       | If `stableSystem` produces both,   slurry and manure. Only permitted for certain `stableSystem`.                                                                                                                                  | optional    | optional    | `stableSystem`           |
+| `hasStableFeedingStationElevated`    | boolean       | If `stableSystem has   NH3-Emission-modifying feeding level increased to the walkway. Only permitted   for certain `stableSystem`.                                                                                                | optional    | forbidden   | `stableSystem`           |
+| `hasStableFeedingStationElevated`    | boolean       | If `stableSystem has   NH3-Emission-modifying feeding level increased to the walkway. Only permitted   for certain `stableSystem`.                                                                                                | optional    | forbidden   | `stableSystem`           |
+| `hasStableFloorSlopedUrineDrainage`  | boolean       | If `stableSystem has   NH3-Emission-modifying cross slope and urine drainage. Only permitted for   certain `stableSystem`.                                                                                                        | optional    | forbidden   | `stableSystem`           |
+| `hasYard`                            | boolean       | If `stableSystem has exercise   yard. Only permitted for certain `stableSystem`.                                                                                                                                                  | optional    | forbidden   | `stableSystem`           |
+| `yardFeeding`                        | string(code)  | Type of forage feeding in the   exercise yard. Only permitted for certain `stableSystem` and when `hasYard`   is set "true".                                                                                                      | conditional | forbidden   | `stableSystem` `hasYard` |
+| `yardDays`                           | number(float) | Access time in days per year to   the exercise yard. Mandatory when `hasYard` is set "true" otherwise   not permitted.                                                                                                            | conditional | conditional | `stableSystem` `hasYard` |
+| `yardHoursPerDay`                    | number(float) | Access time in hours per day to   the exercise yard. Only permitted for certain `stableSystem` and when   `hasYard` is set "true".                                                                                                | conditional | forbidden   | `stableSystem` `hasYard` |
 
 The following objects in nutrientCycle have optional input fields correcting nutrients by EMF:
 
