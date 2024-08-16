@@ -48,6 +48,7 @@ This document does not define the mandatory SuiBi inputs which are specified by 
 ## 2. Request Structure 
 
 **General request logic**
+
 Transmitted input fields determine not only the constants which are chosen for the NB calculation but also the methodology being used for different calculation steps. Several input fields are specific for `animalCategoryPRIF` and `stableSystem`. Depending on which `animalCategoryPRIF` and `stableSystem` are chosen, different constants are chosen and alternative calculation steps will be carried out. Errors do only appear, for fields where conditions for dependency are not met or fields which are forbidden. Fields which are methodolocially not relevant for a certain `animalCategoryPRIF` or a certain `stableSystem` are simply ignored by the NBCS-
 
 e.g. ExBi
@@ -56,6 +57,7 @@ e.g. ExBi
 > For `stableSystem` of the `zoologicalAnimal` bovine `hasStableDeepLitter` and `hasStableManureAndSlurryProduction` are both set to true. Both fields are methodologically relevant for `stableSystem` of the `zoologicalAnimal` bovine but can not be both true as the calculation method does not allow it. <u>An error occurs.</u>
 
 **Master Data for Input**
+
 Request input types string(code) and number(id) correspond to a defined selection of master data. Every input possibility for master data can be requested from the NBCS by GET-Request.
 
 **Main JSON Object Structure**
