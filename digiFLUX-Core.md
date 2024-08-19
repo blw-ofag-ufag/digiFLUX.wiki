@@ -41,8 +41,87 @@ The system provides the details of a shipment specified by its ID.
 
 
 ## The sender-related API services
-As a sender you have two services to obtain shipment 
 ### add a shipment
+> /digiflux/core/transactions/v1/shipments
+
+Example
+
+> {
+>   "id": {
+>     "id": "string",
+>     "sourceSystemId": "string"
+>   },
+>   "alternateId": {
+>     "id": "string",
+>     "sourceSystemId": "string"
+>   },
+>   "product": {
+>     "id": "string",
+>     "sourceSystemId": "string"
+>   },
+>   "productFamily": "string",
+>   "productCategoryCode": "string",
+>   "productCategoryDe": "string",
+>   "productCategoryFr": "string",
+>   "productCategoryIt": "string",
+>   "productCategoryEn": "string",
+>   "shippedFromStock": {
+>     "id": "string",
+>     "sourceSystemId": "string"
+>   },
+>   "shippedToStock": {
+>     "id": "string",
+>     "sourceSystemId": "string"
+>   },
+>   "quantity": {
+>     "value": 0,
+>     "unit": "kg"
+>   },
+>   "shipmentDate": "2022-03-10",
+>   "productShipmentStatus": {
+>     "id": "string",
+>     "sourceSystemId": "string"
+>   },
+>   "comment": "string",
+>   "rejectionReason": "string",
+>   "lastModifiedAt": "2022-03-10",
+>   "backupToAddress": {
+>     "name": "string",
+>     "givenName": "string",
+>     "zip": "string",
+>     "city": "string",
+>     "canton": "AG",
+>     "email": "string",
+>     "dateOfBirth": "2022-03-10",
+>     "phone": "string"
+>   },
+>   "shippedFromAddress": {
+>     "companyName": "string",
+>     "firstName": "string",
+>     "lastName": "string",
+>     "street": "string",
+>     "streetNumber": "string",
+>     "postalCode": "string",
+>     "city": "string",
+>     "canton": "AG",
+>     "country": "AD",
+>     "phoneNumber": "string",
+>     "email": "string"
+>   },
+>   "shippedToAddress": {
+>     "companyName": "string",
+>     "firstName": "string",
+>     "lastName": "string",
+>     "street": "string",
+>     "streetNumber": "string",
+>     "postalCode": "string",
+>     "city": "string",
+>     "canton": "AG",
+>     "country": "AD",
+>     "phoneNumber": "string",
+>     "email": "string"
+>   }
+> }
 
 
 Note: to determine a recipient's BUR number, you can consult the [Business and Enterprise Register](https://www.bfs.admin.ch/bfs/en/home/registers/enterprise-register/business-enterprise-register.html) provided by the Federal Statistical Office. You can apply to use their API to submit queries or obtain data in xml format. For details see the [BURWeb page](https://www.bfs.admin.ch/bfs/de/home/register/unternehmensregister/betriebs-unternehmensregister/burweb.html#1561454613).
