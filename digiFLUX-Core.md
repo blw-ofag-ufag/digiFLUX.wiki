@@ -1,10 +1,5 @@
 # Shipments
-This section explains how shipments of plant protection products, etc. can be administered. The state diagram and the list of business processes cover the whole life cycle of shipment, i. e. from creation by the sender to acceptance or rejection by the recipient. Four processes are relevant to senders:
-* add a shipment
-* delete a shipment
-* get shipment set
-* get shipment details.
-The API services supporting these processes are described in more detail below.
+This section explains how shipments of plant protection products, etc. can be administered. The state diagram and the list of business processes cover the whole life cycle of shipment, i. e. from creation by the sender to acceptance or rejection by the recipient. Four processes are relevant to senders: _add a shipment_, _delete a shipment_, _get shipment set_, and _get shipment details_. The API services supporting these processes are described in more detail below.
 
 ## Shipment state diagram
 ![Depiction of a shipments states](https://github.com/blw-ofag-ufag/digiFLUX/blob/main/resources/shipment%20state%20diagram%20with%20rejected%20substates.png)
@@ -49,6 +44,8 @@ The system provides the details of a shipment specified by its ID.
 As a sender you have two services to obtain shipment 
 ### add a shipment
 
+
 Note: to determine a recipient's BUR number, you can consult the [Business and Enterprise Register](https://www.bfs.admin.ch/bfs/en/home/registers/enterprise-register/business-enterprise-register.html) provided by the Federal Statistical Office. You can apply to use their API to submit queries or obtain data in xml format. For details see the [BURWeb page](https://www.bfs.admin.ch/bfs/de/home/register/unternehmensregister/betriebs-unternehmensregister/burweb.html#1561454613).
 
 ### delete a shipment
+
