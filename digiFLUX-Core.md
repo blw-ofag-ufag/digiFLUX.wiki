@@ -1,5 +1,10 @@
 # Shipments
-This section explains how shipments of plant protection products, etc. can be administered. API calls to add, update, delete, and search shipments are described in detail. 
+This section explains how shipments of plant protection products, etc. can be administered. API calls to add, update, delete, and search shipments are described in detail. The state diagram and the list of services cover the whole life cycle of shipment, i. e. from creation by the sender to acceptance or rejection by the recipient. Four services are relevant to senders:
+* add a shipment
+* delete a shipment
+* get shipment set
+* get shipment details. They are described in more detail below.
+
 ## Shipment state diagram
 ![Depiction of a shipments states](https://github.com/blw-ofag-ufag/digiFLUX/blob/main/resources/shipment%20state%20diagram%20with%20rejected%20substates.png)
 
@@ -33,13 +38,16 @@ On January 30th, the digiFLUX system automatically sets all transactions of the 
 _sender and recipient process_  
 The system provides a list of shipments that match given search criteria.
 
-## get shipment set
+## get shipment details
 _sender and recipient process_  
 ![](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/2d1e03032ed24302a8ad07fb34e7ee0591e5c4ea/resources/get%20shipment%20details.svg)
 The system provides the details of a shipment specified by its ID.
 
 
-## The shipment-related API services
+## The sender-related API services
+As a sender you have two services to obtain shipment 
 ### add a shipment
 
 Note: to determine a recipient's BUR number, you can consult the [Business and Enterprise Register](https://www.bfs.admin.ch/bfs/en/home/registers/enterprise-register/business-enterprise-register.html) provided by the Federal Statistical Office. You can apply to use their API to submit queries or obtain data in xml format. For details see the [BURWeb page](https://www.bfs.admin.ch/bfs/de/home/register/unternehmensregister/betriebs-unternehmensregister/burweb.html#1561454613).
+
+### delete a shipment
