@@ -17,7 +17,7 @@ The functionalities of the NBCS are the following:
 
 ## Terminology of Explanations
 
-**Terminology for Object Structure Description**
+**Terminology for Input Description**
 
 | term        | meaning                                                                                                   |
 |-------------|-----------------------------------------------------------------------------------------------------------|
