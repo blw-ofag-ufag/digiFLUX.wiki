@@ -115,7 +115,7 @@ The array `animalStock` inside `nutrientCycle ` is needed to percieve informaito
 ```yaml
         "animalStock": [{
                 "order": "string",
-                "animalCategoryPRIF": "id",
+                "animalCategoryPRIF": 0,
                 "livestockReportViaAnimalTracingOriginal": {
                     "quantityTotal": 0,
                     "surveyFarmDetails": {
@@ -135,42 +135,42 @@ The array `animalStock` inside `nutrientCycle ` is needed to percieve informaito
                     "durationSum": 0
                 },
                 "daysAbsent": 0,
-                "utilisation": "id",
+                "utilisation": 0,
                 "formOfDetention": {
-                    "hasGrazing": "boolean",
+                    "hasGrazing": true,
                     "pasture": {
                         "days": 0,
                         "hoursPerDay": 0
                     },
                     "stall": {
-                        "stableSystem": "String",
+                        "stableSystem": "string",
                         "stableCapacity": 0,
-                        "stableVentilationType": "id",
-                        "stableAirPurificaiton": "id",
-                        "hasStableDeepLitter": "boolean",
-                        "hasStableManureBeltDrying ": "boolean",
-                        "stableManureRemovalFrequency": "id",
-                        "stableWaterSupply": "id",
-                        "hasStableManureAndSlurryProduction": "boolean",
-                        "hasStableFeedingStationElevated": "boolean",
-                        "hasStableFloorSlopedUrineDrainage": "boolean",
-                        "hasYard": "boolean",
-                        "yardFeeding": "id",
-                        "yardFloorType": "id",
+                        "stableVentilationType": 0,
+                        "stableAirPurificaiton": 0,
+                        "hasStableDeepLitter": true,
+                        "hasStableManureBeltDrying ": true,
+                        "stableManureRemovalFrequency": 0,
+                        "stableWaterSupply": 0,
+                        "hasStableManureAndSlurryProduction": true,
+                        "hasStableFeedingStationElevated": true,
+                        "hasStableFloorSlopedUrineDrainage": true,
+                        "hasYard": true,
+                        "yardFeeding": 0,
+                        "yardFloorType": 0,
                         "yardDays": 0,
                         "yardHoursPerDay": 0
                     }
                 },
                 "impexLinearCorrectionDerivedExcretion": [{
                         "quantity": 0,
-                        "substance": "NTOT"
+                        "substance": "string"
                     }
                 ],
-                "hasImpexDerivedExcretion": "boolean",
-                "hasLinearCorrectionDerivedExcretion": "boolean",
+                "hasImpexDerivedExcretion": true,
+                "hasLinearCorrectionDerivedExcretion": true,
                 "feeding": {
                     "fodderConsumption": 0,
-                    "concentratedFeedStuffConsumption": 0,
+                    "concentratedFeedstuffConsumption": 0,
                     "winterFeeding": {
                         "feedingRoutine": [{
                                 "feedstuffProductType": "string",
@@ -188,17 +188,6 @@ The array `animalStock` inside `nutrientCycle ` is needed to percieve informaito
                             }
                         ],
                         "dailyConcentratedFeedStuff": {
-                            "quantity": 0
-                        }
-                    },
-                    "linearCorrection": {
-                        "phaseFeedingType": "id",
-                        "dailyCrudeProteinIntake": [{
-                                "phaseFeedingNumber": "id",
-                                "quantity": 0
-                            }
-                        ],
-                        "dailyFoodEnergyIntake": {
                             "quantity": 0
                         }
                     }
