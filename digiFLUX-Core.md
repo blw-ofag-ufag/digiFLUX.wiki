@@ -42,7 +42,7 @@ The system provides the details of a shipment specified by its ID.
 
 ## The sender-related API services
 ### add a shipment
-> /digiflux/core/transactions/v1/shipments
+> [/digiflux/core/transactions/v1/shipments](https://rf-in.agate.ch/digiflux/core/transactions/v1/shipments)
 
 Example
 
