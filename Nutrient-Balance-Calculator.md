@@ -60,7 +60,7 @@ e.g. ExBi
 
 Request input types string(code) and number(id) correspond to a defined selection of master data. Every input possibility for master data can be requested from the NBCS by GET-Request.
 
-### Main JSON Object Structure
+### Main JSON Object Structure (Collapsed)
 
 The main structure of a planning balance request depicts the calculation process and is divided into the following main objects:
 
