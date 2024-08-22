@@ -365,11 +365,10 @@ The array `storage` inside `nutrientCycle ` is needed to percieve informaiton re
             "slurrySupplyProportionStored": 0,
             "manurePit": [{
                     "cover": 0,
-                    "manureFromAnimalStockStored": [
-						{
+                    "manureFromAnimalStockStored": [{
                             "manureDerivation": "string",
                             "proportionStored": 1
-						}
+                        }
                     ]
                 }
             ],
@@ -384,7 +383,7 @@ The array `storage` inside `nutrientCycle ` is needed to percieve informaiton re
                     ]
                 }
             ]
-        }
+        },
 ```
 
 **Object Structure Description**
@@ -416,7 +415,7 @@ The array `storage` inside `nutrientCycle ` is needed to percieve informaiton re
 | depthInM           | number (float) | Self-declaration of the depth of   the declared `slurryTank` for calculating the surface area.                                                                                                                     | mandatory | forbidden | none                        |
 | mixingFrequency    | number (id)    | NH3-Emission-modifying mixing   frequency for declared  `slurryTank`   object.                                                                                                                                     | optional  | forbidden | none                        |
 | `cover`            | number (id)    | NH3-Emission-modifying cover for   declared  `slurryTank` object.                                                                                                                                                  | optional  | forbidden | none                        |
-| `manureDerivation` | array          | List of  `zoologicalAnimal` from `animalStock` for   which slurry is stored inside declared `slurryTank` object. Only animals from   `animalStock` can be declared, having accumulation of slurry in yard or stall | mandatory | forbidden | `animalStock`       `stall` |
+| `manureDerivation` | string(code)| List of  `zoologicalAnimal` from `animalStock` for   which slurry is stored inside declared `slurryTank` object. Only animals from   `animalStock` can be declared, having accumulation of slurry in yard or stall | mandatory | forbidden | `animalStock`       `stall` |
 
 ##### `nutrientCycle.storage.manurePit.manureFromAnimalStockStored`
 
@@ -424,7 +423,7 @@ The array `storage` inside `nutrientCycle ` is needed to percieve informaiton re
 
 | name               | type        | description                                                                                                                                                                                                    | ExBi      | SuiBi     | dependency                  |
 |--------------------|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|-----------------------------|
-| `manureDerivation` | number (id) |  `zoologicalAnimal` from `animalStock` for   which manure is stored inside declared `manurePit` object. Only animals from   `animalStock` can be declared, having accumulation of manure in in yard or   stall | mandatory | forbidden | `animalStock`       `stall` |
+| `manureDerivation` | string(code) |  `zoologicalAnimal` from `animalStock` for   which manure is stored inside declared `manurePit` object. Only animals from   `animalStock` can be declared, having accumulation of manure in in yard or   stall | mandatory | forbidden | `animalStock`       `stall` |
 | `proportionStored` | array       | Percentage of totally   accumulated manure in stall and yard from declared  `zoologicalAnimal` wich is stored in the   declared `manurePit`.                                                                   | mandatory | forbidden | none                        |
 
 # Difference between Planning Balance and Control Balance
