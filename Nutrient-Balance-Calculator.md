@@ -58,7 +58,7 @@ e.g. ExBi
 
 ### Master Data for Input
 
-Request input types string(code) and number(id) correspond to a defined selection of master data. Every input possibility for master data can be requested from the NBCS by GET-Request. For explanations how to retrieve master data see chapter 3. [Retrieve master data for calculation input](#Retrieve-master-data-for-calculation-input).
+Request input types string(code) and number(id) correspond to a defined selection of master data. Every input possibility for master data can be requested from the NBCS by GET-Request. For explanations how to retrieve master data see [Retrieve master data for calculation input](#Retrieve-master-data-for-calculation-input).
 
 ### Main JSON Object Structure (Collapsed)
 
