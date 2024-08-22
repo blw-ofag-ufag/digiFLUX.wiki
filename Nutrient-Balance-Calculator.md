@@ -3,8 +3,8 @@ The Nutrient Balance Calculation Service (NBCS) aims to provide a backend calcul
 The different functionalities of the calculation service can be called up by the FMIS via specific Rest API endpoints. 
 The functionalities of the NBCS are the following:
 1. [Calculate a Planning Balance](#Calculate-a-Planning-Balance)
-2. Calculate a control balance 
-3. Retrieve master data for calculation input
+2. [Calculate a control balance](#Calculate-a-Planning-Balance)
+3. [Retrieve master data for calculation input](#Retrieve-master-data-for-calculation-input)
 4. Retrieve digiFLUX-core data for calculation input
 5. Validate input data for calculation with transaction data from digiFLUX-core
 6. Save results of control balance in digiFLUX-core
@@ -58,7 +58,7 @@ e.g. ExBi
 
 ### Master Data for Input
 
-Request input types string(code) and number(id) correspond to a defined selection of master data. Every input possibility for master data can be requested from the NBCS by GET-Request.
+Request input types string(code) and number(id) correspond to a defined selection of master data. Every input possibility for master data can be requested from the NBCS by GET-Request. For explanations how to retrieve master data see chapter 3. [Retrieve master data for calculation input](#Retrieve-master-data-for-calculation-input).
 
 ### Main JSON Object Structure (Collapsed)
 
