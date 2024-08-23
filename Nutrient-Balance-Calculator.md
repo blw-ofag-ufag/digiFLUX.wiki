@@ -33,7 +33,7 @@ NBCS persists only of a backend layer. There is neither a frontend nor a databas
 
 
 
-# Calculate a Planning Balance
+1. # Calculate a Planning Balance
 A planning balance can be calculated with both calculation methods "Extended Balance" (ExBi) and SuiBi. 
 
 ## 1. The Difference between ExBi & SuiBi
