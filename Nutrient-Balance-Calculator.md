@@ -2,8 +2,8 @@ The Nutrient Balance Calculation Service (NBCS) aims to provide a backend calcul
 
 The different functionalities of the calculation service can be called up by the FMIS via specific Rest API endpoints. 
 The functionalities of the NBCS are the following:
-1. [Calculate a Planning Balance](#Calculate-a-Planning-Balance)
-2. [Calculate a control balance](#Calculate-a-Planning-Balance)
+1. [Calculate a Planning Balance](#1-Calculate-a-Planning-Balance)
+2. [Calculate a Control balance](#2-Calculate-a-Control-Balance)
 3. [Retrieve master data for calculation input](#Retrieve-master-data-for-calculation-input)
 4. Retrieve digiFLUX-core data for calculation input
 5. Validate input data for calculation with transaction data from digiFLUX-core
@@ -33,10 +33,10 @@ NBCS persists only of a backend layer. There is neither a frontend nor a databas
 
 
 
-1. # Calculate a Planning Balance
+# 1. Calculate a Planning Balance
 A planning balance can be calculated with both calculation methods "Extended Balance" (ExBi) and SuiBi. 
 
-## 1. The Difference between ExBi & SuiBi
+## 1.a The Difference between ExBi & SuiBi
 
 While SuiBi corresponds to the calculation methodology, which is relevant to enforcement, ExBi corresponds to the full nutrient accumulation calculation, which is not relevant to enforcement. Thus ExBi methodology can only be used to calculate a planning balance. SuiBi methodology is simplyfied by fixing certain constants and using default input values. The proof of SuiBi makes it possible to check whether parts of the requirements of the Proof of Ecological Performance (PEP) are fulfilled and thus whether the associated direct payments to the farms are released or not. 
 
@@ -45,7 +45,7 @@ While SuiBi corresponds to the calculation methodology, which is relevant to enf
 This document does not define the mandatory SuiBi inputs which are specified by the Ordinance on direct payments. This document solely describes the functions of the NBCS, its API-endpoints and the required request body arrays, objects and fields which are necessary for the correct funtionality. 
 
 
-## 2. Request Structure 
+## 1.b Request Structure 
 
 ### General request logic
 
