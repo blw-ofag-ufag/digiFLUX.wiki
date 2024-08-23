@@ -473,43 +473,75 @@ The array `fieldSpreading` inside `nutrientCycle ` is needed to percieve informa
 
 **Object Structure Description**
 
-| name                                            | type           | description                                                                                                                                                | ExBi      | SuiBi     | dependency |
-|-------------------------------------------------|----------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
-| `manureSupplyProportionStored`                  | number (float) | Percentage of supplied manure   from object `farmManureTrading.supply`    which is stored. Default value is 0, when field is empty.                        | optional  | forbidden | none       |
-| `slurrySupplyProportionStored`                  | number (float) | Percentage of supplied slurry   from object `farmManureTrading.supply`    which is stored. Default value is 0, when field is empty.                        | optional  | forbidden | none       |
-| `slurryTankQuantity`                            | number (float) | Number of present slurry   tanks.                                                                                                                          | forbidden | optional  | none       |
-| [`manurePit`](#nutrientCyclestoragemanurePit)   | array          | Object manure storage input for   manure derived from `animalStock`. If multiple manure pits are present   multiple `manurePit` objects can be declared.   | optional  | forbidden | none       |
-| [`slurryTank`](#nutrientCyclestorageslurryTank) | array          | Object slurry storage input for   slurry derived from `animalStock`. If multiple slurry tanks are present   multiple `slurryTank` objects can be declared. | optional  | forbidden | none       |
+| name                                                   | type        | description                                                                                                                                                                                  | ExBi        | SuiBi     | dependency   |
+|--------------------------------------------------------|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|-----------|--------------|
+| `soilPh`                                               | number (id) | Type soil pH range. Mandatory   when object `fertiliser` is declared.                                                                                                                        | conditional | forbidden | `fertiliser` |
+| [`slurry`](#nutrientCyclefieldSpreadingslurry)         | object      | Object for slurry application   characteristics input for slurry derived from `storage.slurryPit` and non   stored slurry directly applied from `farmManureTrading.supply`                   | optional    | forbidden | none         |
+| [`manure`](#nutrientCyclefieldSpreadingmanure)         | object      | Object for manure application   characteristics input for manure derived from `storage.manurePit` and non   stored manure directly applied from `animalStock` or   `farmManureTrading.supply | optional    | forbidden | none         |
+| [`fertiliser`](#nutrientCyclefieldSpreadingfertiliser) | array       | Object for mineral fertiliser   application input.                                                                                                                                           | optional    | optional  | none         |
+| [`recycling`](#nutrientCyclefieldSpreadingrecycling)   | array       | Object for recycling fertiliser   application input.                                                                                                                                         | optional    | optional  | none         |
 
-##### `nutrientCycle.storage.manurePit`
-
-**Object Structure Description**
-
-| name                                                                                        | type        | description                                                                                                     | ExBi      | SuiBi     | dependency |
-|---------------------------------------------------------------------------------------------|-------------|-----------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
-| `cover`                                                                                     | number (id) | NH3-Emission-modifying cover for   declared  `manurePit` object.                                                | optional  | forbidden | none       |
-| [`manureFromAnimalStockStored`](#nutrientCyclestoragemanurePitmanureFromAnimalStockStored) | array       | List of  `zoologicalAnimal` from `animalStock` for   which manure is stored inside declared `manurePit` object. | mandatory | forbidden | none       |
-
-##### `nutrientCycle.storage.slurryTank`
+##### `nutrientCycle.fieldSpreading.slurry`
 
 **Object Structure Description**
 
-| name               | type           | description                                                                                                                                                                                                        | ExBi      | SuiBi     | dependency                  |
-|--------------------|----------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|-----------------------------|
-| volumeInM3         | number (float) | Self-declaration of the volume   of the declared `slurryTank` for calculating the surface area.                                                                                                                    | mandatory | forbidden | none                        |
-| depthInM           | number (float) | Self-declaration of the depth of   the declared `slurryTank` for calculating the surface area.                                                                                                                     | mandatory | forbidden | none                        |
-| mixingFrequency    | number (id)    | NH3-Emission-modifying mixing   frequency for declared  `slurryTank`   object.                                                                                                                                     | optional  | forbidden | none                        |
-| `cover`            | number (id)    | NH3-Emission-modifying cover for   declared  `slurryTank` object.                                                                                                                                                  | optional  | forbidden | none                        |
-| `manureDerivation` | string(code)| List of  `zoologicalAnimal` from `animalStock` for   which slurry is stored inside declared `slurryTank` object. Only animals from   `animalStock` can be declared, having accumulation of slurry in yard or stall | mandatory | forbidden | `animalStock`       `stall` |
+| name                            | type          | description                                                                                                                                                          | ExBi      | SuiBi     | dependency |
+|---------------------------------|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
+| `quantity`                      | number(float) | Average quantity m³ of slurry   applied per square acre of land.                                                                                                     | mandatory | forbidden | none       |
+| `dilutionRatio`                 | number(float) | Average dilution ratio of   slurry. If 3m³ of slurry is diluted with 9000 litres of water (1:3), the   factor 3 must be entered in the field.                        | mandatory | forbidden | none       |
+| `applicationTechnologyType`     | number(id)    | NH3-Emission-modifying slurry   application type used during field spreading. If declared factor is applied   to fermented slurry too.                               | optional  | forbidden | none       |
+| `applicationDuringWarmDays`     | number(id)    | NH3-Emission-modifying   declaration of application during warm days. If declared factor is applied to   fermented slurry too.                                       | optional  | forbidden | none       |
+| `proportionAppliedSummerMonths` | number(float) | NH3-Emission-modifying   declaration of percentage of slurry applied during moths of june, july and   august. If declared factor is applied to fermented slurry too. | optional  | forbidden | none       |
+| `proportionAppliedOtherMonths`  | number(float) | NH3-Emission-modifying   declaration of percentage of slurry applied during rest of the year. If   declared factor is applied to fermented slurry too.               | optional  | forbidden | none       |
+| `proportionAppliedAfter6PM`     | number(float) | NH3-Emission-modifying   declaration of percentage of slurry applied after 6pm. If declared factor is   applied to fermented slurry too.                             | optional  | forbidden | none       |
 
-##### `nutrientCycle.storage.manurePit.manureFromAnimalStockStored`
+##### `nutrientCycle.fieldSpreading.manure`
 
 **Object Structure Description**
 
-| name               | type        | description                                                                                                                                                                                                    | ExBi      | SuiBi     | dependency                  |
-|--------------------|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|-----------------------------|
-| `manureDerivation` | string(code) |  `zoologicalAnimal` from `animalStock` for   which manure is stored inside declared `manurePit` object. Only animals from   `animalStock` can be declared, having accumulation of manure in in yard or   stall | mandatory | forbidden | `animalStock`       `stall` |
-| `proportionStored` | array       | Percentage of totally   accumulated manure in stall and yard from declared  `zoologicalAnimal` wich is stored in the   declared `manurePit`.                                                                   | mandatory | forbidden | none                        |
+| name                            | type          | description                                                                                                   | ExBi     | SuiBi     | dependency |
+|---------------------------------|---------------|---------------------------------------------------------------------------------------------------------------|----------|-----------|------------|
+| `applicationIncorporationTime`  | number(id)    | NH3-Emission-modifying   declaration of applicationincorporation time.                                        | optional | forbidden | none       |
+| `proportionAppliedSummerMonths` | number(float) | NH3-Emission-modifying   declaration of percentage of manure applied during moths of june, july and   august. | optional | forbidden | none       |
+| `proportionAppliedOtherMonths`  | number(float) | NH3-Emission-modifying   declaration of percentage of manure applied during rest of the year.                 | optional | forbidden | none       |
+
+##### `nutrientCycle.fieldSpreading.fertiliser`
+
+**Object Structure Description**
+
+| name                                                    | type          | description                                                    | ExBi      | SuiBi     | dependency |
+|---------------------------------------------------------|---------------|----------------------------------------------------------------|-----------|-----------|------------|
+| `fertiliserProductCategory`                             | string(code)  | Applied mineral fertiliser   product category.                 | mandatory | mandatory | none       |
+| `quantity`                                              | number(float) | Quantity of applied   `fertiliserProductCategory` in kg.       | mandatory | mandatory | none       |
+| [`ingredient`](#nutrientCyclefieldspreadingfertiliseringredient) | array         | Nutrient ingredients of applied   `fertiliserProductCategory`. | mandatory | mandatory | none       |
+
+##### `nutrientCycle.fieldSpreading.recycling`
+
+**Object Structure Description**
+
+| name                                                   | type          | description                                                                            | ExBi      | SuiBi     | dependency |
+|--------------------------------------------------------|---------------|----------------------------------------------------------------------------------------|-----------|-----------|------------|
+| `typeOfManureRecyclingProduct`                         | string(code)  | Applied mineral fertiliser   product category.                                         | mandatory | mandatory | none       |
+| `quantity`                                             | number(float) | Quantity of applied   `typeOfManureRecyclingProduct` if liquid in m³ if solid in tons. | mandatory | mandatory | none       |
+| [`ingredient`](#nutrientCyclefieldspreadingrecyclingingredient) | array         | Nutrient ingredients of applied   `typeOfManureRecyclingProduct`.                      | mandatory | mandatory | none       |
+
+##### `nutrientCycle.fieldSpreading.fertiliser.ingredient`
+
+**Object Structure Description**
+
+| name        | type          | description                                                                                                                               | ExBi      | SuiBi     | dependency |
+|-------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
+| `substance` | string(code)  | Nutrient substance for   declaration of quantity. Mandatory/allowed inputs for   `fertiliserProductCategory`: `NTOT`, `P2O5`, `K2O`, `MG` | mandatory | mandatory | none       |
+| `quantity`  | number(float) | Quantity of declared `substance`   per kg of `fertiliserProductCategory`                                                                  | mandatory | mandatory | none       |
+
+##### `nutrientCycle.fieldSpreading.recycling.ingredient`
+
+**Object Structure Description**
+
+| name        | type          | description                                                                                                                                         | ExBi      | SuiBi     | dependency |
+|-------------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
+| `substance` | string(code)  | Nutrient substance for   declaration of quantity. Mandatory/allowed inputs for   `typeOfManureRecyclingProduct`: `NTOT`, `NLOS`,`P2O5`, `K2O`, `MG` | mandatory | mandatory | none       |
+| `quantity`  | number(float) | Quantity of declared `substance`   per  `typeOfManureRecyclingProduct` if   liquid per m³ if solid per ton.                                         | mandatory | mandatory | none       |
 
 
 # Difference between Planning Balance and Control Balance
