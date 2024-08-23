@@ -15,6 +15,22 @@ The functionalities of the NBCS are the following:
 
 ## Naming Convention of API-Body
 
+### eCH compliance
+
+If attributes of API-request and response body JSON-sctructure are defined in Swiss eCH-data standard, both terminology and object structure origin from the following eCH standards:
+
+[1. Hofdaten und Anwendung Betriebsmittel](https://www.ech.ch/sites/default/files/imce/eCH-Dossier/eCH-Dossier_PDF_Publikationen/Hauptdokument/STAN_d_DEF_2024-03-08_eCH-0262_V1.0.0_Datenstandard_Agrardaten_Hofdaten.pdf)
+
+[2. Betriebsmittel](https://www.ech.ch/sites/default/files/imce/eCH-Dossier/eCH-Dossier_PDF_Publikationen/Hauptdokument/STAN_d_DEF_2024-02_07_eCH-0263_V1.0.0_Datenstandard_Agrardaten_Betriebsmittel.pdf)
+
+[3. Flächen und Kulturen](https://www.ech.ch/sites/default/files/imce/eCH-Dossier/eCH-Dossier_PDF_Publikationen/Hauptdokument/STAN_d_DEF_2024-02_07_eCH-0265_V1.0.0_Datenstandard_Agrardaten_Fl%C3%A4chenKulturen.pdf)
+
+[4. Nutztierhaltung](https://www.ech.ch/sites/default/files/imce/eCH-Dossier/eCH-Dossier_PDF_Publikationen/Hauptdokument/STAN_d_DEF_2024-05-06_eCH-0266_V1.0.0_Datenstandard_Agrardaten_Nutztierhaltung_%C3%84nderungen.pdf)
+
+### NBCS specific Naming Convention
+1. Flags in JSON-request and response body are characterized by an auxillary verb such as "has" or "is"
+2. Percentage input or output variables are characterized by the words "proportion", "content" or defined by a `unit` entry
+
 ## Terminology of Explanations
 
 **Terminology for Input Description**
@@ -355,7 +371,7 @@ See [`dailyConcentratedFeedStuff`](#nutrientCycleanimalStockfeedingwinterFeeding
 
 
 #### `nutrientCycle.storage`
-The array `storage` inside `nutrientCycle ` is needed to percieve informaiton regarding storage of manure and slurry in their respective `manurePit` and `slurryTank` object. Manure and slurry from the following two different objects can be declared as stored: `animalStock` and `farmManureTrading.supply`.
+The object `storage` inside `nutrientCycle ` is used to percieve informaiton regarding storage of manure and slurry in their respective `manurePit` and `slurryTank` object. Manure and slurry from the following two different objects can be declared as stored: `animalStock` and `farmManureTrading.supply`.
 
 **JSON Object Structure**
 
@@ -426,8 +442,81 @@ The array `storage` inside `nutrientCycle ` is needed to percieve informaiton re
 | `manureDerivation` | string(code) |  `zoologicalAnimal` from `animalStock` for   which manure is stored inside declared `manurePit` object. Only animals from   `animalStock` can be declared, having accumulation of manure in in yard or   stall | mandatory | forbidden | `animalStock`       `stall` |
 | `proportionStored` | array       | Percentage of totally   accumulated manure in stall and yard from declared  `zoologicalAnimal` wich is stored in the   declared `manurePit`.                                                                   | mandatory | forbidden | none                        |
 
+
+#### `nutrientCycle.farmManureTrading`
+The object `farmManureTrading` inside `nutrientCycle ` is used to percieve informaiton regarding trading of farm manure products such as manure, slurry and fermented slurry. Supplied nuttrients from manure and slurry can be added to the `storage` by declaring `manureSupplyProportionStored` or `slurrySupplyProportionStored` inside `storage` object. Nuttrients from manure and slurry which are dispensed are directly substracted from the respective storage of the declared `zoologicalAnimal` inside the array `manureDerivation`. Dispensed fermented slurry is substracted from the supplied fermented slurry (if avaliable). Farm manure products can be dispensed even when the declared product is not inside the storage or there was no supply of the product. This case will not result in negative nutrient balance.
+
+**JSON Object Structure**
+
+```yaml
+        "farmManureTrading": {
+            "supply": [{
+                    "quantity": 0,
+                    "typeOfManureRecyclinogProduct": "string",
+                    "manureDerivation": [
+                        "string"
+                    ],
+                    "ingredient": [{
+                            "quantity": 0,
+                            "substance": "string"
+                        }
+                    ]
+                }
+            ],
+            "dispense": [{
+                    "quantity": 0,
+                    "typeOfManureRecyclingProduct": "string",
+                    "manureDerivation": [
+                        "string"
+                    ],
+                    "ingredient": [{
+                            "quantity": 0,
+                            "substance": "string"
+                        }
+                    ]
+                }
+            ]
+        }
+```
+
+**Object Structure Description**
+
+| name                                                  | type  | description                                                    | ExBi     | SuiBi    | dependency |
+|-------------------------------------------------------|-------|----------------------------------------------------------------|----------|----------|------------|
+| [`supply`](#nutrientCyclefarmManureTradingsupply)     | array | Object farm manure supply input   for supplied farm manure.    | optional | optional | none       |
+| [`dispense`](#nutrientCyclefarmManureTradingdispense) | array | Object farm manure dispense   input for dispensed farm manure. | optional | optional | none       |
+
+##### `nutrientCycle.farmManureTrading.supply`
+
+**Object Structure Description**
+
+| name                            | type          | description                                                                                                | ExBi      | SuiBi     | dependency |
+|---------------------------------|---------------|------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
+| `quantity`                      | number(float) | Quantity of supplied or   dispensed `typeOfManureRecyclinogProduct` if liquid in m³ if solid in tons.      | mandatory | mandatory | none       |
+| `typeOfManureRecyclinogProduct` | string(code)  | Type of farm manure product   supplied or dispensed. Only farm manure products as input possible.          | mandatory | mandatory | none       |
+| `manureDerivation`              | array         | List of `zoologicalAnimal` from   which supplied or dispensed `typeOfManureRecyclinogProduct` originates.  | mandatory | mandatory | none       |
+| [`ingredient`](#nutrientCyclefarmManureTradingsupplyingredient)                    | array         | Nutrient ingredients of supplied   or dispensed `typeOfManureRecyclingProduct`.                            | mandatory | mandatory | none       |
+
+##### `nutrientCycle.farmManureTrading.dispense`
+
+See [`supply`](#nutrientCyclefarmManureTradingsupply)
+
+##### `nutrientCycle.farmManureTrading.supply.ingredient`
+
+**Object Structure Description**
+
+| name        | type          | description                                                                                                                                         | ExBi      | SuiBi     | dependency |
+|-------------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
+| `substance` | string(code)  | Nutrient substance for declaration of quantity. Mandatory/allowed inputs for `typeOfManureRecyclingProduct` supply : `NTOT`,`NLOS`, `P2O5`, `K2O`, `MG` for dispense `NLOS` is calculated automatically and input is not allowed | mandatory | mandatory | none       |
+| `quantity`  | number(float) | Quantity of declared `substance`   if liquid per m³ if solid per ton of `typeOfManureRecyclingProduct`                                              | mandatory | mandatory | none       |
+
+
+##### `nutrientCycle.farmManureTrading.dispense.ingredient`
+
+See [`supply.ingretient`](#nutrientCyclefarmManureTradingsupplyingredient) |
+
 #### `nutrientCycle.fieldSpreading`
-The array `fieldSpreading` inside `nutrientCycle ` is needed to percieve informaiton regarding application of all fertiliser categories on the fields. Application of fertilisers such as recycling and mineral fertilisers can be declared inside the objects `recycling` and `fertiliser` respectively. Application characteristics of manure derived from `storage.manurePit` and non stored manure directly applied from `animalStock` or `farmManureTrading.supply` is percieved inside the object `fieldSpreading.manure`. Application characteristics of slurry derived from `storage.slurryPit` and non stored slurry directly applied from `farmManureTrading.supply` is percieved inside the object `fieldSpreading.slurry`.
+The object`fieldSpreading` inside `nutrientCycle ` is used to percieve informaiton regarding application of all fertiliser categories on the fields. Application of fertilisers such as recycling and mineral fertilisers can be declared inside the objects `recycling` and `fertiliser` respectively. Application characteristics of manure derived from `storage.manurePit` and non stored manure directly applied from `animalStock` or `farmManureTrading.supply` is percieved inside the object `fieldSpreading.manure`. Application characteristics of slurry derived from `storage.slurryPit` and non stored slurry directly applied from `farmManureTrading.supply` is percieved inside the object `fieldSpreading.slurry`.
 
 **JSON Object Structure**
 
