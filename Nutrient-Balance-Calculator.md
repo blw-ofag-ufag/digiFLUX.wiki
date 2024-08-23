@@ -36,7 +36,7 @@ NBCS persists only of a backend layer. There is neither a frontend nor a databas
 # 1. Calculate a Planning Balance
 A planning balance can be calculated with both calculation methods "Extended Balance" (ExBi) and SuiBi. 
 
-## 1.a The Difference between ExBi & SuiBi
+## The Difference between ExBi & SuiBi
 
 While SuiBi corresponds to the calculation methodology, which is relevant to enforcement, ExBi corresponds to the full nutrient accumulation calculation, which is not relevant to enforcement. Thus ExBi methodology can only be used to calculate a planning balance. SuiBi methodology is simplyfied by fixing certain constants and using default input values. The proof of SuiBi makes it possible to check whether parts of the requirements of the Proof of Ecological Performance (PEP) are fulfilled and thus whether the associated direct payments to the farms are released or not. 
 
@@ -45,7 +45,7 @@ While SuiBi corresponds to the calculation methodology, which is relevant to enf
 This document does not define the mandatory SuiBi inputs which are specified by the Ordinance on direct payments. This document solely describes the functions of the NBCS, its API-endpoints and the required request body arrays, objects and fields which are necessary for the correct funtionality. 
 
 
-## 1.b Request Structure 
+## Request Structure 
 
 ### General request logic
 
