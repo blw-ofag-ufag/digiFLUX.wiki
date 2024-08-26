@@ -632,7 +632,6 @@ The object`fieldSpreading` inside `nutrientCycle ` is used to percieve informait
 | `substance` | string(code)  | Nutrient substance for   declaration of quantity. Mandatory/allowed inputs for   `typeOfManureRecyclingProduct`: `NTOT`, `NLOS`,`P2O5`, `K2O`, `MG` | mandatory | mandatory | none       |
 | `quantity`  | number(float) | Quantity of declared `substance`   per  `typeOfManureRecyclingProduct` if   liquid per m³ if solid per ton.                                         | mandatory | mandatory | none       |
 
-
 #### `nutrientCycle.lifetimePerformance`
 The object `lifetimePerformance` inside `nutrientCycle` is used to percieve information regarding average lifetime performance of animals declared inside `animalStock`. The input influences correction of nutrient excretion. `lifetimePerformance` information is split into the categories `beefCattle` and `dairyCattle`. The respective objects can only be declared if an `animalCategoryPRIF` belonging to the associated `animalGroup` is declared. If input is given all nutrient excretion of every `animalCategoryPRIF` belonging to the associated `animalGroup` will be corrected.
 
@@ -675,6 +674,72 @@ The object `lifetimePerformance` inside `nutrientCycle` is used to percieve info
 | name    | type          | description                                                                                                                                                                                                               | ExBi      | SuiBi     | dependency           |
 |---------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|----------------------|
 | `value` | number(float) | Average yearly milk production   in kg per dairy cattle animal. Input for adjustment of nutrient excretion.   Only allowed if `animalCategoryPRIF` belonging to `animalGroup` dairy cattle   is declared in `animalStock. | mandatory | mandatory | `animalCategoryPRIF` |
+
+#### `nutrientCycle.fodder`
+The object `fodder` inside `nutrientCycle` is used to percieve information regarding avaliable fodder. The input is balanced with fodder consumption of declared `animalCategoryPRIF` from `animalStock` resulting in fodder balance. Balance can be corrected by declaring `proportionStorageLoss` and `totalBalanceErrorMargin`.
+
+**JSON Object Structure**
+
+```yaml
+        "fodder": {
+            "trading": {
+                "supply": [{
+                        "feedstuffProductType": "string",
+                        "quantity": 0,
+                        "dryMatterContent": 0
+                    }
+                ],
+                "dispense": [{
+                        "feedstuffProductType": "string",
+                        "quantity": 0,
+                        "dryMatterContent": 0
+                    }
+                ]
+            },
+            "cropFromNonFodderCropland": [{
+                    "feedstuffProductType": "string",
+                    "quantity": 0,
+                    "dryMatterContent": 0
+                }
+            ],
+            "proportionStorageLoss": 0,
+            "totalBalanceErrorMargin": 0
+        }
+```
+
+**Object Structure Description**
+
+| name                                                                   | type          | description                                                                                | ExBi     | SuiBi    | dependency |
+|------------------------------------------------------------------------|---------------|--------------------------------------------------------------------------------------------|----------|----------|------------|
+| [`trading`](#nutrientCyclefoddertrading)                                     | object        | Object fodder trading input for   fodder balance calculation.                              | optional | optional | none       |
+| [`cropFromNonFodderCropland`](#nutrientCyclefoddercropFromNonFodderCropland) | object        | Object fodder from non fodder cultivation cropland input for fodder balance calculation. For each fodder product one object needs to be declared. | optional | optional | none       |
+| `proportionStorageLoss`                                                | number(float) | Percentage storage loss for   fodder balance calculation.                                  | optional | optional | none       |
+| `totalBalanceErrorMargin`                                              | number(float) | Percentage storage loss for   fodder balance calculation.                                  | optional | optional | none       |
+
+##### `nutrientCycle.fodder.trading`
+
+**Object Structure Description**
+
+| name                                        | type  | description                                          | ExBi     | SuiBi    | dependency |
+|---------------------------------------------|-------|------------------------------------------------------|----------|----------|------------|
+| [`supply`](#nutrientCyclefoddertradingsupply)     | array | Object fodder supply input for supplied fodder. For each supply one object needs to be declared.    | optional | optional | none       |
+| [`dispense`](#nutrientCyclefoddertradingdispense) | array | Object fodder dispense input for dispensed fodder. For each dispense one object needs to be declared. | optional | optional | none       |
+
+##### `nutrientCycle.fodder.trading.supply`
+
+**Object Structure Description**
+
+| name                   | type          | description                                                                                                                    | ExBi      | SuiBi     | dependency |
+|------------------------|---------------|--------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
+| `quantity`             | number(float) | Quantity of supplied, dispensed   or harvest from non fodder cropland `feedstuffProductType` per kg dry matter   substance     | mandatory | mandatory | none       |
+| `feedstuffProductType` | string(code)  | Type of fodder product supplied,   dispensed or harvested form non fodder croppland. Only fodder products as   input possible. | mandatory | mandatory | none       |
+| `dryMatterContent`     | number(float) | Percentage of dry matter for the   declared `feedstuffProductType`.                                                            | mandatory | mandatory | none       |
+
+##### `nutrientCycle.fodder.trading.dispense`
+See [`fodder.trading.supply`](#nutrientCyclefoddertradingsupply)
+
+##### `nutrientCycle.fodder.cropFromNonFodderCropland`
+See [`fodder.trading.supply`](#nutrientCyclefoddertradingsupply)
 
 # Difference between Planning Balance and Control Balance
 
