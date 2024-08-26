@@ -317,6 +317,7 @@ Objects and arrays are linked with their respective structure description
 | `yardFeeding`                        | number(id)    | Type of forage feeding in the   exercise yard. Only permitted for certain `stableSystem` and when `hasYard`   is set "true".                                                                                                      | conditional | forbidden   | `stableSystem` `hasYard`                              |
 | `yardDays`                           | number(float) | Access time in days per year to   the exercise yard. Mandatory when `hasYard` is set "true" otherwise   not permitted.                                                                                                            | conditional | conditional | `stableSystem` `hasYard`                              |
 | `yardHoursPerDay`                    | number(float) | Access time in hours per day to   the exercise yard. Only permitted for certain `stableSystem` and when   `hasYard` is set "true".                                                                                                | conditional | forbidden   | `stableSystem` `hasYard`                              |
+
 **Exceptions for SuiBi:**
 
 `hasStableDeepLitter`
