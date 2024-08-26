@@ -371,7 +371,7 @@ See [`dailyConcentratedFeedStuff`](#nutrientCycleanimalStockfeedingwinterFeeding
 
 
 #### `nutrientCycle.storage`
-The object `storage` inside `nutrientCycle ` is used to percieve informaiton regarding storage of manure and slurry in their respective `manurePit` and `slurryTank` object. Manure and slurry from the following two different objects can be declared as stored: `animalStock` and `farmManureTrading.supply`.
+The object `storage` inside `nutrientCycle ` is used to percieve information regarding storage of manure and slurry in their respective `manurePit` and `slurryTank` object. Manure and slurry from the following two different objects can be declared as stored: `animalStock` and `farmManureTrading.supply`.
 
 **JSON Object Structure**
 
@@ -444,7 +444,7 @@ The object `storage` inside `nutrientCycle ` is used to percieve informaiton reg
 
 
 #### `nutrientCycle.farmManureTrading`
-The object `farmManureTrading` inside `nutrientCycle ` is used to percieve informaiton regarding trading of farm manure products such as manure, slurry and fermented slurry. Supplied nuttrients from manure and slurry can be added to the `storage` by declaring `manureSupplyProportionStored` or `slurrySupplyProportionStored` inside `storage` object. Nuttrients from manure and slurry which are dispensed are directly substracted from the respective storage of the declared `zoologicalAnimal` inside the array `manureDerivation`. Dispensed fermented slurry is substracted from the supplied fermented slurry (if avaliable). Farm manure products can be dispensed even when the declared product is not inside the storage or there was no supply of the product. This case will not result in negative nutrient balance.
+The object `farmManureTrading` inside `nutrientCycle ` is used to percieve information regarding trading of farm manure products such as manure, slurry and fermented slurry. Supplied nutrient from manure and slurry can be added to the `storage` by declaring `manureSupplyProportionStored` or `slurrySupplyProportionStored` inside `storage` object. Nutrients from manure and slurry which are dispensed are directly substracted from the respective storage of the declared `zoologicalAnimal` inside the array `manureDerivation`. Dispensed fermented slurry is substracted from the supplied fermented slurry (if avaliable). Farm manure products can be dispensed even when the declared product is not inside the storage or there was no supply of the product. This case will not result in negative nutrient balance.
 
 **JSON Object Structure**
 
@@ -632,6 +632,49 @@ The object`fieldSpreading` inside `nutrientCycle ` is used to percieve informait
 | `substance` | string(code)  | Nutrient substance for   declaration of quantity. Mandatory/allowed inputs for   `typeOfManureRecyclingProduct`: `NTOT`, `NLOS`,`P2O5`, `K2O`, `MG` | mandatory | mandatory | none       |
 | `quantity`  | number(float) | Quantity of declared `substance`   per  `typeOfManureRecyclingProduct` if   liquid per m³ if solid per ton.                                         | mandatory | mandatory | none       |
 
+
+#### `nutrientCycle.lifetimePerformance`
+The object `lifetimePerformance` inside `nutrientCycle` is used to percieve information regarding average lifetime performance of animals declared inside `animalStock`. The input influences correction of nutrient excretion. `lifetimePerformance` information is split into the categories `beefCattle` and `dairyCattle`. In the respective objects can only be declared if an `animalCategoryPRIF` belonging to the associated `animalGroup` is declared. If input is given all nutrient excretion of every `animalCategoryPRIF` belonging to the associated `animalGroup` will be corrected.
+
+**JSON Object Structure**
+
+```yaml
+        "lifetimePerformance": {
+            "beefCattle": {
+                "dailyGain": 0,
+                "liveWeight": 0
+            },
+            "dairyCattle": {
+                "milkProductionReport": {
+                    "value": 0
+                }
+            }
+        }
+```
+
+**Object Structure Description**
+
+| name                                                              | type   | description                                                                                                           | ExBi     | SuiBi    | dependency |
+|-------------------------------------------------------------------|--------|-----------------------------------------------------------------------------------------------------------------------|----------|----------|------------|
+| [`beefCattle`](#nutrientCyclelifetimePerformancebeefCattle)   | object | Object beef cattle lifetime   performance input for `animalCategoryPRIF`. Belonging to `animalGroup` beef   catte.    | optional | optional | none       |
+| [`dairyCattle`](#nutrientCyclelifetimePerformancedairyCattle) | object | Object dairy cattle lifetime   performance input for `animalCategoryPRIF`. Belonging to `animalGroup` dairy   cattle. | optional | optional | none       |
+
+##### `nutrientCycle.lifetimePerformance.beefCattle`
+
+**Object Structure Description**
+
+| name         | type          | description                                                                                                                                                                                                         | ExBi     | SuiBi    | dependency           |
+|--------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|----------|----------------------|
+| `dailyGain`  | number(float) | Average daily weight gain in kg   per beef cattle animal.  Input for   adjustment of nutrient excretion. Only allowed if `animalCategoryPRIF`   belonging to `animalGroup` beef cattle is declared in `animalStock. | optional | optional | `animalCategoryPRIF` |
+| `liveWeight` | number(float) | Average live weight in kg per   beef cattle animal. Input for adjustment of nutrient excretion. Only allowed   if `animalCategoryPRIF` belonging to `animalGroup` beef cattle is declared in   `animalStock.        | optional | optional | `animalCategoryPRIF` |
+
+##### `nutrientCycle.lifetimePerformance.dairyCattle`
+
+**Object Structure Description**
+
+| name    | type          | description                                                                                                                                                                                                               | ExBi      | SuiBi     | dependency           |
+|---------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|----------------------|
+| `value` | number(float) | Average yearly milk production   in kg per dairy cattle animal. Input for adjustment of nutrient excretion.   Only allowed if `animalCategoryPRIF` belonging to `animalGroup` dairy cattle   is declared in `animalStock. | mandatory | mandatory | `animalCategoryPRIF` |
 
 # Difference between Planning Balance and Control Balance
 
