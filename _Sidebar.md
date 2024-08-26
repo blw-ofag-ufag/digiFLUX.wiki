@@ -10,7 +10,7 @@ b. [Animal Lifetime Performance](https://github.com/blw-ofag-ufag/digiFLUX/wiki/
 c. [Manure and Slurry Storage](https://github.com/blw-ofag-ufag/digiFLUX/wiki/Nutrient-Balance-Calculator/#nutrientCyclestorage)  
 d. [Farm Manure Trading](https://github.com/blw-ofag-ufag/digiFLUX/wiki/Nutrient-Balance-Calculator/#nutrientCyclefarmManureTrading)  
 e. [Fertiliser Field Spreading](https://github.com/blw-ofag-ufag/digiFLUX/wiki/Nutrient-Balance-Calculator/#nutrientCyclefieldSpreading)  
-f. Fodder Balance  
+f. [Fodder Balance](https://github.com/blw-ofag-ufag/digiFLUX/wiki/Nutrient-Balance-Calculator/#nutrientCyclefodder)    
 g. Field Cultivation  
 h. IMPEX  
 i. Linear Correction  
