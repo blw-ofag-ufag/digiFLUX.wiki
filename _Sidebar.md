@@ -6,10 +6,10 @@
 * [Calculate a Control Balance](#2-Calculate-a-Control-Balance)
 * <u>SuisseBilanz Input Logic:</u>   
 a. [Animal Lifestock](https://github.com/blw-ofag-ufag/digiFLUX/wiki/Nutrient-Balance-Calculator/#nutrientCycleanimalStock)  
-b. [Animal Lifetime Performance]  
-c. [Manure and Slurry Storage]  
-d. [Farm Manure Trading]  
-e. [Fertiliser Field Spreading]  
+b. [Animal Lifetime Performance](https://github.com/blw-ofag-ufag/digiFLUX/wiki/Nutrient-Balance-Calculator/#nutrientCyclelifetimePerformance)  
+c. [Manure and Slurry Storage](https://github.com/blw-ofag-ufag/digiFLUX/wiki/Nutrient-Balance-Calculator/#nutrientCyclestorage)  
+d. [Farm Manure Trading](https://github.com/blw-ofag-ufag/digiFLUX/wiki/Nutrient-Balance-Calculator/#nutrientCyclefarmManureTrading)  
+e. [Fertiliser Field Spreading](https://github.com/blw-ofag-ufag/digiFLUX/wiki/Nutrient-Balance-Calculator/#nutrientCyclefieldSpreading)  
 f. Fodder Balance  
 g. Field Cultivation  
 h. IMPEX  
