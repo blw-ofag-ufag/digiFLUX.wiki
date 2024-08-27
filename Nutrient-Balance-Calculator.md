@@ -90,7 +90,7 @@ The main structure of a planning balance request depicts the calculation process
         "farmManureTrading": {
         "fodder": {
         "fieldCultivation": {
-        "generateReport": "boolean"
+        "generateReport": true
     },
     "additionalModules": {
         "impex": [{
@@ -105,23 +105,27 @@ The nutrient cycle shows the cycle of nutrients inside and outside a farm. With 
 
 **Object Structure Description**
 
-| name                                                       | type   | description                                                                                                                                                               | ExBi     | SuiBi    | dependency |
-|------------------------------------------------------------|--------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|----------|------------|
-| [`animalStock`](#nutrientCycleanimalStock)                 | array  | Animal livestock properties. For   each animal an object inside the array `animalStock` needs to exist. Array   can be left empty if business has no animal livestock.    | optional | optional | none       |
-| [`storage`](#nutrientCyclestorage)                         | object | Manure and slurry storage   properties Object can be left empty if business has no manure or slurry   storage.                                                            | optional | optional | none       |
-| [`fieldSpreading`](#nutrientCyclefieldSpreading)           | object | Field spreading and application   of farm manure, recycling and mineral fertiliser properties. Object can be   left empty if business has no specific spreading measures. | optional | optional | none       |
-| [`lifetimePerformance`](#nutrientCyclelifetimePerformance) | object | Lifetime Performance properties   of `animalStock`. Object can be left empty if `animalStock` has no specific   Lifetime Performance measurement.                         | optional | optional | none       |
-| [`farmManureTrading`](#nutrientCyclefarmManureTrading)     | object | Manure and slurry trading   information Object can be left empty if business has no manure or slurry   trading.                                                           | optional | optional | none       |
+| name                                                       | type    | description                                                                                                                                                               | ExBi      | SuiBi    | dependency |
+|------------------------------------------------------------|---------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|----------|------------|
+| [`animalStock`](#nutrientCycleanimalStock)                 | array   | Animal livestock properties. For   each animal an object inside the array `animalStock` needs to exist. Array   can be left empty if business has no animal livestock.    | optional  | optional | none       |
+| [`storage`](#nutrientCyclestorage)                         | object  | Manure and slurry storage   properties Object can be left empty if business has no manure or slurry   storage.                                                            | optional  | optional | none       |
+| [`fieldSpreading`](#nutrientCyclefieldSpreading)           | object  | Field spreading and application   of farm manure, recycling and mineral fertiliser properties. Object can be   left empty if business has no specific spreading measures. | optional  | optional | none       |
+| [`lifetimePerformance`](#nutrientCyclelifetimePerformance) | object  | Lifetime Performance properties   of `animalStock`. Object can be left empty if `animalStock` has no specific   Lifetime Performance measurement.                         | optional  | optional | none       |
+| [`farmManureTrading`](#nutrientCyclefarmManureTrading)     | object  | Manure and slurry trading   information Object can be left empty if business has no manure or slurry   trading.                                                           | optional  | optional | none       |
+| [`fieldCultivation`](#nutrientCyclefieldCultivation)       | object  | Plant Cultivation information   Object can be left empty if business has no plant cultivations.                                                                           | optional  | optional | none       |
+| `generateReport`                                           | boolean | When set to TRUE PDF-report for   SuisseBilanz Results is generated.                                                                                                      | forbidden | optional | none       |
 
-Based on the number of animals present, their duration of stay on the farm including absences NBCS calculates for each `animalCategoryPRIF` the entirely excreted total nitrogen (NTOT) and the amount of soluble nitrogen (NLOS) as well as the nutrients phosphorus pentoxide (P2O5), potassium oxide (K2O5) and magnesium (MG). Ammonia Emission (NH3) is calculated based on the inputs of `nutrientCycle.animalStock.formOfDetention`, `nutrientCycle.storage` and `nutrientCycle.fieldSpreading` The input of emission modifying factors (EMF) for the correction of the calculated nitrogen and NH3 emissions are optional. The following objects in `nutrientCycle` have optional input fields correcting nutrients by EMF:
+Based on the number of animals present, their duration of stay on the farm including absences NBCS calculates for each `animalCategoryPRIF` the entirely excreted total nitrogen (NTOT) and the amount of soluble nitrogen (NLOS) as well as the nutrients phosphorus pentoxide (P2O5), potassium oxide (K2O5) and magnesium (MG). Ammonia Emission (NH3) is calculated based on the inputs of `nutrientCycle.animalStock.formOfDetention`, `nutrientCycle.storage` and `nutrientCycle.fieldSpreading` The input of emission modifying factors (EMF) for the correction of the calculated nitrogen and NH3 emissions are optional for ExBi. 
+
+The following objects in `nutrientCycle` have optional input fields correcting nutrients by EMF:
 
 * [`nutrientCycle.animalStock.formOfDetention.stall`](#nutrientCycleanimalStockformOfDetentionstall)
 * [`nutrientCycle.animalStock.feeding`](#nutrientCycleanimalStockfeeding)
-* `nutrientCycle.storage.manurePit`
-* `nutrientCycle.storage.slurryTank`
-* `nutrientCycle.fieldSpreading.slurry`
-* `nutrientCycle.fieldSpreading.manure`
-* `nutrientCycle.lifetimePerformance`
+* [`nutrientCycle.storage.manurePit`](#nutrientCyclestoragemanurePit)
+* [`nutrientCycle.storage.slurryTank`](#nutrientCyclestorageslurryTank)
+* [`nutrientCycle.fieldSpreading.slurry`](#nutrientCyclefieldSpreadingslurry)
+* [`nutrientCycle.fieldSpreading.manure`](#nutrientCyclefieldSpreadingmanure)
+* [`nutrientCycle.lifetimePerformance`](#nutrientCyclelifetimePerformance)
 
 #### `nutrientCycle.animalStock`
 The array `animalStock` inside `nutrientCycle ` is needed to percieve informaiton regarding general information of animal livestock, form of animal detention and feeding, and also provides the connecting point between `additionalModules `and `nutrientCycle`.
@@ -335,8 +339,8 @@ Objects and arrays are linked with their respective structure description
 
 | name                                                             | type          | description                                                                                                                     | ExBi     | SuiBi     | dependency           |
 |------------------------------------------------------------------|---------------|---------------------------------------------------------------------------------------------------------------------------------|----------|-----------|----------------------|
-| `fodderConsumption`                                              | number(float) | Consumed fodder in KG per   declared `animalCategoryPRIF` unit. Only allowed for specific   `animalCategoryPRIF`                | optional | optional  | `animalCategoryPRIF` |
-| `concentratedFeedstuffConsumption`                               | number(float) | Totally consumed concentraded   Feedstuff in KG per `animalCategoryPRIF`. Only allowed for specific   `animalCategoryPRIF`      | optional | optional  | `animalCategoryPRIF` |
+| `fodderConsumption`                                              | number(float) | Consumed fodder in kilograms per   declared `animalCategoryPRIF` unit. Only allowed for specific   `animalCategoryPRIF`                | optional | optional  | `animalCategoryPRIF` |
+| `concentratedFeedstuffConsumption`                               | number(float) | Totally consumed concentraded   Feedstuff in kilograms  per `animalCategoryPRIF`. Only allowed for specific   `animalCategoryPRIF`      | optional | optional  | `animalCategoryPRIF` |
 | [`winterFeeding`](#nutrientCycleanimalStockfeedingwinterFeeding) | object        | Information regarding feeding   hatibs during winter per `animalCategoryPRIF`. Only allowed for specific   `animalCategoryPRIF` | optional | forbidden | `animalCategoryPRIF` |
 | [`summerFeeding`](#nutrientCycleanimalStockfeedingsummerFeeding) | object        | Information regarding feeding   hatibs during summer per `animalCategoryPRIF`. Only allowed for specific   `animalCategoryPRIF` | optional | forbidden | `animalCategoryPRIF` |
 
@@ -602,7 +606,7 @@ The object`fieldSpreading` inside `nutrientCycle ` is used to percieve informait
 | name                                                    | type          | description                                                    | ExBi      | SuiBi     | dependency |
 |---------------------------------------------------------|---------------|----------------------------------------------------------------|-----------|-----------|------------|
 | `fertiliserProductCategory`                             | string(code)  | Applied mineral fertiliser   product category.                 | mandatory | mandatory | none       |
-| `quantity`                                              | number(float) | Quantity of applied   `fertiliserProductCategory` in kg.       | mandatory | mandatory | none       |
+| `quantity`                                              | number(float) | Quantity of applied   `fertiliserProductCategory` in kilograms.       | mandatory | mandatory | none       |
 | [`ingredient`](#nutrientCyclefieldspreadingfertiliseringredient) | array         | Nutrient ingredients of applied   `fertiliserProductCategory`. | mandatory | mandatory | none       |
 
 ##### `nutrientCycle.fieldSpreading.recycling`
@@ -622,7 +626,7 @@ The object`fieldSpreading` inside `nutrientCycle ` is used to percieve informait
 | name        | type          | description                                                                                                                               | ExBi      | SuiBi     | dependency |
 |-------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
 | `substance` | string(code)  | Nutrient substance for   declaration of quantity. Mandatory/allowed inputs for   `fertiliserProductCategory`: `NTOT`, `P2O5`, `K2O`, `MG` | mandatory | mandatory | none       |
-| `quantity`  | number(float) | Quantity of declared `substance`   per kg of `fertiliserProductCategory`                                                                  | mandatory | mandatory | none       |
+| `quantity`  | number(float) | Quantity of declared `substance`   per kilograms of `fertiliserProductCategory`                                                                  | mandatory | mandatory | none       |
 
 ##### `nutrientCycle.fieldSpreading.recycling.ingredient`
 
@@ -665,8 +669,8 @@ The object `lifetimePerformance` inside `nutrientCycle` is used to percieve info
 
 | name         | type          | description                                                                                                                                                                                                         | ExBi     | SuiBi    | dependency           |
 |--------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|----------|----------------------|
-| `dailyGain`  | number(float) | Average daily weight gain in kg   per beef cattle animal.  Input for   adjustment of nutrient excretion. Only allowed if `animalCategoryPRIF`   belonging to `animalGroup` beef cattle is declared in `animalStock. | optional | optional | `animalCategoryPRIF` |
-| `liveWeight` | number(float) | Average live weight in kg per   beef cattle animal. Input for adjustment of nutrient excretion. Only allowed   if `animalCategoryPRIF` belonging to `animalGroup` beef cattle is declared in   `animalStock.        | optional | optional | `animalCategoryPRIF` |
+| `dailyGain`  | number(float) | Average daily weight gain in kilograms per beef cattle animal.  Input for   adjustment of nutrient excretion. Only allowed if `animalCategoryPRIF`   belonging to `animalGroup` beef cattle is declared in `animalStock. | optional | optional | `animalCategoryPRIF` |
+| `liveWeight` | number(float) | Average live weight in kilograms per   beef cattle animal. Input for adjustment of nutrient excretion. Only allowed   if `animalCategoryPRIF` belonging to `animalGroup` beef cattle is declared in   `animalStock.        | optional | optional | `animalCategoryPRIF` |
 
 ##### `nutrientCycle.lifetimePerformance.dairyCattle`
 
@@ -674,7 +678,7 @@ The object `lifetimePerformance` inside `nutrientCycle` is used to percieve info
 
 | name    | type          | description                                                                                                                                                                                                               | ExBi      | SuiBi     | dependency           |
 |---------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|----------------------|
-| `value` | number(float) | Average yearly milk production   in kg per dairy cattle animal. Input for adjustment of nutrient excretion.   Only allowed if `animalCategoryPRIF` belonging to `animalGroup` dairy cattle   is declared in `animalStock. | mandatory | mandatory | `animalCategoryPRIF` |
+| `value` | number(float) | Average yearly milk production   in kilograms per dairy cattle animal. Input for adjustment of nutrient excretion.   Only allowed if `animalCategoryPRIF` belonging to `animalGroup` dairy cattle   is declared in `animalStock. | mandatory | mandatory | `animalCategoryPRIF` |
 
 #### `nutrientCycle.fodder`
 The object `fodder` inside `nutrientCycle` is used to percieve information regarding avaliable fodder by declaring fodder `supply`, `dispense` and `cropFromNonFodderCropland`. The input is balanced with fodder consumption of declared `animalCategoryPRIF` from `animalStock` resulting in fodder balance. Balance can be corrected by declaring `proportionStorageLoss` and `totalBalanceErrorMargin`.
@@ -732,7 +736,7 @@ The object `fodder` inside `nutrientCycle` is used to percieve information regar
 
 | name                   | type          | description                                                                                                                    | ExBi      | SuiBi     | dependency |
 |------------------------|---------------|--------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
-| `quantity`             | number(float) | Quantity of supplied, dispensed   or harvest from non fodder cropland `feedstuffProductType` per kg dry matter   substance     | mandatory | mandatory | none       |
+| `quantity`             | number(float) | Quantity of supplied, dispensed   or harvest from non fodder cropland `feedstuffProductType` per kilograms dry matter   substance     | mandatory | mandatory | none       |
 | `feedstuffProductType` | string(code)  | Type of fodder product supplied,   dispensed or harvested form non fodder croppland. Only fodder products as   input possible. | mandatory | mandatory | none       |
 | `dryMatterContent`     | number(float) | Percentage of dry matter for the   declared `feedstuffProductType`.                                                            | mandatory | mandatory | none       |
 
@@ -778,37 +782,31 @@ The object `fieldCultivation` inside `nutrientCycle` is used to percieve informa
 
 **Object Structure Description**
 
-| name                                                                   | type          | description                                                                                | ExBi     | SuiBi    | dependency |
-|------------------------------------------------------------------------|---------------|--------------------------------------------------------------------------------------------|----------|----------|------------|
-| [`trading`](#nutrientCyclefoddertrading)                                     | object        | Object fodder trading input for   fodder balance calculation.                              | optional | optional | none       |
-| [`cropFromNonFodderCropland`](#nutrientCyclefoddercropFromNonFodderCropland) | object        | Object fodder from non fodder cultivation cropland input for fodder balance calculation. For each fodder product one object needs to be declared. | optional | optional | none       |
-| `proportionStorageLoss`                                                | number(float) | Percentage storage loss for   fodder balance calculation.                                  | optional | optional | none       |
-| `totalBalanceErrorMargin`                                              | number(float) | Percentage storage loss for   fodder balance calculation.                                  | optional | optional | none       |
+| name                                                             | type          | description                                                                                                                                                | ExBi     | SuiBi    | dependency |
+|------------------------------------------------------------------|---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|----------|------------|
+| `buildingZoneAreaSize`                                           | number(float) | Percentage storage loss for   fodder balance calculation.                                                                                                  | optional | optional | none       |
+| [`fodderCropland`](#nutrientCyclefieldCultivationfodderCropland) | array         | Object fodder cropland input for   cultivations of the category fodder cropland. For each   `agronomicCropCategory` one object needs to be decleared.      | optional | optional | none       |
+| [`arableLand`](#nutrientCyclefieldCultivationarableLand)         | array         | Object fodder cropland input for   cultivations of the category arable land. For each `agronomicCropCategory`   one object needs to be decleared.          | optional | optional | none       |
+| [`special`](#nutrientCyclefieldCultivationspecial)               | array         | Object fodder cropland input for   cultivations of the category special cultivations. For each   `agronomicCropCategory` one object needs to be decleared. | optional | optional | none       |
 
-##### `nutrientCycle.fodder.trading`
-
-**Object Structure Description**
-
-| name                                        | type  | description                                          | ExBi     | SuiBi    | dependency |
-|---------------------------------------------|-------|------------------------------------------------------|----------|----------|------------|
-| [`supply`](#nutrientCyclefoddertradingsupply)     | array | Object fodder supply input for supplied fodder. For each supply one object needs to be declared.    | optional | optional | none       |
-| [`dispense`](#nutrientCyclefoddertradingdispense) | array | Object fodder dispense input for dispensed fodder. For each dispense one object needs to be declared. | optional | optional | none       |
-
-##### `nutrientCycle.fodder.trading.supply`
+##### `nutrientCycle.fieldCultivation.fodderCropland`
 
 **Object Structure Description**
 
-| name                   | type          | description                                                                                                                    | ExBi      | SuiBi     | dependency |
-|------------------------|---------------|--------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
-| `quantity`             | number(float) | Quantity of supplied, dispensed   or harvest from non fodder cropland `feedstuffProductType` per kg dry matter   substance     | mandatory | mandatory | none       |
-| `feedstuffProductType` | string(code)  | Type of fodder product supplied,   dispensed or harvested form non fodder croppland. Only fodder products as   input possible. | mandatory | mandatory | none       |
-| `dryMatterContent`     | number(float) | Percentage of dry matter for the   declared `feedstuffProductType`.                                                            | mandatory | mandatory | none       |
+| name                         | type          | description                                                                                                                                                                                                       | ExBi        | SuiBi       | dependency |
+|------------------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|-------------|------------|
+| `agronomicCropCategory`      | string(code)  | Category of agronimic   cultivation. Only cultivation categories belonging to the cateroy of the   object allowed.                                                                                                | mandatory   | mandatory   | none       |
+| `cultivationType`            | number(id)    | Type of cultivation usage.   Depending on input, declared `agronomicCropCategory` is used for nutrient   balance calculation and `areaSize` is included in main crop area.                                        | mandatory   | mandatory   | none       |
+| `fieldName`                  | string        | Name given to the small-scale   part of the total area of all cultivations specifically for the   `agronomicCropCategory`. Only allowed for object `fodderCropland`                                               | optional    | optional    | none       |
+| `areaSize`                   | number(float) | Size of declared   `agronomicCropCategory` Area in square meters.                                                                                                                                                 | mandatory   | mandatory   | none       |
+| `yieldPerSquareMeasure`      | number(float) | Yield of declared `agronomicCropCategory` in kilograms per square meters. Input is only allowed if nutrition requirement form `agronomicCropCategory` is calculated via `yieldPerSquareMeasure`.                                                                                                                                       | conditional | conditional | none       |
+| `hasLongTermYieldDivergence` | boolean       | If yield is above/below the   standard yield. Set true if average yields of the declared   `agronomicCropCategory` of last 3 years are above or below the standard   yield. Only allowed for object `arableLand`  | conditional | conditional | none       |
 
-##### `nutrientCycle.fodder.trading.dispense`
-See [`fodder.trading.supply`](#nutrientCyclefoddertradingsupply)
+##### `nutrientCycle.fieldCultivation.arableLand`
+See [`fieldCultivation.fodderCropland`](#nutrientCyclefieldCultivationfodderCropland)
 
-##### `nutrientCycle.fodder.cropFromNonFodderCropland`
-See [`fodder.trading.supply`](#nutrientCyclefoddertradingsupply)
+##### `nutrientCycle.fieldCultivation.special`
+See [`fieldCultivation.fodderCropland`](#nutrientCyclefieldCultivationfodderCropland)
 
 # Difference between Planning Balance and Control Balance
 
