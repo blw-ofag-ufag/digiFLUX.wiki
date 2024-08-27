@@ -677,7 +677,7 @@ The object `lifetimePerformance` inside `nutrientCycle` is used to percieve info
 | `value` | number(float) | Average yearly milk production   in kg per dairy cattle animal. Input for adjustment of nutrient excretion.   Only allowed if `animalCategoryPRIF` belonging to `animalGroup` dairy cattle   is declared in `animalStock. | mandatory | mandatory | `animalCategoryPRIF` |
 
 #### `nutrientCycle.fodder`
-The object `fodder` inside `nutrientCycle` is used to percieve information regarding avaliable fodder. The input is balanced with fodder consumption of declared `animalCategoryPRIF` from `animalStock` resulting in fodder balance. Balance can be corrected by declaring `proportionStorageLoss` and `totalBalanceErrorMargin`.
+The object `fodder` inside `nutrientCycle` is used to percieve information regarding avaliable fodder by declaring fodder `supply`, `dispense` and `cropFromNonFodderCropland`. The input is balanced with fodder consumption of declared `animalCategoryPRIF` from `animalStock` resulting in fodder balance. Balance can be corrected by declaring `proportionStorageLoss` and `totalBalanceErrorMargin`.
 
 **JSON Object Structure**
 
@@ -705,6 +705,74 @@ The object `fodder` inside `nutrientCycle` is used to percieve information regar
             ],
             "proportionStorageLoss": 0,
             "totalBalanceErrorMargin": 0
+        }
+```
+
+**Object Structure Description**
+
+| name                                                                   | type          | description                                                                                | ExBi     | SuiBi    | dependency |
+|------------------------------------------------------------------------|---------------|--------------------------------------------------------------------------------------------|----------|----------|------------|
+| [`trading`](#nutrientCyclefoddertrading)                                     | object        | Object fodder trading input for   fodder balance calculation.                              | optional | optional | none       |
+| [`cropFromNonFodderCropland`](#nutrientCyclefoddercropFromNonFodderCropland) | object        | Object fodder from non fodder cultivation cropland input for fodder balance calculation. For each fodder product one object needs to be declared. | optional | optional | none       |
+| `proportionStorageLoss`                                                | number(float) | Percentage storage loss for   fodder balance calculation.                                  | optional | optional | none       |
+| `totalBalanceErrorMargin`                                              | number(float) | Percentage storage loss for   fodder balance calculation.                                  | optional | optional | none       |
+
+##### `nutrientCycle.fodder.trading`
+
+**Object Structure Description**
+
+| name                                        | type  | description                                          | ExBi     | SuiBi    | dependency |
+|---------------------------------------------|-------|------------------------------------------------------|----------|----------|------------|
+| [`supply`](#nutrientCyclefoddertradingsupply)     | array | Object fodder supply input for supplied fodder. For each supply one object needs to be declared.    | optional | optional | none       |
+| [`dispense`](#nutrientCyclefoddertradingdispense) | array | Object fodder dispense input for dispensed fodder. For each dispense one object needs to be declared. | optional | optional | none       |
+
+##### `nutrientCycle.fodder.trading.supply`
+
+**Object Structure Description**
+
+| name                   | type          | description                                                                                                                    | ExBi      | SuiBi     | dependency |
+|------------------------|---------------|--------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
+| `quantity`             | number(float) | Quantity of supplied, dispensed   or harvest from non fodder cropland `feedstuffProductType` per kg dry matter   substance     | mandatory | mandatory | none       |
+| `feedstuffProductType` | string(code)  | Type of fodder product supplied,   dispensed or harvested form non fodder croppland. Only fodder products as   input possible. | mandatory | mandatory | none       |
+| `dryMatterContent`     | number(float) | Percentage of dry matter for the   declared `feedstuffProductType`.                                                            | mandatory | mandatory | none       |
+
+##### `nutrientCycle.fodder.trading.dispense`
+See [`fodder.trading.supply`](#nutrientCyclefoddertradingsupply)
+
+##### `nutrientCycle.fodder.cropFromNonFodderCropland`
+See [`fodder.trading.supply`](#nutrientCyclefoddertradingsupply)
+
+#### `nutrientCycle.fieldCultivation`
+The object `fieldCultivation` inside `nutrientCycle` is used to percieve information plant cultivations, resulting in the calculation for yield and nutrient requirement by declaring cultivations of the categories `fodderCropland`, `arableLand` and `special`. Depending on the cultivation category, different input fields are allowed and/or required. The resulting nutrient requirement is finally balanced with the calculated nutrient accumulation for the final nutrient balance.
+
+**JSON Object Structure**
+
+```yaml
+        "fieldCultivation": {
+            "buildingZoneAreaSize": 0,
+            "fodderCropland": [{
+                    "agronomicCropCategory": "string",
+                    "areaSize": 0,
+                    "yieldPerSquareMeasure": 0,
+                    "cultivationType": 0,
+                    "fieldName": "string"
+                }
+            ],
+            "arableLand": [{
+                    "agronomicCropCategory": "string",
+                    "areaSize": 0,
+                    "yieldPerSquareMeasure": 0,
+                    "cultivationType": 0,
+                    "hasLongTermYieldDivergence": true
+                }
+            ],
+            "special": [{
+                    "agronomicCropCategory": "string",
+                    "areaSize": 0,
+                    "cultivationType": 0,
+                    "yieldPerSquareMeasure": 0
+                }
+            ]
         }
 ```
 
