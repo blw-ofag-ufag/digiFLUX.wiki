@@ -46,9 +46,6 @@ If attributes of API-request and response body JSON-sctructure are defined in Sw
 # Main architectural properties
 NBCS persists only of a backend layer. There is neither a frontend nor a database layer allowing FMIS to provide frontend solutions for customers. Subsequently NBCS does not store any calculation results. However, dontrol balances can be transmitted from NBCS to the digiFLUX-core service via API-endpoint, in order to be persisted. 
 
-
-
-
 # 1. Calculate a Planning Balance
 A planning balance can be calculated with both calculation methods "Extended Balance" (ExBi) and SuiBi. 
 
@@ -59,7 +56,6 @@ While SuiBi corresponds to the calculation methodology, which is relevant to enf
 **Important:**
 
 This document does not define the mandatory SuiBi inputs which are specified by the Ordinance on direct payments. This document solely describes the functions of the NBCS, its API-endpoints and the required request body arrays, objects and fields which are necessary for the correct funtionality. 
-
 
 ## Request Structure 
 
@@ -807,6 +803,23 @@ See [`fieldCultivation.fodderCropland`](#nutrientCyclefieldCultivationfodderCrop
 
 ##### `nutrientCycle.fieldCultivation.special`
 See [`fieldCultivation.fodderCropland`](#nutrientCyclefieldCultivationfodderCropland)
+
+### `impex`
+With IMPEX it is possible to calculate a non standardized nutrient excretion per animal based on animal and feedstuff inventory at beginning and at the end of a calculation period. calculates. With regard to the subsequent nutrient balance (ExBi & SuiBi), the number of nutrients produced and reused within the farm is analysed, taking numerous factors into account. Nutrients are generally balanced per farm. 
+
+**Object Structure Description**
+
+| name                                                       | type    | description                                                                                                                                                               | ExBi      | SuiBi    | dependency |
+|------------------------------------------------------------|---------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|----------|------------|
+| [`animalStock`](#nutrientCycleanimalStock)                 | array   | Animal livestock properties. For   each animal an object inside the array `animalStock` needs to exist. Array   can be left empty if business has no animal livestock.    | optional  | optional | none       |
+| [`storage`](#nutrientCyclestorage)                         | object  | Manure and slurry storage   properties Object can be left empty if business has no manure or slurry   storage.                                                            | optional  | optional | none       |
+| [`fieldSpreading`](#nutrientCyclefieldSpreading)           | object  | Field spreading and application   of farm manure, recycling and mineral fertiliser properties. Object can be   left empty if business has no specific spreading measures. | optional  | optional | none       |
+| [`lifetimePerformance`](#nutrientCyclelifetimePerformance) | object  | Lifetime Performance properties   of `animalStock`. Object can be left empty if `animalStock` has no specific   Lifetime Performance measurement.                         | optional  | optional | none       |
+| [`farmManureTrading`](#nutrientCyclefarmManureTrading)     | object  | Manure and slurry trading   information Object can be left empty if business has no manure or slurry   trading.                                                           | optional  | optional | none       |
+| [`fieldCultivation`](#nutrientCyclefieldCultivation)       | object  | Plant Cultivation information   Object can be left empty if business has no plant cultivations.                                                                           | optional  | optional | none       |
+| `generateReport`                                           | boolean | When set to TRUE PDF-report for   SuisseBilanz Results is generated.                                                                                                      | forbidden | optional | none       |
+
+Based on the number of animals present, their duration of stay on the farm including absences NBCS calculates for each `animalCategoryPRIF` the entirely excreted total nitrogen (NTOT) and the amount of soluble nitrogen (NLOS) as well as the nutrients phosphorus pentoxide (P2O5), potassium oxide (K2O5) and magnesium (MG). Ammonia Emission (NH3) is calculated based on the inputs of `nutrientCycle.animalStock.formOfDetention`, `nutrientCycle.storage` and `nutrientCycle.fieldSpreading` The input of emission modifying factors (EMF) for the correction of the calculated nitrogen and NH3 emissions are optional for ExBi. 
 
 # Difference between Planning Balance and Control Balance
 
