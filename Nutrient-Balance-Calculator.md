@@ -124,7 +124,7 @@ The following objects in `nutrientCycle` have optional input fields correcting n
 * [`nutrientCycle.lifetimePerformance`](#nutrientCyclelifetimePerformance)
 
 #### `nutrientCycle.animalStock`
-The array `animalStock` inside `nutrientCycle ` is needed to percieve informaiton regarding general information of animal livestock, form of animal detention and feeding, and also provides the connecting point between `additionalModules `and `nutrientCycle`.
+The array `animalStock` inside `nutrientCycle ` is needed to percieve informaiton regarding general information of animal livestock, form of animal detention and feeding, and also provides the connecting point between `additionalModules `and `nutrientCycle`. For each `animalCategoryPRIF` one `animalStock` object has to be declared. Information regarding form of detention such as grazing and housing have to be declared for each `animalCategoryPRIF` separately.
 
 **JSON Object Structure**
 
@@ -805,7 +805,7 @@ See [`fieldCultivation.fodderCropland`](#nutrientCyclefieldCultivationfodderCrop
 See [`fieldCultivation.fodderCropland`](#nutrientCyclefieldCultivationfodderCropland)
 
 ### `impex`
-With IMPEX it is possible to calculate a non standardized nutrient excretion per animal based on animal and feedstuff inventory at beginning and at the end of a calculation period. calculates. With regard to the subsequent nutrient balance (ExBi & SuiBi), the number of nutrients produced and reused within the farm is analysed, taking numerous factors into account. Nutrients are generally balanced per farm. 
+With the IMPEX-module it is possible to calculate a non standardized nutrient excretion per animal based on animal and feed stuff inventory at beginning and at the end of a calculation period. However it has to be taken into account, that only NTOT, NLOS and P2O5 excretion are calculated within the IMPEX module. IMPEX can be calculated without an input for the object `nutrientCycle`. Also IMPEX reports can be generated independently. Multiple `impex` objects can be declared. Notheless only one object can be declared per `impexCategory`. The result of the calculation is a single result for each nutrient per declared `impex` object. 
 
 **Object Structure Description**
 
@@ -819,7 +819,13 @@ With IMPEX it is possible to calculate a non standardized nutrient excretion per
 | [`fieldCultivation`](#nutrientCyclefieldCultivation)       | object  | Plant Cultivation information   Object can be left empty if business has no plant cultivations.                                                                           | optional  | optional | none       |
 | `generateReport`                                           | boolean | When set to TRUE PDF-report for   SuisseBilanz Results is generated.                                                                                                      | forbidden | optional | none       |
 
-Based on the number of animals present, their duration of stay on the farm including absences NBCS calculates for each `animalCategoryPRIF` the entirely excreted total nitrogen (NTOT) and the amount of soluble nitrogen (NLOS) as well as the nutrients phosphorus pentoxide (P2O5), potassium oxide (K2O5) and magnesium (MG). Ammonia Emission (NH3) is calculated based on the inputs of `nutrientCycle.animalStock.formOfDetention`, `nutrientCycle.storage` and `nutrientCycle.fieldSpreading` The input of emission modifying factors (EMF) for the correction of the calculated nitrogen and NH3 emissions are optional for ExBi. 
+
+**Using IMPEX Result for Nutrinet Balance Calculation**
+If desired, the calculated nutrient excretion can be used for the calculation of the nutrient balance (SuiBi & Exbi). In order to acess this functionality the following conditions have to be fulfilled:
+1. The exact `animalCategoryPRIF` for which the nutrient excretion should be imported form the IMPEX result needs to be declared inside the objects `nutrientCycle.animalStock` as well as inside the object `additionalModules.impex.balanceLowerBound`
+2. For the `animalCategoryPRIF` for which the nutrient excretion should be imported form the IMPEX result the flag `hasImpexDerivedExcretion` needs to be set to true inside the object `nutrientCycle.animalStock`.
+
+Resulting nutrient excretion from IMPEX can be transferred for multiple `animalCategoryPRIF` if the conditions above are fulfilled. If in `nutrientCycle.animalStock` the same `animalCategoryPRIF`, for which nutrient excretion is transferred from IMPEX , is present multiple times, the result form IMPEX is distributed over all identical `animalCategoryPRIF` inside the object `nutrientCycle.animalStock` according to the declared livestock quantity .
 
 # Difference between Planning Balance and Control Balance
 
