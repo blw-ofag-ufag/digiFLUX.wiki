@@ -236,8 +236,8 @@ Objects and arrays are linked with their respective structure description
 
 | name          | type          | description                                                                                                  | ExBi      | SuiBi     | dependency |
 |---------------|---------------|--------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
-| `quantity`    | number(float) | Number of `animalCategoryPRIF`   relevant for the calculation of the NB according to animal tracing.         | mandatory | mandatory | none       |
-| `durationSum` | number(id)    | Number of `animalCategoryPRIF`   in days relevant for the calculation of the NB according to animal tracing. | mandatory | mandatory | none       |
+| `quantity`    | number(float) | Number of `animalCategoryPRIF` according to animal tracing.         | mandatory | mandatory | none       |
+| `durationSum` | number(id)    | Number of `animalCategoryPRIF`   in days according to animal tracing. | mandatory | mandatory | none       |
 
 ##### `nutrientCycle.animalStock.livestockReportedViaAnimalTracingFinal`
 
@@ -245,8 +245,8 @@ Objects and arrays are linked with their respective structure description
 
 | name          | type          | description                                                                                                                                      | ExBi      | SuiBi     | dependency |
 |---------------|---------------|--------------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
-| `quantity`    | number(float) | Number of `animalCategoryPRIF`   relevant for the calculation of the NB according to animal tracing and after   cantonal correction.             | mandatory | mandatory | none       |
-| `durationSum` | number(id)    | Number of   `animalCategoryPRIF`  in days relevant   for the calculation of the NB according to animal tracing and after cantonal   correction.  | mandatory | mandatory | none       |
+| `quantity`    | number(float) | Number of `animalCategoryPRIF`   according to animal tracing and after   cantonal correction.             | mandatory | mandatory | none       |
+| `durationSum` | number(id)    | Number of   `animalCategoryPRIF`  in days according to animal tracing and after cantonal   correction.  | mandatory | mandatory | none       |
 
 ##### `nutrientCycle.animalStock.selfReportedLivestock`
 
@@ -942,6 +942,17 @@ See [`impex.animalStock.beginningInventory`](#additionalModulesimpexanimalStockb
 | `beginningInventory`                                                    | number(float) | Quantity in kilograms for  of declared `feedstuffProductType` during   begin of impex period. Quantity in kilograms dry substance for roughage feed   stuff, in kilogram total feed stuff for concentrtated feed stuff or in   kilogram solid substance for other feed stuff categories. | mandatory   | mandatory   | none                   |
 | `endingInventory`                                                       | number(float) | Quantity in kilograms for  of declared `feedstuffProductType` during   end of impex period. Quantity in kilograms dry substance for roughage feed   stuff, in kilogram total feed stuff for concentrtated feed stuff or in kilogram   solid substance for other feed stuff categories.   | mandatory   | mandatory   | none                   |
 | [`trading`](#additionalModulesimpexfeedstufftrading)                     | object        | Object trading for declaration   of supply and dispense of declared `feedstuffProductType`.                                                                                                                                                                                              | optional    | optional    | none                   |
+
+##### `additionalModules.impex.feedstuff.nutritionalValues`
+
+**Object Structure Description**
+
+| name                  | type          | description                                                                                                                                                                                                                                                                 | ExBi        | SuiBi       | dependency             |
+|-----------------------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|-------------|------------------------|
+| `dryMatterContent`    | date          | Content of dry matter in   kilograms. For  `feedstuffProductType`   belonging to category concentrated fodder kilograms per kilogram dry   substance. For the rest kilograms per kilogram solid matter. Only allowed for   `feedstuffProductType` without standard content. | conditional | conditional | `feedstuffProductType` |
+| `energyContent`       | number(float) | Energy content in megajoule.   For  `feedstuffProductType` belonging   to category concentrated fodder kilograms per kilogram dry substance. For the   rest kilograms per kilogram solid matter. Only allowed for `feedstuffProductType`   without standard content.        | conditional | conditional | `feedstuffProductType` |
+| `crudeProteinContent` | number(float) | Content of crude protein in   grams. For  `feedstuffProductType`   belonging to category concentrated fodder kilograms per kilogram dry   substance. For the rest kilograms per kilogram solid matter. Only allowed for   `feedstuffProductType` without standard content.  | conditional | conditional | `feedstuffProductType` |
+| `phosphorContent`     | number(float) | Content of phosphor in grams.   For  `feedstuffProductType` belonging   to category concentrated fodder kilograms per kilogram dry substance. For the   rest kilograms per kilogram solid matter. Only allowed for `feedstuffProductType`   without standard content.       | conditional | conditional | `feedstuffProductType` |
 
 ##### `additionalModules.impex.feedstuff.trading`
 
