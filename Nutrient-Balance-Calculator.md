@@ -804,8 +804,124 @@ See [`fieldCultivation.fodderCropland`](#nutrientCyclefieldCultivationfodderCrop
 ##### `nutrientCycle.fieldCultivation.special`
 See [`fieldCultivation.fodderCropland`](#nutrientCyclefieldCultivationfodderCropland)
 
-### `additionalModules.impex`
+### `additionalModules`
+
+With the object `additionalModules` it is possible declare input for a non standardized animal nutrient excretion calculation. This corrected nutrient excretion can subsequently be used for the calculation of NB inside `nutrientCycle`, without having to extract the results manually. `additionalModules` is divided into the objects `impex` and `linearCorrection`, which both can be used independently from each other as well as independent form the object `nutrientCycle`. For both additional modules separate result pdf reports can be generated
+
+#### `additionalModules.impex`
 With the IMPEX-module it is possible to calculate a non standardized nutrient excretion per animal based on animal and feed stuff inventory at beginning and at the end of a calculation period. However it has to be taken into account, that only NTOT, NLOS and P2O5 excretion are calculated within the IMPEX module. IMPEX can be calculated without an input for the object `nutrientCycle`. Also IMPEX reports can be generated independently. Multiple `impex` objects can be declared. Notheless only one object can be declared per `impexCategory`. The result of the calculation is a single result for each nutrient per declared `impex` object. 
+
+
+**JSON Object Structure**
+
+```yaml
+        "impex": [{
+                "impexCategory": "string",
+                "periodStartDate": "1111-11-11",
+                "periodEndDate": "1111-11-11",
+                "animalStock": [{
+                        "animalCategoryIMPEX": "string",
+                        "customAnimalCategoryName": "string",
+                        "stableCapacity": 0,
+                        "beginningInventory": {
+                            "declarationDayQuantity": 0,
+                            "livingWeight": 0
+                        },
+                        "endingInventory": {
+                            "declarationDayQuantity": 0,
+                            "livingWeight": 0
+                        },
+                        "trading": {
+                            "supply": [{
+                                    "date": "1111-11-11",
+                                    "quantity": 0,
+                                    "sumLivingWeight": 0,
+                                    "isHeavyWeightCategory": true
+                                }
+                            ],
+                            "dispense": [{
+                                    "date": "1111-11-11",
+                                    "quantity": 0,
+                                    "sumLivingWeight": 0,
+                                    "sumSlaughterWeight": 0,
+                                    "isHeavyWeightCategory": true,
+                                    "isSkinned": true
+                                }
+                            ]
+                        },
+                        "broilerRotation": [{
+                                "stableNr": 0,
+                                "minimumStableDaysOccupiedPerYear": 0,
+                                "rotation": [{
+                                        "rotationNr": 0,
+                                        "stabling": {
+                                            "date": "1111-11-11",
+                                            "declarationDayQuantity": 0
+                                        },
+                                        "slaughter": [{
+                                                "slaughterNr": 0,
+                                                "date": "1111-11-11",
+                                                "sumLivingWeight": 0,
+                                                "declarationDayQuantity": 0
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "feedstuff": [{
+                        "customFeedstuffCategoryName": "string",
+                        "feedstuffProductType": "string",
+                        "nutritionalValues": {
+                            "dryMatterContent": 0,
+                            "energyContent": 0,
+                            "crudeProteinContent": 0,
+                            "phosphorContent": 0
+                        },
+                        "beginningInventory": 0,
+                        "endingInventory": 0,
+                        "trading": {
+                            "supply": [{
+                                    "date": "1111-11-11",
+                                    "quantity": 0
+                                }
+                            ],
+                            "dispense": [{
+                                    "date": "1111-11-11",
+                                    "quantity": 0
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "balanceLowerBound": [{
+                        "animalCategoryPRIF": 0,
+                        "livestockReportViaAnimalTracingOriginal": {
+                            "quantityTotal": 0,
+                            "surveyFarmDetails": {
+                                "quantity": 0,
+                                "durationSum": 0
+                            }
+                        },
+                        "livestockReportedViaAnimalTracingFinal": {
+                            "quantityTotal": 0,
+                            "surveyFarmDetails": {
+                                "quantity": 0,
+                                "durationSum": 0
+                            }
+                        },
+                        "selfReportedLivestock": {
+                            "averageQuantity": 0,
+                            "durationSum": 0
+                        }
+                    }
+                ],
+                "generateReport": true
+            }
+        ]
+```
 
 **Object Structure Description**
 
@@ -821,6 +937,7 @@ With the IMPEX-module it is possible to calculate a non standardized nutrient ex
 
 
 **Using IMPEX Result for Nutrinet Balance Calculation**
+
 If desired, the calculated nutrient excretion can be used for the calculation of the nutrient balance (SuiBi & Exbi). In order to acess this functionality the following conditions have to be fulfilled:
 1. The exact `animalCategoryPRIF` for which the nutrient excretion should be imported form the IMPEX result needs to be declared inside the objects `nutrientCycle.animalStock` as well as inside the object `additionalModules.impex.balanceLowerBound`
 2. For the `animalCategoryPRIF` for which the nutrient excretion should be imported form the IMPEX result the flag `hasImpexDerivedExcretion` needs to be set to true inside the object `nutrientCycle.animalStock`.
