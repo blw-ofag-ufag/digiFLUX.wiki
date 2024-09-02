@@ -946,7 +946,7 @@ With the IMPEX-module it is possible to calculate a non standardized nutrient ex
 | `generateReport`                                                | boolean      | When set to TRUE PDF-report for   IMPEX results is generated.                                                                                                                                                | forbidden | optional  | none       |
 
 
-**Transfer `impex` Result to `nutrientCycle` **
+**Transfer `impex` Result to `nutrientCycle`**
 
 If desired, the calculated nutrient excretion can be used for the calculation of the nutrient balance (SuiBi & Exbi). In order to acess this functionality the following conditions have to be fulfilled:
 1. The exact `animalCategoryPRIF` for which the nutrient excretion should be imported form the IMPEX result needs to be declared inside the objects `nutrientCycle.animalStock` as well as inside the object `additionalModules.impex.balanceLowerBound`
