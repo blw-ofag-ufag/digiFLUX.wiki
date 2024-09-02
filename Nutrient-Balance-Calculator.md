@@ -64,7 +64,7 @@ This document does not define the mandatory SuiBi inputs which are specified by 
 
 ### General request logic
 
-Transmitted input fields determine not only the constants which are chosen for the NB calculation but also the methodology being used for different calculation steps. Several input fields are specific for `animalCategoryPRIF` and `stableSystem`. Depending on which `animalCategoryPRIF` and `stableSystem` are chosen, different constants are chosen and alternative calculation steps will be carried out. Errors do only appear, for fields where conditions for dependency are not met or fields which are forbidden. Fields which are methodolocially not relevant for a certain `animalCategoryPRIF` or a certain `stableSystem` are simply ignored by the NBCS-
+Transmitted input fields determine not only the constants which are chosen for the nutrient balance calculation but also the methodology being used for different calculation steps. Several input fields are specific for `animalCategoryPRIF` and `stableSystem`. Depending on which `animalCategoryPRIF` and `stableSystem` are chosen, different constants are chosen and alternative calculation steps will be carried out. Errors do only appear, for fields where conditions for dependency are not met or fields which are forbidden. Fields which are methodolocially not relevant for a certain `animalCategoryPRIF` or a certain `stableSystem` are simply ignored by the NBCS-
 
 e.g. ExBi
 > For `stableSystem` of the `zoologicalAnimal` bovine an input for the field `stableManureRemovalFrequency` does technically make no sense, as `stableManureRemovalFrequency` is only methodologically relevant for `stableSystem` of the `zoologicalAnimal` poultry. <u>No error occurs, the field is simply ignored.</u>
@@ -809,10 +809,17 @@ See [`fieldCultivation.fodderCropland`](#nutrientCyclefieldCultivationfodderCrop
 
 ### `additionalModules`
 
-With the object `additionalModules` it is possible declare input for a non standardized animal nutrient excretion calculation. This corrected nutrient excretion can subsequently be used for the calculation of NB inside `nutrientCycle`, without having to extract the results manually. `additionalModules` is divided into the objects `impex` and `linearCorrection`, which both can be used independently from each other as well as independent form the object `nutrientCycle`. For both additional modules separate result pdf reports can be generated
+With the object `additionalModules` it is possible declare input for a non standardized animal nutrient excretion calculation. This corrected nutrient excretion can subsequently be used for the calculation of nutrient balance inside `nutrientCycle`, without having to extract the results manually. `additionalModules` is divided into the objects `impex` and `linearCorrection`, which both can be used independently from each other as well as independent form the object `nutrientCycle`. For both additional modules separate result pdf reports can be generated
 
 #### `additionalModules.impex`
-With the IMPEX-module it is possible to calculate a non standardized nutrient excretion per animal based on animal and feed stuff inventory at beginning and at the end of a calculation period. However it has to be taken into account, that only NTOT, NLOS and P2O5 excretion are calculated within the IMPEX module. IMPEX can be calculated without an input for the object `nutrientCycle`. Also IMPEX reports can be generated independently. Multiple `impex` objects can be declared. Notheless only one object can be declared per `impexCategory`. The result of the calculation is a single result for each nutrient per declared `impex` object. 
+With the IMPEX-module it is possible to calculate a non standardized nutrient excretion per animal based on animal and feed stuff inventory at beginning and at the end of a calculation period. However it has to be taken into account, that only NTOT and P2O5 excretion are calculated within the IMPEX module.  
+
+**Key Characteristics**
+* `impex`can be calculated without an input for the object `nutrientCycle`. 
+* Multiple `impex` objects can be declared. 
+* Only one `impex` object can be declared per `impexCategory`. 
+* `impex` PDF reports can be generated independently from each other.  
+* The result of the calculation is a single result for each nutrient per declared `impex` object. 
 
 
 **JSON Object Structure**
@@ -939,7 +946,7 @@ With the IMPEX-module it is possible to calculate a non standardized nutrient ex
 | `generateReport`                                                | boolean      | When set to TRUE PDF-report for   IMPEX results is generated.                                                                                                                                                | forbidden | optional  | none       |
 
 
-**Using IMPEX Result for Nutrinet Balance Calculation**
+**Transfer `impex` Result to `nutrientCycle` **
 
 If desired, the calculated nutrient excretion can be used for the calculation of the nutrient balance (SuiBi & Exbi). In order to acess this functionality the following conditions have to be fulfilled:
 1. The exact `animalCategoryPRIF` for which the nutrient excretion should be imported form the IMPEX result needs to be declared inside the objects `nutrientCycle.animalStock` as well as inside the object `additionalModules.impex.balanceLowerBound`
