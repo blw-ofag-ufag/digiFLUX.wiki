@@ -1,10 +1,10 @@
 ![](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/df41dd8e95ef1e5e121e41d3d6e123cb7aa12779/resources/underconstruction.svg)  
 _Please note, this page is under construction_
 
-The Nutrient Balance Calculation Service (NBCS) aims to provide a backend calculation service for Farm Management Information Systems (FMIS). The service is intended to introduce a centrally maintained and Switzerland-wide standardised calculation methodology for the SuisseBilanz (SuiBi) and to align the current calculation with the latest scientific findings.
+The NäBi-Service (NBS) aims to provide a backend calculation service for Farm Management Information Systems (FMIS). The service is intended to introduce a centrally maintained and Switzerland-wide standardised calculation methodology for the SuisseBilanz (SuiBi) and to align the current calculation with the latest scientific findings.
 
 The different functionalities of the calculation service can be called up by the FMIS via specific Rest API endpoints. 
-The functionalities of the NBCS are the following:
+The functionalities of the NBS are the following:
 1. [Calculate a Planning Balance](#1-Calculate-a-Planning-Balance)
 2. [Calculate a Control balance](#2-Calculate-a-Control-Balance)
 3. [Retrieve master data for calculation input](#Retrieve-master-data-for-calculation-input)
@@ -30,7 +30,7 @@ If attributes of API-request and response body JSON-sctructure are defined in Sw
 
 [4. Nutztierhaltung](https://www.ech.ch/sites/default/files/imce/eCH-Dossier/eCH-Dossier_PDF_Publikationen/Hauptdokument/STAN_d_DEF_2024-05-06_eCH-0266_V1.0.0_Datenstandard_Agrardaten_Nutztierhaltung_%C3%84nderungen.pdf)
 
-### NBCS specific Naming Convention
+### NBS specific Naming Convention
 1. Flags in JSON-request and response body are characterized by an auxillary verb such as "has" or "is"
 2. Percentage input or output variables are characterized by the words "proportion", "content" or defined by a `unit` entry
 
@@ -47,7 +47,7 @@ If attributes of API-request and response body JSON-sctructure are defined in Sw
 | dependency  | Input possibility depends on input of other items.  If conditions are not met an error is   generated.    |
 
 # Main architectural properties
-NBCS persists only of a backend layer. There is neither a frontend nor a database layer allowing FMIS to provide frontend solutions for customers. Subsequently NBCS does not store any calculation results. However, dontrol balances can be transmitted from NBCS to the digiFLUX-core service via API-endpoint, in order to be persisted. 
+NBS persists only of a backend layer. There is neither a frontend nor a database layer allowing FMIS to provide frontend solutions for customers. Subsequently NBS does not store any calculation results. However, dontrol balances can be transmitted from NBS to the digiFLUX-core service via API-endpoint, in order to be persisted. 
 
 # 1. Calculate a Planning Balance
 A planning balance can be calculated with both calculation methods "Extended Balance" (ExBi) and SuiBi. 
@@ -58,13 +58,13 @@ While SuiBi corresponds to the calculation methodology, which is relevant to enf
 
 **Important:**
 
-This document does not define the mandatory SuiBi inputs which are specified by the Ordinance on direct payments. This document solely describes the functions of the NBCS, its API-endpoints and the required request body arrays, objects and fields which are necessary for the correct funtionality. 
+This document does not define the mandatory SuiBi inputs which are specified by the Ordinance on direct payments. This document solely describes the functions of the NBS, its API-endpoints and the required request body arrays, objects and fields which are necessary for the correct funtionality. 
 
 ## Request Structure 
 
 ### General request logic
 
-Transmitted input fields determine not only the constants which are chosen for the nutrient balance calculation but also the methodology being used for different calculation steps. Several input fields are specific for `animalCategoryPRIF` and `stableSystem`. Depending on which `animalCategoryPRIF` and `stableSystem` are chosen, different constants are chosen and alternative calculation steps will be carried out. Errors do only appear, for fields where conditions for dependency are not met or fields which are forbidden. Fields which are methodolocially not relevant for a certain `animalCategoryPRIF` or a certain `stableSystem` are simply ignored by the NBCS-
+Transmitted input fields determine not only the constants which are chosen for the nutrient balance calculation but also the methodology being used for different calculation steps. Several input fields are specific for `animalCategoryPRIF` and `stableSystem`. Depending on which `animalCategoryPRIF` and `stableSystem` are chosen, different constants are chosen and alternative calculation steps will be carried out. Errors do only appear, for fields where conditions for dependency are not met or fields which are forbidden. Fields which are methodolocially not relevant for a certain `animalCategoryPRIF` or a certain `stableSystem` are simply ignored by the NBS.
 
 e.g. ExBi
 > For `stableSystem` of the `zoologicalAnimal` bovine an input for the field `stableManureRemovalFrequency` does technically make no sense, as `stableManureRemovalFrequency` is only methodologically relevant for `stableSystem` of the `zoologicalAnimal` poultry. <u>No error occurs, the field is simply ignored.</u>
@@ -73,7 +73,7 @@ e.g. ExBi
 
 ### Master Data for Input
 
-Request input types string(code) and number(id) correspond to a defined selection of master data. Every input possibility for master data can be requested from the NBCS by GET-Request. For explanations how to retrieve master data see [Retrieve master data for calculation input](#Retrieve-master-data-for-calculation-input).
+Request input types string(code) and number(id) correspond to a defined selection of master data. Every input possibility for master data can be requested from the NBS by GET-Request. For explanations how to retrieve master data see [Retrieve master data for calculation input](#Retrieve-master-data-for-calculation-input).
 
 ### Main JSON Object Structure (Collapsed)
 
@@ -114,7 +114,7 @@ The nutrient cycle shows the cycle of nutrients inside and outside a farm. With 
 | [`fieldCultivation`](#nutrientCyclefieldCultivation)       | object  | Plant Cultivation information   Object can be left empty if business has no plant cultivations.                                                                           | optional  | optional | none       |
 | `generateReport`                                           | boolean | When set to TRUE PDF-report for   SuisseBilanz Results is generated.                                                                                                      | forbidden | optional | none       |
 
-Based on the number of animals present, their duration of stay on the farm including absences NBCS calculates for each `animalCategoryPRIF` the entirely excreted total nitrogen (NTOT) and the amount of soluble nitrogen (NLOS) as well as the nutrients phosphorus pentoxide (P2O5), potassium oxide (K2O5) and magnesium (MG). Ammonia Emission (NH3) is calculated based on the inputs of `nutrientCycle.animalStock.formOfDetention`, `nutrientCycle.storage` and `nutrientCycle.fieldSpreading` The input of emission modifying factors (EMF) for the correction of the calculated nitrogen and NH3 emissions are optional for ExBi. 
+Based on the number of animals present, their duration of stay on the farm including absences NBS calculates for each `animalCategoryPRIF` the entirely excreted total nitrogen (NTOT) and the amount of soluble nitrogen (NLOS) as well as the nutrients phosphorus pentoxide (P2O5), potassium oxide (K2O5) and magnesium (MG). Ammonia Emission (NH3) is calculated based on the inputs of `nutrientCycle.animalStock.formOfDetention`, `nutrientCycle.storage` and `nutrientCycle.fieldSpreading` The input of emission modifying factors (EMF) for the correction of the calculated nitrogen and NH3 emissions are optional for ExBi. 
 
 The following objects in `nutrientCycle` have optional input fields correcting nutrients by EMF:
 
