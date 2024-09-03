@@ -1,7 +1,7 @@
 ![](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/df41dd8e95ef1e5e121e41d3d6e123cb7aa12779/resources/underconstruction.svg)  
 _Please note, this page is under construction_
 
-The NäBi-Service (NBS) aims to provide a backend calculation service for Farm Management Information Systems (FMIS). The service is intended to introduce a centrally maintained and Switzerland-wide standardised calculation methodology for the SuisseBilanz (SuiBi) and to align the current calculation with the latest scientific findings.
+The NäBi-Service (NBS) aims to provide a backend calculation service for Farm Management Information Systems (FMIS). The service is intended to introduce a centrally maintained and Switzerland-wide standardized calculation methodology for the SuisseBilanz (SuiBi) and to align the current calculation with the latest scientific findings.
 
 The different functionalities of the calculation service can be called up by the FMIS via specific Rest API endpoints. 
 The functionalities of the NBS are the following:
