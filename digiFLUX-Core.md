@@ -11,6 +11,7 @@ This section explains how shipments of plant protection products, etc. can be ad
 _sender process_  
 ![BPMN diagram of the process *add shipmemt*](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/43faf590a3d3b37bfd29396a3b79251eccf4f0af/resources/add%20shipment.svg)
 A shipment can be added to digiFLUX via the web application, the file upload funcion or the API. It is given the initial state *created*.  
+
 To add a shipment via the API, use `POST {{baseUrl}}/digiflux/core/transactions/v1/shipments`.
 
 ## delete a newly created shipment
@@ -29,6 +30,7 @@ _recipient process_
 ![BPMN diagram of the process "accept or reject shipment"](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/f4baf01b4bfc365c10e8d5149dc93fab8fbfa7e4/resources/accept%20or%20reject%20shipment.svg)
 If the recipient decided to accept or reject shipments manually, they can provide the appropriate feedback via the digiFLUX web application or via an API call. If the recipient chose the setting "accept manually with automated acceptance after 15 days" the system will change the state of transactions in the state *sent* to *accepted* after the deadline.  
 To accept a shipment via the API, use `PUT {{baseUrl}}/digiflux/core/transactions/v1/shipments/DIGIFLUX/:id/status` with `newStatus` set to `ACCEPTED`.  
+
 To reject a shipment via the API, use `PUT {{baseUrl}}/digiflux/core/transactions/v1/shipments/DIGIFLUX/:id/status` with `newStatus` set to `REJECTED`.  
 
 
@@ -49,7 +51,7 @@ The system provides the details of a shipment specified by its ID.
 To obtain the details of a shipment via the API, use `GET {{baseUrl}}/digiflux/core/transactions/v1/shipments/DIGIFLUX/:id`.
 
 
-Structure of a shipment 
+### Structure of a shipment 
 
     {  
       "id": {  
@@ -129,5 +131,6 @@ Structure of a shipment
     }  
 
 
-Note: to determine a recipient's BUR number, you can consult the [Business and Enterprise Register](https://www.bfs.admin.ch/bfs/en/home/registers/enterprise-register/business-enterprise-register.html) provided by the Federal Statistical Office. You can apply to use their API to submit queries or obtain data in xml format. For details see the [BURWeb page](https://www.bfs.admin.ch/bfs/de/home/register/unternehmensregister/betriebs-unternehmensregister/burweb.html#1561454613).
+# Note
+To determine a recipient's BUR number, they can consult the [Business and Enterprise Register](https://www.bfs.admin.ch/bfs/en/home/registers/enterprise-register/business-enterprise-register.html) provided by the Federal Statistical Office. You can apply to use their API to submit queries or obtain data in xml format. For details see the [BURWeb page](https://www.bfs.admin.ch/bfs/de/home/register/unternehmensregister/betriebs-unternehmensregister/burweb.html#1561454613).
 
