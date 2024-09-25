@@ -53,7 +53,7 @@ _sender and recipient process_
 The system provides the details of a shipment specified by its ID.  
 To obtain the details of a shipment via the API, use `GET {{baseUrl}}/digiflux/core/transactions/v1/shipments/DIGIFLUX/:id`.
 
-## Structure of a shipment 
+## Structure of a shipment record in json format
 
     {  
       "id": {  
