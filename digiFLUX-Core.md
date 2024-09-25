@@ -39,7 +39,8 @@ On January 30th, the digiFLUX system automatically sets all transactions of the 
 
 ## get shipment set
 _sender and recipient process_  
-The system provides a list of shipments that match given search criteria.
+The system provides a list of shipments that match given search criteria.  
+To search for shipments via the API, use `GET {{baseUrl}}/digiflux/core/transactions/v1/shipments`.
 
 ## get shipment details
 _sender and recipient process_  
@@ -48,11 +49,7 @@ The system provides the details of a shipment specified by its ID.
 To obtain the details of a shipment via the API, use `GET {{baseUrl}}/digiflux/core/transactions/v1/shipments/DIGIFLUX/:id`.
 
 
-## The sender-related API services
-### add a shipment
-> [/digiflux/core/transactions/v1/shipments](https://rf-in.agate.ch/digiflux/core/transactions/v1/shipments)
-
-Example
+Structure of a shipment 
 
     {  
       "id": {  
@@ -85,14 +82,14 @@ Example
         "value": 0,  
         "unit": "kg"  
       },  
-      "shipmentDate": "2022-03-10",  
+      "shipmentDate": "YYYY-MM-DD",  
       "productShipmentStatus": {  
         "id": "string",  
         "sourceSystemId": "string"  
       },  
       "comment": "string",  
       "rejectionReason": "string",  
-      "lastModifiedAt": "2022-03-10",  
+      "lastModifiedAt": "YYYY-MM-DD",  
       "backupToAddress": {  
         "name": "string",  
         "givenName": "string",  
@@ -100,7 +97,7 @@ Example
         "city": "string",  
         "canton": "AG",  
         "email": "string",  
-        "dateOfBirth": "2022-03-10",  
+        "dateOfBirth": "YYYY-MM-DD",  
         "phone": "string"  
       },  
       "shippedFromAddress": {  
@@ -112,7 +109,7 @@ Example
         "postalCode": "string",  
         "city": "string",  
         "canton": "AG",  
-        "country": "AD",  
+        "country": "CH",  
         "phoneNumber": "string",  
         "email": "string"  
       },  
@@ -125,7 +122,7 @@ Example
         "postalCode": "string",  
         "city": "string",  
         "canton": "AG",  
-        "country": "AD",  
+        "country": "CH",  
         "phoneNumber": "string",  
         "email": "string"  
       }  
