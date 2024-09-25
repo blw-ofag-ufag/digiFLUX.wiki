@@ -2,7 +2,7 @@
 _Please note, this page is under construction_
 
 # Shipments
-This section explains how shipments of plant protection products, etc. can be administered. The state diagram and the list of business processes cover the whole life cycle of shipment, i. e. from creation by the sender to acceptance or rejection by the recipient. Four processes are relevant to senders: _add a shipment_, _delete a shipment_, _get shipment set_, and _get shipment details_. The API services supporting these processes are described in more detail below.
+This section explains how shipments of plant protection products, etc. can be administered. The state diagram and the list of business processes cover the whole life cycle of a shipment, i. e. from creation by the sender to acceptance or rejection by the recipient. Four processes are relevant to senders: _add a shipment_, _delete a shipment_, _get shipment set_, and _get shipment details_. The API services supporting these processes are mentioned below.
 
 ## Shipment state diagram
 ![Depiction of a shipments states](https://github.com/blw-ofag-ufag/digiFLUX/blob/main/resources/shipment%20state%20diagram%20with%20rejected%20substates.png)
