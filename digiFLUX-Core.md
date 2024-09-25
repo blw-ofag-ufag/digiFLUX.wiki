@@ -23,7 +23,7 @@ Within 30 minutes after creation, a shipment can be deleted by the sender (or an
 A shipment can be deleted via the web digiFLUX application or the API.  
 To delete a shipment via the API, use `DEL {{baseUrl}}/digiflux/core/transactions/v1/shipments/DIGIFLUX/:id`.
 
-## automatically update state of newly created shipment
+### automatically update state of newly created shipment
 _system process_  
 ![BPMN diagram of the process "automatically update state of newly created shipment"](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/aff15177d32062b95a81d54b2010141e90ff2d87/resources/automatically%20update%20state%20of%20newly%20created%20shipment.svg)
 If a newly created shipment isn't deleted within this 30 minutes time window, the digiFLUX backend system automatically sets the shipment state to, respectively, *sent* or *accepted*, depending on whether or not the recipient decided to auto-accept delivieries of the product type in question.
@@ -52,7 +52,6 @@ _sender and recipient process_
 ![](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/2d1e03032ed24302a8ad07fb34e7ee0591e5c4ea/resources/get%20shipment%20details.svg)
 The system provides the details of a shipment specified by its ID.  
 To obtain the details of a shipment via the API, use `GET {{baseUrl}}/digiflux/core/transactions/v1/shipments/DIGIFLUX/:id`.
-
 
 ## Structure of a shipment 
 
@@ -132,7 +131,6 @@ To obtain the details of a shipment via the API, use `GET {{baseUrl}}/digiflux/c
         "email": "string"  
       }  
     }  
-
 
 ### Note
 To determine a recipient's BUR number, they can consult the [Business and Enterprise Register](https://www.bfs.admin.ch/bfs/en/home/registers/enterprise-register/business-enterprise-register.html) provided by the Federal Statistical Office. You can apply to use their API to submit queries or obtain data in xml format. For details see the [BURWeb page](https://www.bfs.admin.ch/bfs/de/home/register/unternehmensregister/betriebs-unternehmensregister/burweb.html#1561454613).
