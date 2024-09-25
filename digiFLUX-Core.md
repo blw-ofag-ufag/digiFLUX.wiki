@@ -16,7 +16,7 @@ To add a shipment via the API, use `POST {{baseUrl}}/digiflux/core/transactions/
 ## delete a newly created shipment
 _sender process_  
 ![BPMN diagram of the process *delete shipmemt*](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/30a402a897d5a04b2b9605f144b5648b4ffb0e57/resources/delete%20shipment.svg)
-Within 30 minutes after creation, a shipment can be deleted by the sender (or anyone else authorised to act on their behalf). In this case the entry is physically deleted, i. e. removed from the digiFLUX data store.
+Within 30 minutes after creation, a shipment can be deleted by the sender (or anyone else authorised to act on their behalf). In this case the entry is physically deleted, i. e. removed from the digiFLUX data store.  
 To delete a shipment via the API, use `DEL {{baseUrl}}/digiflux/core/transactions/v1/shipments/DIGIFLUX/:id`.
 
 
@@ -28,7 +28,10 @@ If a newly created shipment isn't deleted within this 30 minutes time window, th
 ## accept or reject shipment
 _recipient process_  
 ![BPMN diagram of the process "accept or reject shipment"](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/f4baf01b4bfc365c10e8d5149dc93fab8fbfa7e4/resources/accept%20or%20reject%20shipment.svg)
-If the recipient decided to accept or reject shipments manually, they can provide the appropriate feedback via the digiFLUX web application or via an API call. If the recipient chose the setting "accept manually with automated acceptance after 15 days" the system will change the state of transactions in the state *sent* to *accepted* after the deadline.
+If the recipient decided to accept or reject shipments manually, they can provide the appropriate feedback via the digiFLUX web application or via an API call. If the recipient chose the setting "accept manually with automated acceptance after 15 days" the system will change the state of transactions in the state *sent* to *accepted* after the deadline.  
+To accept a shipment via the API, use `{{baseUrl}}/digiflux/core/transactions/v1/shipments/DIGIFLUX/:id/status` with `newStatus` set to `ACCEPTED`.  
+To reject a shipment via the API, use `{{baseUrl}}/digiflux/core/transactions/v1/shipments/DIGIFLUX/:id/status` with `newStatus` set to `REJECTED`.  
+
 
 ## auto-accept overdue shipments on 30 January
 _system process_  
