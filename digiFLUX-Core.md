@@ -11,12 +11,14 @@ This section explains how shipments of plant protection products, etc. can be ad
 _sender process_  
 ![BPMN diagram of the process *add shipmemt*](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/43faf590a3d3b37bfd29396a3b79251eccf4f0af/resources/add%20shipment.svg)
 A shipment can be added to digiFLUX via the web application, the file upload funcion or the API. It is given the initial state *created*.
-To add a shipment via the API, use XXXX (see below).
+To add a shipment via the API, use `POST {{baseUrl}}/digiflux/core/transactions/v1/shipments`.
 
 ## delete a newly created shipment
 _sender process_  
 ![BPMN diagram of the process *delete shipmemt*](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/30a402a897d5a04b2b9605f144b5648b4ffb0e57/resources/delete%20shipment.svg)
 Within 30 minutes after creation, a shipment can be deleted by the sender (or anyone else authorised to act on their behalf). In this case the entry is physically deleted, i. e. removed from the digiFLUX data store.
+To delete a shipment via the API, use `DEL {{baseUrl}}/digiflux/core/transactions/v1/shipments/DIGIFLUX/:id`.
+
 
 ## automatically update state of newly created shipment
 _system process_  
