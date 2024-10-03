@@ -141,16 +141,16 @@ To add new shipments to digiFLUX via the file upload function, the data must be 
 
 
 
-|Column|compulsory|format|example|note|eCH attribute name|
+|Column|must|format|example|note|eCH attribute name|
 |---|---|---|---|---|---|
 |Liefer-Nr.<br>Delivery-No external||||||
 |Kassensystem<br>|||||
 |Name Kassensystem<br>external system name|||||
 |Lieferdatum<br>Delivery date|y|YYYY-MM-DD|2024-31-12||shipmentDate|
-|Kommentar<br>||||||
-|Produkt-ID<br>||||||
-|Menge<br>||||||
-|Einheit<br>||||||
+|Kommentar<br>|n|Comment|text|"Ihre Bestellung vom 20.10.2024"||comment|
+|Produkt-ID<br>Product-ID|y|text||||
+|Menge<br>Quantity|||||quantity.value|
+|Einheit<br>|y|[KG, M3, PC]|||quantity.unit|
 |ID Abgeber Vorrat<br>||||||
 |Typ Abgeber Vorrat<br>||||||
 |Vorname Abgeber Vorrat<br>||||||
