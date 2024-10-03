@@ -141,12 +141,12 @@ To add new shipments to digiFLUX via the file upload function, the data must be 
 
 
 
-|Spalte|Format|Beispiel|Bemerkung|eCH-Attributname|
+|Column|format|example|note|eCH attribute name|
 |---|---|---|---|---|
 |Liefer-Nr.|||||
 |Kassensystem|||||
 |Name   Kassensystem|||||
-|Lieferdatum|||||
+|Lieferdatum|YYYY-MM-DD|2024-31-12||shipmentDate|
 |Kommentar|||||
 |Produkt-ID|||||
 |Menge|||||
