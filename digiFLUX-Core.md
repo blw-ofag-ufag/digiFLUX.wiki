@@ -150,7 +150,7 @@ To add new shipments to digiFLUX via the file upload function, the data must be 
 |Kommentar<br>*Comment*|n|text|"Ihre Bestellung vom 20.10.2024"|comment|y|
 |Produkt-ID<br>*Product-ID*|y|text|||y|
 |Menge<br>*Quantity*|y|num|5.000|quantity.value||
-|Einheit<br>*Unit*|y|["KG", "M3", "PC"]|For Farmyard and recycled fertilizer must be declared in "KG" or "M3" |quantity.unit||
+|Einheit<br>*Unit*|y|["KG", "M3", "PC"]|farmyard & recycled fertilisers must be declared in "KG" or "M3" |quantity.unit||
 |ID Abgeber Vorrat<br>*ID Sender inventory*|y|text||||
 |Typ Abgeber Vorrat<br>*Type Sender inventory*|y|["DIGIFLUX", "BUR", "AGATE"]|DIGIFLUX → id is digiFLUX inventory ID<br>BUR → id is a BUR no<br>AGATE → id is Agate no of a person|shippedFromStock.id||
 |Vorname Abgeber Vorrat<br>*Firstname Sender inventory*|cond|text|Mandatory for pseudo inventory with private address|shippedToAddress.lastName|n|
