@@ -139,6 +139,51 @@ To determine a recipient's BUR number, they can consult the [Business and Enterp
 To add new shipments to digiFLUX via the file upload function, the data must be structured according to this [xlxs template](https://github.com/blw-ofag-ufag/digiFLUX/blob/main/resources/Import-Lieferungen.xlsx). A version with sample data can be found [here](https://github.com/blw-ofag-ufag/digiFLUX/blob/main/resources/Import%20Lieferungen%20-%20Sample.xlsx).
 
 
-|one|two|three|
-|---|---|---|
-|one|two|three|
+
+
+|Spalte|Format|Beispiel|Bemerkung|eCH-Attributname|
+|---|---|---|---|---|
+|Liefer-Nr.|||||
+|Kassensystem|||||
+|Name   Kassensystem|||||
+|Lieferdatum|||||
+|Kommentar|||||
+|Produkt-ID|||||
+|Menge|||||
+|Einheit|||||
+|ID Abgeber   Vorrat|||||
+|Typ Abgeber   Vorrat|||||
+|Vorname Abgeber   Vorrat|||||
+|Nachname   Abgeber Vorrat|||||
+|Firmenname   Abgeber Vorrat|||||
+|Straße Abgeber   Vorrat|||||
+|Hausnummer   Abgeber Vorrat|||||
+|Postleitzahl   Abgeber Vorrat|||||
+|Stadt Abgeber   Vorrat|||||
+|Land Abgeber   Vorrat|||||
+|Kanton Abgeber   Vorrat|||||
+|Telefonnummer   Abgeber Vorrat|||||
+|E-Mail Abgeber   Vorrat|||||
+|ID Empfänger   Vorrat|||||
+|Typ Empfänger   Vorrat|||||
+|Vorname   Empfänger Vorrat|||||
+|Nachname   Empfänger Vorrat|||||
+|Firmenname   Empfänger Vorrat|||||
+|Straße   Empfänger Vorrat|||||
+|Hausnummer   Empfänger Vorrat|||||
+|Postleitzahl   Empfänger Vorrat|||||
+|Stadt Empfänger   Vorrat|||||
+|Land Empfänger   Vorrat|||||
+|Kanton   Empfänger Vorrat|||||
+|Telefonnummer   Empfänger Vorrat|||||
+|E-Mail   Empfänger Vorrat|||||
+|Backup|||||
+|Backup Nachname|||||
+|Backup Vorname|||||
+|Backup   Geburtsdatum|||||
+|Backup E-Mail|||||
+|Backup   Postleitzahl|||||
+|Backup Ort|||||
+|Backup Kanton|||||
+|Backup Telefon|||||
+
