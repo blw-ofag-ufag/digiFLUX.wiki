@@ -141,49 +141,49 @@ To add new shipments to digiFLUX via the file upload function, the data must be 
 
 
 
-|Column|must|format|example / note|eCH attribute name|
-|---|---|---|---|---|
-|Liefer-Nr.<br>Delivery-No external|||||
-|Kassensystem<br>||||
-|Name Kassensystem<br>external system name||||
-|Lieferdatum<br>Delivery date|y|YYYY-MM-DD|2024-31-12|shipmentDate|
-|Kommentar<br>Comment|n|text|"Ihre Bestellung vom 20.10.2024"|comment|
-|Produkt-ID<br>Product-ID|y|text|||
-|Menge<br>Quantity|y|num|5.000|quantity.value|
-|Einheit<br>unit|y|["KG", "M3", "PC"]|For Farmyard and recycled fertilizer must be declared in "KG" or "M3" |quantity.unit|
-|ID Abgeber Vorrat<br>ID Sender inventory|y|text|||
-|Typ Abgeber Vorrat<br>Type Sender inventory|y|text|[DIGIFLUX, BUR, AGATE]|DIGIFLUX → id is digiFLUX inventory ID<br>BUR → id is a BUR no<br>AGATE → id is Agate no of a person|
-|Vorname Abgeber Vorrat<br>|||||
-|Nachname Abgeber Vorrat<br>|||||
-|Firmenname Abgeber Vorrat<br>|||||
-|Straße Abgeber Vorrat<br>|||||
-|Hausnummer Abgeber Vorrat<br>|||||
-|Postleitzahl Abgeber Vorrat<br>|||||
-|Stadt Abgeber Vorrat<br>|||||
-|Land Abgeber Vorrat<br>|||||
-|Kanton Abgeber Vorrat<br>|||||
-|Telefonnummer Abgeber Vorrat<br>|||||
-|E-Mail Abgeber Vorrat<br>|||||
-|ID Empfänger Vorrat<br>|||||
-|Typ Empfänger Vorrat<br>|||||
-|Vorname Empfänger Vorrat<br>|||||
-|Nachname Empfänger Vorrat<br>|||||
-|Firmenname Empfänger Vorrat<br>|||||
-|Straße Empfänger Vorrat<br>|||||
-|Hausnummer Empfänger Vorrat<br>|||||
-|Postleitzahl Empfänger Vorrat<br>|||||
-|Stadt Empfänger Vorrat<br>|||||
-|Land Empfänger Vorrat<br>|||||
-|Kanton Empfänger Vorrat<br>|||||
-|Telefonnummer Empfänger Vorrat<br>|||||
-|E-Mail Empfänger Vorrat<br>|||||
-|Backup<br>|||||
-|Backup Nachname<br>|||||
-|Backup Vorname<br>|||||
-|Backup Geburtsdatum<br>|||||
-|Backup E-Mail<br>|||||
-|Backup Postleitzahl<br>|||||
-|Backup Ort<br>|||||
-|Backup Kanton<br>|||||
-|Backup Telefon<br>|||||
+|Column|must|format|example / note|attribute name|eCH std|
+|---|---|---|---|---|---|
+|Liefer-Nr.<br>Delivery-No external||||||
+|Kassensystem<br>|||||
+|Name Kassensystem<br>external system name|||||
+|Lieferdatum<br>Delivery date|y|YYYY-MM-DD|2024-31-12|shipmentDate|y|
+|Kommentar<br>Comment|n|text|"Ihre Bestellung vom 20.10.2024"|comment|y|
+|Produkt-ID<br>Product-ID|y|text|||y|
+|Menge<br>Quantity|y|num|5.000|quantity.value||
+|Einheit<br>unit|y|["KG", "M3", "PC"]|For Farmyard and recycled fertilizer must be declared in "KG" or "M3" |quantity.unit||
+|ID Abgeber Vorrat<br>ID Sender inventory|y|text||||
+|Typ Abgeber Vorrat<br>Type Sender inventory|y|["DIGIFLUX", "BUR", "AGATE"]|DIGIFLUX → id is digiFLUX inventory ID<br>BUR → id is a BUR no<br>AGATE → id is Agate no of a person|shippedFromStock.id||
+|Vorname Abgeber Vorrat<br>Firstname Sender inventory||||||
+|Nachname Abgeber Vorrat<br>||||||
+|Firmenname Abgeber Vorrat<br>|Cond|text|Mandatory for pseudo inventory with private address|||
+|Straße Abgeber Vorrat<br>||||||
+|Hausnummer Abgeber Vorrat<br>||||||
+|Postleitzahl Abgeber Vorrat<br>||||||
+|Stadt Abgeber Vorrat<br>||||||
+|Land Abgeber Vorrat<br>||||||
+|Kanton Abgeber Vorrat<br>||||||
+|Telefonnummer Abgeber Vorrat<br>||||||
+|E-Mail Abgeber Vorrat<br>||||||
+|ID Empfänger Vorrat<br>||||||
+|Typ Empfänger Vorrat<br>||||||
+|Vorname Empfänger Vorrat<br>||||||
+|Nachname Empfänger Vorrat<br>||||||
+|Firmenname Empfänger Vorrat<br>||||||
+|Straße Empfänger Vorrat<br>||||||
+|Hausnummer Empfänger Vorrat<br>||||||
+|Postleitzahl Empfänger Vorrat<br>||||||
+|Stadt Empfänger Vorrat<br>||||||
+|Land Empfänger Vorrat<br>||||||
+|Kanton Empfänger Vorrat<br>||||||
+|Telefonnummer Empfänger Vorrat<br>||||||
+|E-Mail Empfänger Vorrat<br>||||||
+|Backup<br>||||||
+|Backup Nachname<br>||||||
+|Backup Vorname<br>||||||
+|Backup Geburtsdatum<br>||||||
+|Backup E-Mail<br>||||||
+|Backup Postleitzahl<br>||||||
+|Backup Ort<br>||||||
+|Backup Kanton<br>||||||
+|Backup Telefon<br>||||||
 
