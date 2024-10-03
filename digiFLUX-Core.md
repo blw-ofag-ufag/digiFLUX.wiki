@@ -141,49 +141,49 @@ To add new shipments to digiFLUX via the file upload function, the data must be 
 
 
 
-|Column|format|example|note|eCH attribute name|
-|---|---|---|---|---|
-|Liefer-Nr.<br><br>Delivery-No external|||||
-|Kassensystem|||||
-|Name   Kassensystem|||||
-|Lieferdatum|YYYY-MM-DD|2024-31-12||shipmentDate|
-|Kommentar|||||
-|Produkt-ID|||||
-|Menge|||||
-|Einheit|||||
-|ID Abgeber   Vorrat|||||
-|Typ Abgeber   Vorrat|||||
-|Vorname Abgeber   Vorrat|||||
-|Nachname   Abgeber Vorrat|||||
-|Firmenname   Abgeber Vorrat|||||
-|Straße Abgeber   Vorrat|||||
-|Hausnummer   Abgeber Vorrat|||||
-|Postleitzahl   Abgeber Vorrat|||||
-|Stadt Abgeber   Vorrat|||||
-|Land Abgeber   Vorrat|||||
-|Kanton Abgeber   Vorrat|||||
-|Telefonnummer   Abgeber Vorrat|||||
-|E-Mail Abgeber   Vorrat|||||
-|ID Empfänger   Vorrat|||||
-|Typ Empfänger   Vorrat|||||
-|Vorname   Empfänger Vorrat|||||
-|Nachname   Empfänger Vorrat|||||
-|Firmenname   Empfänger Vorrat|||||
-|Straße   Empfänger Vorrat|||||
-|Hausnummer   Empfänger Vorrat|||||
-|Postleitzahl   Empfänger Vorrat|||||
-|Stadt Empfänger   Vorrat|||||
-|Land Empfänger   Vorrat|||||
-|Kanton   Empfänger Vorrat|||||
-|Telefonnummer   Empfänger Vorrat|||||
-|E-Mail   Empfänger Vorrat|||||
-|Backup|||||
-|Backup Nachname|||||
-|Backup Vorname|||||
-|Backup   Geburtsdatum|||||
-|Backup E-Mail|||||
-|Backup   Postleitzahl|||||
-|Backup Ort|||||
-|Backup Kanton|||||
-|Backup Telefon|||||
+|Column|compulsory|format|example|note|eCH attribute name|
+|---|---|---|---|---|---|
+|Liefer-Nr.<br>Delivery-No external||||||
+|Kassensystem<br>|||||
+|Name Kassensystem<br>external system name|||||
+|Lieferdatum<br>Delivery date|y|YYYY-MM-DD|2024-31-12||shipmentDate|
+|Kommentar<br>||||||
+|Produkt-ID<br>||||||
+|Menge<br>||||||
+|Einheit<br>||||||
+|ID Abgeber Vorrat<br>||||||
+|Typ Abgeber Vorrat<br>||||||
+|Vorname Abgeber Vorrat<br>||||||
+|Nachname Abgeber Vorrat<br>||||||
+|Firmenname Abgeber Vorrat<br>||||||
+|Straße Abgeber Vorrat<br>||||||
+|Hausnummer Abgeber Vorrat<br>||||||
+|Postleitzahl Abgeber Vorrat<br>||||||
+|Stadt Abgeber Vorrat<br>||||||
+|Land Abgeber Vorrat<br>||||||
+|Kanton Abgeber Vorrat<br>||||||
+|Telefonnummer Abgeber Vorrat<br>||||||
+|E-Mail Abgeber Vorrat<br>||||||
+|ID Empfänger Vorrat<br>||||||
+|Typ Empfänger Vorrat<br>||||||
+|Vorname Empfänger Vorrat<br>||||||
+|Nachname Empfänger Vorrat<br>||||||
+|Firmenname Empfänger Vorrat<br>||||||
+|Straße Empfänger Vorrat<br>||||||
+|Hausnummer Empfänger Vorrat<br>||||||
+|Postleitzahl Empfänger Vorrat<br>||||||
+|Stadt Empfänger Vorrat<br>||||||
+|Land Empfänger Vorrat<br>||||||
+|Kanton Empfänger Vorrat<br>||||||
+|Telefonnummer Empfänger Vorrat<br>||||||
+|E-Mail Empfänger Vorrat<br>||||||
+|Backup<br>||||||
+|Backup Nachname<br>||||||
+|Backup Vorname<br>||||||
+|Backup Geburtsdatum<br>||||||
+|Backup E-Mail<br>||||||
+|Backup Postleitzahl<br>||||||
+|Backup Ort<br>||||||
+|Backup Kanton<br>||||||
+|Backup Telefon<br>||||||
 
