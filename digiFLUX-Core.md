@@ -146,44 +146,44 @@ To add new shipments to digiFLUX via the file upload function, the data must be 
 |Liefer-Nr.<br>*Delivery-No external*||||||
 |Kassensystem<br>|||||
 |Name Kassensystem<br>*external system name*|||||
-|Lieferdatum<br>*Delivery date*|y|YYYY-MM-DD|2024-31-12|shipmentDate|y|
-|Kommentar<br>*Comment*|n|text|"Ihre Bestellung vom 20.10.2024"|comment|y|
-|Produkt-ID<br>*Product-ID*|y|text|||y|
-|Menge<br>*Quantity*|y|num|5.000|quantity.value||
-|Einheit<br>*Unit*|y|["KG", "M3", "PC"]|farmyard & recycled fertilisers must be declared in "KG" or "M3" |quantity.unit||
-|ID Abgeber Vorrat<br>*ID Sender inventory*|y|text||||
+|Delivery date<br>*Lieferdatum*|y|YYYY-MM-DD|2024-31-12|shipmentDate|y|
+|Comment<br>*Kommentar*|n|text|"Ihre Bestellung vom 20.10.2024"|comment|y|
+|Product-ID<br>*Produkt-ID*|y|text|||y|
+|Quantity<br>*Menge*|y|num|5.000|quantity.value||
+|Unit<br>*Einheit*|y|["KG", "M3", "PC"]|farmyard & recycled fertilisers must be declared in "KG" or "M3" |quantity.unit||
+|ID Sender inventory<br>*ID Abgeber Vorrat*|y|text||||
 |Typ Abgeber Vorrat<br>*Type Sender inventory*|y|["DIGIFLUX", "BUR", "AGATE"]|DIGIFLUX → id is digiFLUX inventory ID<br>BUR → id is a BUR no<br>AGATE → id is Agate no of a person|shippedFromStock.id||
-|Vorname Abgeber Vorrat<br>*Firstname Sender inventory*|cond|text|Mandatory for pseudo inventory with private address|shippedToAddress.lastName|n|
-|Nachname Abgeber Vorrat<br>*Lastname Sender inventory*|cond|text||shippedToAddress.lastName||
-|Firmenname Abgeber Vorrat<br>*Company name Sender inventory*|Cond|text|see above|shippedToAddress.companyName||
-|Straße Abgeber Vorrat<br>||||||
-|Hausnummer Abgeber Vorrat<br>||||||
-|Postleitzahl Abgeber Vorrat<br>||||||
-|Stadt Abgeber Vorrat<br>||||||
-|Land Abgeber Vorrat<br>||||||
-|Kanton Abgeber Vorrat<br>||||||
-|Telefonnummer Abgeber Vorrat<br>||||||
-|E-Mail Abgeber Vorrat<br>||||||
-|ID Empfänger Vorrat<br>||||||
-|Typ Empfänger Vorrat<br>||||||
-|Vorname Empfänger Vorrat<br>||||||
-|Nachname Empfänger Vorrat<br>||||||
-|Firmenname Empfänger Vorrat<br>||||||
-|Straße Empfänger Vorrat<br>||||||
-|Hausnummer Empfänger Vorrat<br>||||||
-|Postleitzahl Empfänger Vorrat<br>||||||
-|Stadt Empfänger Vorrat<br>||||||
-|Land Empfänger Vorrat<br>||||||
-|Kanton Empfänger Vorrat<br>||||||
-|Telefonnummer Empfänger Vorrat<br>||||||
-|E-Mail Empfänger Vorrat<br>||||||
-|Backup<br>||||||
-|Backup Nachname<br>||||||
-|Backup Vorname<br>||||||
-|Backup Geburtsdatum<br>||||||
-|Backup E-Mail<br>||||||
-|Backup Postleitzahl<br>||||||
-|Backup Ort<br>||||||
-|Backup Kanton<br>||||||
-|Backup Telefon<br>||||||
+|Firstname Sender inventory<br>*Vorname Abgeber Vorrat*|cond|text|mandatory for pseudo inventory with private address|shippedToAddress.lastName|n|
+|<br>*Nachname Abgeber Vorrat*|cond|text||shippedToAddress.lastName||
+|Lastname Sender inventory<br>*Company name Sender inventory*|Cond|text|see above|shippedToAddress.companyName||
+|Street Sender inventory<br>*Straße Abgeber Vorrat*||||||
+|House number Sender inventory<br>*Hausnummer Abgeber Vorrat*||||||
+|Postal code Sender inventory<br>*Postleitzahl Abgeber Vorrat*||||||
+|City Sender inventory<br>*Stadt Abgeber Vorrat*||||||
+|Country Sender inventory<br>*Land Abgeber Vorrat*||||||
+|Canton Sender inventory<br>*Kanton Abgeber Vorrat*||||||
+|Phone number Sender inventory<br>*Telefonnummer Abgeber Vorrat*||||||
+|Email Sender inventory<br>*E-Mail Abgeber Vorrat*||||||
+|ID Recipient inventory<br>*ID Empfänger Vorrat*||||||
+|Type Recipient inventory<br>*Typ Empfänger Vorrat*||||||
+|Firstname Recipient inventory<br>*Vorname Empfänger Vorrat*||||||
+|Lastname Recipient inventory<br>*Nachname Empfänger Vorrat*||||||
+|Company name Recipient inventory<br>*Firmenname Empfänger Vorrat*||||||
+|Street Recipient inventory<br>*Straße Empfänger Vorrat*||||||
+|House number Recipient inventory<br>*Hausnummer Empfänger Vorrat*||||||
+|Postal code Recipient inventory<br>*Postleitzahl Empfänger Vorrat*||||||
+|City Recipient inventory<br>*Stadt Empfänger Vorrat*||||||
+|Country Recipient inventory<br>*Land Empfänger Vorrat*||||||
+|Canton Recipient inventory<br>*Kanton Empfänger Vorrat*||||||
+|Phone number Recipient inventory<br>*Telefonnummer Empfänger Vorrat*||||||
+|Email Recipient inventory<br>*E-Mail Empfänger Vorrat*||||||
+|Backup<br>*Backup*|yes|bool|[TRUE, FALSE]|TRUE if backup address is used||
+|<br>*Backup Nachname*|cond|text|mandatory of Backup is set to TRUE|||
+|<br>*Backup Vorname*|cond|text|see above|||
+|<br>*Backup Geburtsdatum*|cond|YYYY-MM-DD|see above|||
+|<br>*Backup E-Mail*|cond|text|see above|||
+|<br>*Backup Postleitzahl*|cond|text|see above|||
+|<br>*Backup Ort*|cond|text|see above|||
+|<br>*Backup Kanton*|cond|text|see above|||
+|<br>*Backup Telefon*|cond|text|see above|||
 
