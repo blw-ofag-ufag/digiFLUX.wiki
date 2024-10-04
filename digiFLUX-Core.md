@@ -178,12 +178,12 @@ To add new shipments to digiFLUX via the file upload function, the data must be 
 |Phone number Recipient inventory<br>*Telefonnummer Empfänger Vorrat*||||||
 |Email Recipient inventory<br>*E-Mail Empfänger Vorrat*||||||
 |Backup<br>*Backup*|yes|bool|[TRUE, FALSE]|TRUE if backup address is used||
-|<br>*Backup Nachname*|cond|text|mandatory of Backup is set to TRUE|backupToAddress.name||
-|<br>*Backup Vorname*|cond|text|see above|backupToAddress.givenName||
-|<br>*Backup Geburtsdatum*|cond|YYYY-MM-DD|see above|backupToAddress.dateOfBirth||
-|<br>*Backup E-Mail*|cond|text|see above|backupToAddress.email||
-|<br>*Backup Postleitzahl*|cond|text|see above|backupToAddress.zip||
-|<br>*Backup Ort*|cond|text|see above|backupToAddress.city||
-|<br>*Backup Kanton*|cond|text|see above|backupToAddress.canton||
-|<br>*Backup Telefon*|cond|text|see above|backupToAddress.phone||
+|Backup Lastname<br>*Backup Nachname*|cond|text|mandatory of Backup is set to TRUE|backupToAddress.name||
+|Backup Firstname<br>*Backup Vorname*|cond|text|see above|backupToAddress.givenName||
+|Backup Birthdate<br>*Backup Geburtsdatum*|cond|YYYY-MM-DD|see above|backupToAddress.dateOfBirth||
+|Backup Email<br>*Backup E-Mail*|cond|text|see above|backupToAddress.email||
+|Backup Postalcode<br>*Backup Postleitzahl*|cond|text|see above|backupToAddress.zip||
+|Backup City<br>*Backup Ort*|cond|text|see above|backupToAddress.city||
+|Backup Canton<br>*Backup Kanton*|cond|text|see above|backupToAddress.canton||
+|Backup Phone<br>*Backup Telefon*|cond|text|see above|backupToAddress.phone||
 
