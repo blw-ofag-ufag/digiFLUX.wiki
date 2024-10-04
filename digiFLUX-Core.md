@@ -178,8 +178,8 @@ To add new shipments to digiFLUX via the file upload function, the data must be 
 |Phone number Recipient inventory<br>*Telefonnummer Empfänger Vorrat*||||||
 |Email Recipient inventory<br>*E-Mail Empfänger Vorrat*||||||
 |Backup<br>*Backup*|yes|bool|[TRUE, FALSE]|TRUE if backup address is used||
-|  Backup Lastname<br>*Backup Nachname*|cond|text|mandatory of Backup is set to TRUE|backupToAddress.name||
-|Backup Firstname<br>*Backup Vorname*|cond|text|see above|backupToAddress.givenName||
+|Backup Lastname:<br>*Backup Nachname*|cond|text|mandatory of Backup is set to TRUE|backupToAddress.name||
+|Backup Firstname<br>*Backup Vorname*:|cond|text|see above|backupToAddress.givenName||
 |Backup Birthdate<br>*Backup Geburtsdatum*|cond|YYYY-MM-DD|see above|backupToAddress.dateOfBirth||
 |Backup Email<br>*Backup E-Mail*|cond|text|see above|backupToAddress.email||
 |Backup Postalcode<br>*Backup Postleitzahl*|cond|text|see above|backupToAddress.zip||
