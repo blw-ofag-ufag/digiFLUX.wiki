@@ -166,7 +166,7 @@ To add new shipments to digiFLUX via the file upload function, the data must be 
 |Phone number Sender inventory<br>*Telefonnummer Abgeber Vorrat*|cond|text|see above|||
 |Email Sender inventory<br>*E-Mail Abgeber Vorrat*|cond|text|see above|||
 |ID Recipient inventory<br>*ID Empfänger Vorrat*|cond|text|see above|||
-|Type Recipient inventory<br>*Typ Empfänger Vorrat*<td colspan=4>||||
+|Type Recipient inventory<br>*Typ Empfänger Vorrat*<td colspan=4>n/a||
 |Firstname Recipient inventory<br>*Vorname Empfänger Vorrat*|cond|text|mandatory if type recipient inventory|||
 |Lastname Recipient inventory<br>*Nachname Empfänger Vorrat*|cond|text|see above|||
 |Company name Recipient inventory<br>*Firmenname Empfänger Vorrat*|cond|text|see above|||
