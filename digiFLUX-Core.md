@@ -98,9 +98,6 @@ Delivery amounts have to be classified with a unit for mass, volume or countable
 |liquids and suspensions|m3 and l|quantities are always stored in m3 - delivery notifications in liters are thus divided by 1000|
 |countable items|pc|products that are sold e. g. as tabs and for which kg or m3 aren't meaningful.
 
-
-
-
 **valid units by product family**
 |product family|kg , t|m3, l|pc|
 |---|---|---|---|
@@ -111,6 +108,7 @@ Delivery amounts have to be classified with a unit for mass, volume or countable
 |FEEDSTUFF|✅|✅|❌|
 |TRADE_PRODUCT|❌|❌|✅|
 
+The applicable transaction unit for a specific product is specified in its entry in the digiFLUX product catalogue.
 
 ## Structure of a shipment record in json format
 
