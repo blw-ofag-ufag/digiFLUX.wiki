@@ -78,6 +78,7 @@ To obtain the details of a shipment via the API, use `GET {{baseUrl}}/digiflux/c
 
 ** valid units by product family
 |product family|valid units|
+|---|---|
 |PLANT_PROTECTION_PRODUCT|kg, t, m3, l, pc|
 |DRESSED_SEED|kg, t, m3, l, pc|
 |FARM_MANURE_RECYCLING|kg, t, m3, l, pc|
