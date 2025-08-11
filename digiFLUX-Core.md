@@ -104,7 +104,7 @@ To obtain the details of a shipment via the API, use `GET {{baseUrl}}/digiflux/c
 |FARM_MANURE_RECYCLING|✅|✅|❌|
 |FERTILISER|✅|✅|❌|
 |FEEDSTUFF|✅|✅|❌|
-|TRADE_PRODUCT|pc|❌|❌|✅|
+|TRADE_PRODUCT|❌|❌|✅|
 
 
 ## Structure of a shipment record in json format
