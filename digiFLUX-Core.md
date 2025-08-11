@@ -75,7 +75,7 @@ To obtain the details of a shipment via the API, use `GET {{baseUrl}}/digiflux/c
 * FARM_MANURE_RECYCLING
 * FERTILISER
 * FEEDSTUFF
-* TRADE_PRODUCT
+* TRADE_PRODUCT _(for products identified by their GTIN)_
 
 **unit** (of delivered quantities)
 * kg
