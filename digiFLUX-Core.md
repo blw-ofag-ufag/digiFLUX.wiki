@@ -3,9 +3,14 @@ HINWEIS: DAS API UND DIE STRUKTUR FÜR DIE DATENLIEFERUNG PER XLS SIND NOCH IN A
 NOTICE: THE API AND THE XLS STRUCTURE FOR THE FILE UPLOAD FEATURE ARE WORK IN PROGRESS. PLEASE CONSIDER THE INFORMATION BELOW AS AN ORIENTATION GUIDE. DETAILS ARE HOWEVER SUBJECT TO CHANGE.  
 
 # Shipments
-This section explains how shipments of plant protection products, etc. can be administered. The state diagram and the list of business processes cover the whole life cycle of a shipment, i. e. from creation by the sender to acceptance or rejection by the recipient. Four processes are relevant to senders: _add a shipment_, _delete a shipment_, _get shipment set_, and _get shipment details_. The API services supporting these processes are mentioned below.
 
-## Shipment state diagram
+In digiFLUX, reportable sales of plant protection products, fertilisers, etc. are called shipments.
+This section introduces the concept and shows how the API can be used to submit shipments, to change their state, and to retrieve information about existing shipments.
+
+## Shipment life cycle
+The state diagram and the list of business processes cover the whole life cycle of a shipment, i. e. from creation by the sender to acceptance or rejection by the recipient. Four processes are relevant to senders: _add a shipment_, _delete a shipment_, _get shipment set_, and _get shipment details_. The API services supporting these processes are mentioned below.
+
+### Shipment state diagram
 ![Depiction of a shipments states](https://github.com/blw-ofag-ufag/digiFLUX/blob/main/resources/shipment%20state%20diagram%20with%20rejected%20substates.png)
 
 ## Shipment related business processes
