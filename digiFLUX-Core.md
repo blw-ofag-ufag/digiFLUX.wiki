@@ -90,11 +90,16 @@ To obtain the details of a shipment via the API, use `GET {{baseUrl}}/digiflux/c
 * TRADE_PRODUCT _(for products identified by their GTIN)_
 
 **unit** (of delivered quantities)
-* kg
-* t (converted to kg when storing)
-* m3
-* l (converted to m3 when storing)
-* pc 
+Delivery amounts have to be classified with a unit for mass, volume or countable entities. The following units are permissible:
+
+|type of product|accepted units|note
+|---|---|---|
+|solids|kg and t|quantities are always stored in kg - delivery notifications in tonnes are thus multiplied by 1000
+|liquids and suspensions|m3 and l|quantities are always stored in m3 - delivery notifications in liters are thus divided by 1000|
+|countable items|pc|
+
+
+
 
 ** valid units by product family
 |product family|kg , t|m3, l|pc|
