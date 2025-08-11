@@ -108,7 +108,9 @@ Delivery amounts have to be classified with a unit for mass, volume or countable
 |FEEDSTUFF|✅|✅|❌|
 |TRADE_PRODUCT|❌|❌|✅|
 
-The applicable transaction unit for a specific product is specified in its entry in the digiFLUX product catalogue. Note: for trade products (products sold in containers such as bottles or bags and labelled with a GTIN bar code) the product definition contains information about the contents. If e. g. two 3.5 liter bottles of a specific prant protection product are sold, the recipient's inventory will be increased by 7 liters.
+The applicable transaction unit for a specific product is specified in its entry in the digiFLUX product catalogue.
+
+**Note**: for trade products (products sold in containers such as bottles or bags and labelled with a GTIN bar code) the product definition contains information about the contents. If a vendor sells e. g. two 3.5 liter bottles of a specific plant protection product, the recipient's inventory of said product will be increased by 7 liters.
 
 ## Structure of a shipment record in json format
 
