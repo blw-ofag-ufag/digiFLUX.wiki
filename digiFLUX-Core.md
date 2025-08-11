@@ -97,14 +97,14 @@ To obtain the details of a shipment via the API, use `GET {{baseUrl}}/digiflux/c
 * pc 
 
 ** valid units by product family
-|product family|valid units|
-|---|---|
-|PLANT_PROTECTION_PRODUCT|kg, t, m3, l, pc|
-|DRESSED_SEED|kg, t, m3, l|
-|FARM_MANURE_RECYCLING|kg, t, m3, l|
-|FERTILISER|kg, t, m3, l|
-|FEEDSTUFF|kg, t, m3, l|
-|TRADE_PRODUCT|pc|
+|product family|kg , t|m3, l|pc|
+|---|---|---|---|
+|PLANT_PROTECTION_PRODUCT|✅|✅|✅|
+|DRESSED_SEED|✅|✅|❌|
+|FARM_MANURE_RECYCLING|✅|✅|❌|
+|FERTILISER|✅|✅|❌|
+|FEEDSTUFF|✅|✅|❌|
+|TRADE_PRODUCT|pc|❌|❌|✅|
 
 
 ## Structure of a shipment record in json format
