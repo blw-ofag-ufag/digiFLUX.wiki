@@ -59,6 +59,33 @@ _sender and recipient process_
 The system provides the details of a shipment specified by its ID.  
 To obtain the details of a shipment via the API, use `GET {{baseUrl}}/digiflux/core/transactions/v1/shipments/DIGIFLUX/:id`.
 
+### enum values
+
+**productFamily**
+* PLANT_PROTECTION_PRODUCT
+* DRESSED_SEED
+* FARM_MANURE_RECYCLING
+* FERTILISER
+* FEEDSTUFF
+* TRADE_PRODUCT
+
+**unit** (of delivered quantities)
+* kg
+* t (converted to kg when storing)
+* m3
+* l (converted to m3 when storing)
+* pc 
+
+** valid units by product family
+|product family|valid units|
+|PLANT_PROTECTION_PRODUCT|kg, t, m3, l, pc|
+|DRESSED_SEED|kg, t, m3, l, pc|
+|FARM_MANURE_RECYCLING|kg, t, m3, l, pc|
+|FERTILISER|kg, t, m3, l, pc|
+|FEEDSTUFF|kg, t, m3, l, pc|
+|TRADE_PRODUCT|pc|
+
+
 ## Structure of a shipment record in json format
 
     {  
