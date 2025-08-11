@@ -96,7 +96,7 @@ Delivery amounts have to be classified with a unit for mass, volume or countable
 |---|---|---|
 |solids|kg and t|quantities are always stored in kg - delivery notifications in tonnes are thus multiplied by 1000
 |liquids and suspensions|m3 and l|quantities are always stored in m3 - delivery notifications in liters are thus divided by 1000|
-|countable items|pc|
+|countable items|pc|products that are sold e. g. as tabs and for which kg or m3 aren't meaningful.
 
 
 
