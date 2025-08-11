@@ -101,7 +101,7 @@ Delivery amounts have to be classified with a unit for mass, volume or countable
 
 
 
-** valid units by product family
+**valid units by product family**
 |product family|kg , t|m3, l|pc|
 |---|---|---|---|
 |PLANT_PROTECTION_PRODUCT|✅|✅|✅|
