@@ -94,8 +94,8 @@ Delivery amounts have to be classified with a unit for mass, volume or countable
 
 |type of product|accepted units|note
 |---|---|---|
-|solids|kg and t|quantities are always stored in kg - delivery notifications in tonnes are thus multiplied by 1000
-|liquids and suspensions|m3 and l|quantities are always stored in m3 - delivery notifications in liters are thus divided by 1000|
+|solids|kg and t|quantities are always stored in kg - delivery notifications in tonnes are thus multiplied by 1000. (1.2 t is stroed as 1200 kg.)|
+|liquids and suspensions|m3 and l|quantities are always stored in m3 - delivery notifications in liters are thus divided by 1000 (1.2 l is stored as 0.0012 m3)|
 |countable items|pc|products that are sold e. g. as tabs and for which kg or m3 aren't meaningful.
 
 **valid units by product family**
@@ -108,7 +108,7 @@ Delivery amounts have to be classified with a unit for mass, volume or countable
 |FEEDSTUFF|✅|✅|❌|
 |TRADE_PRODUCT|❌|❌|✅|
 
-The applicable transaction unit for a specific product is specified in its entry in the digiFLUX product catalogue.
+The applicable transaction unit for a specific product is specified in its entry in the digiFLUX product catalogue. Note: for trade products (products sold in containers such as bottles or bags and labelled with a GTIN bar code) the product definition contains information about the contents. If e. g. two 3.5 liter bottles of a specific prant protection product are sold, the recipient's inventory will be increased by 7 liters.
 
 ## Structure of a shipment record in json format
 
