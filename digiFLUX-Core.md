@@ -100,10 +100,10 @@ To obtain the details of a shipment via the API, use `GET {{baseUrl}}/digiflux/c
 |product family|valid units|
 |---|---|
 |PLANT_PROTECTION_PRODUCT|kg, t, m3, l, pc|
-|DRESSED_SEED|kg, t, m3, l, pc|
-|FARM_MANURE_RECYCLING|kg, t, m3, l, pc|
-|FERTILISER|kg, t, m3, l, pc|
-|FEEDSTUFF|kg, t, m3, l, pc|
+|DRESSED_SEED|kg, t, m3, l|
+|FARM_MANURE_RECYCLING|kg, t, m3, l|
+|FERTILISER|kg, t, m3, l|
+|FEEDSTUFF|kg, t, m3, l|
 |TRADE_PRODUCT|pc|
 
 
