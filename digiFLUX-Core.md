@@ -116,6 +116,17 @@ The applicable transaction unit for a specific product is specified in its entry
 > [!NOTE]
 > For trade products (products sold in containers such as bottles or bags and labelled with a GTIN bar code) the product definition contains information about the contents. If a vendor sells e. g. two 3.5 liter bottles of a specific plant protection product, the recipient's inventory of said product will be increased by 7 liters.
 
+<table>
+  <tr>
+    <th>Header 1</th>
+    <th>Header 2</th>
+  </tr>
+  <tr>
+    <td style="background-color: yellow;">Cell 1</td>
+    <td>Cell 2</td>
+  </tr>
+</table>
+
 ## Structure of a shipment record in json format
 
     {  
