@@ -96,6 +96,10 @@ Delivery amounts have to be classified with a unit for mass, volume or countable
 |---|---|
 |$\background-color{Green}{\textsf{Normal, colored text}}$|table test|
 
+> [!NOTE]
+> Useful information that users should know, even when skimming content.
+> another line
+
 |type of product|accepted units|note|
 |---|---|---|
 |solids|kg and t|quantities are always stored in kg - delivery notifications in tonnes are thus multiplied by 1000. (1.2 t is stroed as 1200 kg.)|
