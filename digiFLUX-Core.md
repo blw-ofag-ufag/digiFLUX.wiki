@@ -92,13 +92,7 @@ To obtain the details of a shipment via the API, use `GET {{baseUrl}}/digiflux/c
 **unit** (of delivered quantities)
 Delivery amounts have to be classified with a unit for mass, volume or countable entities. The following units are permissible:
 
-|colour|table test|
-|---|---|
-|$\background-color{Green}{\textsf{Normal, colored text}}$|table test|
 
-> [!NOTE]
-> Useful information that users should know, even when skimming content.
-> another line
 
 |type of product|accepted units|note|
 |---|---|---|
@@ -119,7 +113,8 @@ Delivery amounts have to be classified with a unit for mass, volume or countable
 
 The applicable transaction unit for a specific product is specified in its entry in the digiFLUX product catalogue.
 
-**Note**: for trade products (products sold in containers such as bottles or bags and labelled with a GTIN bar code) the product definition contains information about the contents. If a vendor sells e. g. two 3.5 liter bottles of a specific plant protection product, the recipient's inventory of said product will be increased by 7 liters.
+> [!NOTE]
+> For trade products (products sold in containers such as bottles or bags and labelled with a GTIN bar code) the product definition contains information about the contents. If a vendor sells e. g. two 3.5 liter bottles of a specific plant protection product, the recipient's inventory of said product will be increased by 7 liters.
 
 ## Structure of a shipment record in json format
 
