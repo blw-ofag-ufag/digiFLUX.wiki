@@ -92,9 +92,11 @@ To obtain the details of a shipment via the API, use `GET {{baseUrl}}/digiflux/c
 **unit** (of delivered quantities)
 Delivery amounts have to be classified with a unit for mass, volume or countable entities. The following units are permissible:
 
-$\color{Green}{\textsf{Normal, colored text}}$
+|colour|table test|
+|---|---|
+|$\bckground-color{Green}{\textsf{Normal, colored text}}$|table test|
 
-|type of product|accepted units|note
+|type of product|accepted units|note|
 |---|---|---|
 |solids|kg and t|quantities are always stored in kg - delivery notifications in tonnes are thus multiplied by 1000. (1.2 t is stroed as 1200 kg.)|
 |liquids and suspensions|m3 and l|quantities are always stored in m3 - delivery notifications in liters are thus divided by 1000 (1.2 l is stored as 0.0012 m3)|
