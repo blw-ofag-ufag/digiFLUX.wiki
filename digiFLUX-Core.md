@@ -122,8 +122,8 @@ The applicable transaction unit for a specific product is specified in its entry
     <th>Header 2</th>
   </tr>
   <tr>
-    <td style="background-color: yellow;">Cell a</td>
-    <td>style="background-color: green;">Cell b</td>
+    <td style="background-color: rgb(255, 99, 71);">Cell a</td>
+    <td style="background-color: green;">Cell b</td>
   </tr>
 </table>
 
