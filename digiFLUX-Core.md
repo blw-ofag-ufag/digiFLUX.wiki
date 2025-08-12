@@ -83,11 +83,11 @@ To obtain the details of a shipment via the API, use `GET {{baseUrl}}/digiflux/c
 
 **productFamily**
 * PLANT_PROTECTION_PRODUCT
-* DRESSED_SEED _(currently not in use)_
-* FARM_MANURE_RECYCLING
 * FERTILISER
+* FARM_MANURE_RECYCLING
 * FEEDSTUFF
 * TRADE_PRODUCT _(for products identified by their GTIN)_
+* DRESSED_SEED _(currently not in use)_
 
 **unit** (of delivered quantities)
 Delivery amounts have to be classified with a unit for mass, volume or countable entities. The following units are permissible:
@@ -102,11 +102,12 @@ Delivery amounts have to be classified with a unit for mass, volume or countable
 |product family|kg , t|m3, l|pc|
 |---|---|---|---|
 |PLANT_PROTECTION_PRODUCT|✅|✅|✅|
-|DRESSED_SEED|✅|✅|❌|
-|FARM_MANURE_RECYCLING|✅|✅|❌|
 |FERTILISER|✅|✅|❌|
+|FARM_MANURE_RECYCLING|✅|✅|❌|
 |FEEDSTUFF|✅|✅|❌|
 |TRADE_PRODUCT|❌|❌|✅|
+|DRESSED_SEED|✅|❌|✅|
+
 
 The applicable transaction unit for a specific product is specified in its entry in the digiFLUX product catalogue.
 
