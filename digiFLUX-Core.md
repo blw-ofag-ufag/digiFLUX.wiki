@@ -94,7 +94,7 @@ Delivery amounts have to be classified with a unit for mass, volume or countable
 
 |colour|table test|
 |---|---|
-|$\bckground-color{Green}{\textsf{Normal, colored text}}$|table test|
+|$\background-color{Green}{\textsf{Normal, colored text}}$|table test|
 
 |type of product|accepted units|note|
 |---|---|---|
