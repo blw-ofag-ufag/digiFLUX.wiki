@@ -70,8 +70,11 @@ To obtain the details of a shipment via the API, use `GET {{baseUrl}}/digiflux/c
 |product|the product being delivered|structure|1|-|
 |> id|identifier of the product|text|-|-|
 |> sourceSystemId|system that generated the identifier(see below)|text|-|-|
+|productFamily|enum value specifying the product family (see below)|text|1|-|
 |> productFamily|enum value specifying the product family (see below)|text|1|-|
-|> productFamily|enum value specifying the product family (see below)|text|1|-|
+|shippedFromStock|the stock of the sender (typically identified by their BUR no)|structure|1|-|
+
+|> id|identifier of the product|text|-|-|
 
 
 #using third party product identifiers
