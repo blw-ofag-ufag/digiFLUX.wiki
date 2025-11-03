@@ -43,6 +43,10 @@ If the recipient decided to accept or reject shipments manually, they can provid
 
 To accept a shipment via the API, use `PUT {{baseUrl}}/digiflux/core/transactions/shipments/{sourceSystemId}/{id}/status` with `newStatus` set to `ACCEPTED`.  
 
+	{
+	 "newStatus": "ACCEPTED"
+	}
+
 To reject a shipment via the API, use `PUT {{baseUrl}}/digiflux/core/transactions/shipments/{sourceSystemId}/{id}/status` with `newStatus` set to `REJECTED` and provide the rejection reason:
 
 	{
