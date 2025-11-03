@@ -5,11 +5,11 @@ NOTICE: THE API AND THE XLS STRUCTURE FOR THE FILE UPLOAD FEATURE ARE WORK IN PR
 
 ## access to digiFLUX
 
-access to the digiFLUX portal and its API is granted via the [Agate IAM](https://www.blw.admin.ch/de/anwendung-agate). For all calls mentioned below the base URL is thus https://agate.ch/.
+Access to the digiFLUX portal and its API is granted via the [Agate IAM](https://www.blw.admin.ch/de/anwendung-agate). For all calls mentioned below the base URL is thus https://agate.ch/.
 
 ## identifiers for digiFLUX entities
 
-shipments and other digiFLUX entities are identified via the complex (eCH compliant) attribute id. Every entry is assigned an internal id by the digiFLUX system. It is composed of two elements, the source system reference and the actual identifier.
+Shipments and other digiFLUX entities are identified via the complex (eCH compliant) attribute id. Every entry is assigned an internal id by the digiFLUX system. It is composed of two elements, the source system reference and the actual identifier.
 
 
 The sourceSystemId of the internal identifier is always "DIGIFLUX".
@@ -31,6 +31,7 @@ Every instance of a core digiFLUX entity can additionally have one or more alter
 	  }
 	}
 
+For API calls that refer to a single shipment (e. g. to obtain its details), the sourceSystemId and the id are added to the URL in the following manner: `GET {{baseUrl}}/digiflux/core/transactions/shipments/{sourceSystemId}/{id}`.
 
 
 # Shipments
