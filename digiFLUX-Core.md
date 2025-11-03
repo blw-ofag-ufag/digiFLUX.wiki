@@ -43,11 +43,12 @@ If the recipient decided to accept or reject shipments manually, they can provid
 
 To accept a shipment via the API, use `PUT {{baseUrl}}/digiflux/core/transactions/shipments/{sourceSystemId}/{id}/status` with `newStatus` set to `ACCEPTED`.  
 
-To reject a shipment via the API, use `PUT {{baseUrl}}/digiflux/core/transactions/shipments/{sourceSystemId}/{id}/status` with `newStatus` set to `REJECTED` and provide the rejection reason
-    {
-      "newStatus": "REJECTED",
-      "rejectionReason": "wrong product"
-    }
+To reject a shipment via the API, use `PUT {{baseUrl}}/digiflux/core/transactions/shipments/{sourceSystemId}/{id}/status` with `newStatus` set to `REJECTED` and provide the rejection reason:
+
+	{
+	 "newStatus": "REJECTED",
+	 "rejectionReason": "wrong product"
+	}
 
 ### auto-accept overdue shipments on 30 January
 _system process_  
