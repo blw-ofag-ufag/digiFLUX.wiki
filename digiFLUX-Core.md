@@ -1,19 +1,35 @@
 ![](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/df41dd8e95ef1e5e121e41d3d6e123cb7aa12779/resources/underconstruction.svg)  
 NOTICE: THE API AND THE XLS STRUCTURE FOR THE FILE UPLOAD FEATURE ARE WORK IN PROGRESS. PLEASE CONSIDER THE INFORMATION BELOW AS AN ORIENTATION GUIDE. DETAILS ARE HOWEVER SUBJECT TO CHANGE.  
 
-Note: access to the digiFLUX portal and its API is granted via the [Agate IAM](https://www.blw.admin.ch/de/anwendung-agate). For all calls mentioned below the base URL is thus https://agate.ch/"
+# Introductionary notes
 
-> *identifiers*
-> 
-> shipments and other digiFLUX entities are identified via the complex (eCH compliant) attribute id. Every entry is assigned an internal id by the digiFLUX system. It is composed of two elements, the source system reference and the actual identifier. The sourceSystemId of the internal identifier is always "DIGIFLUX".
->
-> 	test
->	test 2
->
-> Every instance of an entity can additionally have one or more alternateIds. They have the same structure, i. e. they are also composed of a source system reference and the actual identifier. This e. g. allows vendors to mark their shipment entries with an identier that is meaningful to their own system landscape. The 
->
->Every id is unique for the respective entity. E. g. there can only be a single entry in the digiFLUX product catalogue with the sourceSystemId 
+## access to digiFLUX
 
+access to the digiFLUX portal and its API is granted via the [Agate IAM](https://www.blw.admin.ch/de/anwendung-agate). For all calls mentioned below the base URL is thus https://agate.ch/.
+
+## identifiers for digiFLUX entities
+
+shipments and other digiFLUX entities are identified via the complex (eCH compliant) attribute id. Every entry is assigned an internal id by the digiFLUX system. It is composed of two elements, the source system reference and the actual identifier.
+
+
+The sourceSystemId of the internal identifier is always "DIGIFLUX".
+
+	{
+	  "id": {
+            "id": "10038",
+            "sourceSystemId": "DIGIFLUX"
+	  }
+	}
+
+
+Every instance of a core digiFLUX entity can additionally have one or more alternateIds. They have the same structure, i. e. they are also composed of a source system reference and the actual identifier. This e. g. allows vendors to mark their shipment entries with an identier that is meaningful to their own system landscape. For shipments, the sourceSystemId will be the sender's Swiss company ID (the UID) in the compact form.
+
+	{
+	  "alternateId": {
+            "id": "A1010-10",
+            "sourceSystemId": "CHE319737446"
+	  }
+	}
 
 
 
