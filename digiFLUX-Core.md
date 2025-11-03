@@ -1,6 +1,21 @@
 ![](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/df41dd8e95ef1e5e121e41d3d6e123cb7aa12779/resources/underconstruction.svg)  
-HINWEIS: DAS API UND DIE STRUKTUR FÜR DIE DATENLIEFERUNG PER XLS SIND NOCH IN ARBEIT. DIE UNTENSTEHENDEN ANGABEN SIND ALS ORIENTIERUNGSHILFE GEDACHT. DETAILS KÖNNEN SICH ABER NOCH ÄNDERN.  
 NOTICE: THE API AND THE XLS STRUCTURE FOR THE FILE UPLOAD FEATURE ARE WORK IN PROGRESS. PLEASE CONSIDER THE INFORMATION BELOW AS AN ORIENTATION GUIDE. DETAILS ARE HOWEVER SUBJECT TO CHANGE.  
+
+Note: access to the digiFLUX portal and its API is granted via the [Agate IAM](https://www.blw.admin.ch/de/anwendung-agate). For all calls mentioned below the base URL is thus https://agate.ch/"
+
+> *identifiers*
+> 
+> shipments and other digiFLUX entities are identified via the complex (eCH compliant) attribute id. Every entry is assigned an internal id by the digiFLUX system. It is composed of two elements, the source system reference and the actual identifier. The sourceSystemId of the internal identifier is always "DIGIFLUX".
+>
+> 	test
+>	test 2
+>
+> Every instance of an entity can additionally have one or more alternateIds. They have the same structure, i. e. they are also composed of a source system reference and the actual identifier. This e. g. allows vendors to mark their shipment entries with an identier that is meaningful to their own system landscape. The 
+>
+>Every id is unique for the respective entity. E. g. there can only be a single entry in the digiFLUX product catalogue with the sourceSystemId 
+
+
+
 
 # Shipments
 
@@ -12,8 +27,6 @@ The state diagram and the list of business processes cover the whole life cycle 
 
 ### Shipment state diagram
 ![Depiction of a shipments states](https://github.com/blw-ofag-ufag/digiFLUX/blob/main/resources/shipment%20state%20diagram%20with%20rejected%20substates.png)
-
-Note: access to the digiFLUX portal and its API is granted via the [Agate IAM](https://www.blw.admin.ch/de/anwendung-agate). For all calls mentioned below the base URL is thus https://agate.ch/"
 
 ## Shipment related business processes
 
@@ -68,7 +81,7 @@ To search for shipments via the API, use `GET {{baseUrl}}/digiflux/core/transact
 _sender and recipient process_  
 ![](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/2d1e03032ed24302a8ad07fb34e7ee0591e5c4ea/resources/get%20shipment%20details.svg)
 The system provides the details of a shipment specified by its ID.  
-To obtain the details of a shipment via the API, use `GET {{baseUrl}}/digiflux/core/transactions/shipments/DIGIFLUX/:id`.
+To obtain the details of a shipment via the API, use `GET {{baseUrl}}/digiflux/core/transactions/shipments/{sourceSystemId}/{id}`.
 
 
 ### ProductShipmentCreationType structure to submit entries via POST)
