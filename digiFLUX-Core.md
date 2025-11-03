@@ -13,6 +13,8 @@ The state diagram and the list of business processes cover the whole life cycle 
 ### Shipment state diagram
 ![Depiction of a shipments states](https://github.com/blw-ofag-ufag/digiFLUX/blob/main/resources/shipment%20state%20diagram%20with%20rejected%20substates.png)
 
+Note: access to the digiFLUX portal and its API is granted via the [Agate IAM](https://www.blw.admin.ch/de/anwendung-agate). For all calls mentioned below the base URL is thus https://agate.ch/"
+
 ## Shipment related business processes
 
 ### add a shipment
@@ -20,14 +22,14 @@ _sender process_
 ![BPMN diagram of the process *add shipmemt*](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/43faf590a3d3b37bfd29396a3b79251eccf4f0af/resources/add%20shipment.svg)
 A shipment can be added to digiFLUX via the digiFLUX web application, the file upload funcion or the API. It is given the initial state *created*.  
 
-To add a shipment via the API, use `POST {{baseUrl}}/digiflux/core/transactions/v1/shipments`.
+To add a shipment via the API, use `POST {{baseUrl}}/digiflux/core/transactions/b2b/shipments`.
 
 ### delete a newly created shipment
 _sender process_  
 ![BPMN diagram of the process *delete shipmemt*](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/30a402a897d5a04b2b9605f144b5648b4ffb0e57/resources/delete%20shipment.svg)
 Within 30 minutes after creation, a shipment can be deleted by the sender (or anyone else authorised to act on their behalf). In this case the entry is physically deleted, i. e. removed from the digiFLUX data store. 
 A shipment can be deleted via the web digiFLUX application or the API.  
-To delete a shipment via the API, use `DEL {{baseUrl}}/digiflux/core/transactions/v1/shipments/DIGIFLUX/:id`.
+To delete a shipment via the API, use `DEL {{baseUrl}}/digiflux/core/transactions/b2b/shipments/{sourceSystemId}/{id}`.
 
 ### automatically update state of newly created shipment
 _system process_  
@@ -39,9 +41,13 @@ _recipient process_
 ![BPMN diagram of the process "accept or reject shipment"](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/f4baf01b4bfc365c10e8d5149dc93fab8fbfa7e4/resources/accept%20or%20reject%20shipment.svg)
 If the recipient decided to accept or reject shipments manually, they can provide the appropriate feedback via the digiFLUX web application or via an API call. If the recipient chose the setting "accept manually with automated acceptance after 15 days" the system will change the state of transactions in the state *sent* to *accepted* after the deadline. A shipment can be accepted or rejected via the web digiFLUX application or the API.  
 
-To accept a shipment via the API, use `PUT {{baseUrl}}/digiflux/core/transactions/v1/shipments/DIGIFLUX/:id/status` with `newStatus` set to `ACCEPTED`.  
+To accept a shipment via the API, use `PUT {{baseUrl}}/digiflux/core/transactions/shipments/{sourceSystemId}/{id}/status` with `newStatus` set to `ACCEPTED`.  
 
-To reject a shipment via the API, use `PUT {{baseUrl}}/digiflux/core/transactions/v1/shipments/DIGIFLUX/:id/status` with `newStatus` set to `REJECTED`.  
+To reject a shipment via the API, use `PUT {{baseUrl}}/digiflux/core/transactions/shipments/{sourceSystemId}/{id}/status` with `newStatus` set to `REJECTED` and provide the rejection reason
+    {
+      "newStatus": "REJECTED",
+      "rejectionReason": "wrong product"
+    }
 
 ### auto-accept overdue shipments on 30 January
 _system process_  
@@ -51,13 +57,13 @@ On January 30th, the digiFLUX system automatically sets all transactions of the 
 ### get shipment set
 _sender and recipient process_  
 The system provides a list of shipments that match given search criteria.  
-To search for shipments via the API, use `GET {{baseUrl}}/digiflux/core/transactions/v1/shipments`.
+To search for shipments via the API, use `GET {{baseUrl}}/digiflux/core/transactions/shipments`.
 
 ### get shipment details
 _sender and recipient process_  
 ![](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/2d1e03032ed24302a8ad07fb34e7ee0591e5c4ea/resources/get%20shipment%20details.svg)
 The system provides the details of a shipment specified by its ID.  
-To obtain the details of a shipment via the API, use `GET {{baseUrl}}/digiflux/core/transactions/v1/shipments/DIGIFLUX/:id`.
+To obtain the details of a shipment via the API, use `GET {{baseUrl}}/digiflux/core/transactions/shipments/DIGIFLUX/:id`.
 
 
 ### ProductShipmentCreationType structure to submit entries via POST)
@@ -258,13 +264,13 @@ To add new shipments to digiFLUX via the file upload function, the data must be 
 |Canton Recipient inventory<br>*Kanton Empfänger Vorrat*|cond|text|see above|||
 |Phone number Recipient inventory<br>*Telefonnummer Empfänger Vorrat*|cond|text|see above|||
 |Email Recipient inventory<br>*E-Mail Empfänger Vorrat*|cond|text|see above|||
-|Backup<br>*Backup*|yes|bool|[TRUE, FALSE]|TRUE if backup address is used||
-|Backup Lastname<br>*Backup Nachname*|cond|text|mandatory of Backup is set to TRUE|backupToAddress.name||
-|Backup Firstname<br>*Backup Vorname*|cond|text|see above|backupToAddress.givenName||
-|Backup Birthdate<br>*Backup Geburtsdatum*|cond|YYYY-MM-DD|see above|backupToAddress.dateOfBirth||
-|Backup Email<br>*Backup E-Mail*|cond|text|see above|backupToAddress.email||
-|Backup Postalcode<br>*Backup Postleitzahl*|cond|text|see above|backupToAddress.zip||
-|Backup City<br>*Backup Ort*|cond|text|see above|backupToAddress.city||
-|Backup Canton<br>*Backup Kanton*|cond|text|see above|backupToAddress.canton||
-|Backup Phone<br>*Backup Telefon*|cond|text|see above|backupToAddress.phone||
+|Proxy <br>*Backup*|yes|bool|[TRUE, FALSE]|TRUE if backup address is used||
+|Proxy Lastname<br>*Backup Nachname*|cond|text|mandatory of Backup is set to TRUE|backupToAddress.name||
+|Proxy Firstname<br>*Backup Vorname*|cond|text|see above|backupToAddress.givenName||
+|Proxy Birthdate<br>*Backup Geburtsdatum*|cond|YYYY-MM-DD|see above|backupToAddress.dateOfBirth||
+|Proxy Email<br>*Backup E-Mail*|cond|text|see above|backupToAddress.email||
+|Proxy Postalcode<br>*Backup Postleitzahl*|cond|text|see above|backupToAddress.zip||
+|Proxy City<br>*Backup Ort*|cond|text|see above|backupToAddress.city||
+|Proxy Canton<br>*Backup Kanton*|cond|text|see above|backupToAddress.canton||
+|Proxy Phone<br>*Backup Telefon*|cond|text|see above|backupToAddress.phone||
 
