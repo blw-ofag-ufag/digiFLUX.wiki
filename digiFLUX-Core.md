@@ -22,7 +22,7 @@ The sourceSystemId of the internal identifier is always "DIGIFLUX".
 	}
 
 
-Every instance of a core digiFLUX entity can additionally have one or more alternateIds. They have the same structure, i. e. they are also composed of a source system reference and the actual identifier. This e. g. allows vendors to mark their shipment entries with an identier that is meaningful to their own system landscape. For shipments, the sourceSystemId will be the sender's Swiss company ID (the UID) in the compact form.
+Every instance of a core digiFLUX entity can additionally have one or more alternateIds. They have the same structure, i. e. they are also composed of a source system reference and the actual identifier. This e. g. allows vendors to mark their shipment entries with an identier that is meaningful to their own system landscape. For shipments, the `sourceSystemId` will be the sender's Swiss company ID (the UID) in the compact form.
 
 	{
 	  "alternateId": {
@@ -31,7 +31,7 @@ Every instance of a core digiFLUX entity can additionally have one or more alter
 	  }
 	}
 
-For API calls that refer to a single shipment (e. g. to obtain its details), the sourceSystemId and the id are added to the URL in the following manner: `GET {{baseUrl}}/digiflux/core/transactions/shipments/{sourceSystemId}/{id}`.
+For API calls that refer to a single shipment (e. g. to obtain its details), the `sourceSystemId` and the `id` are added to the URL in the following manner: `GET {{baseUrl}}/digiflux/core/transactions/shipments/{sourceSystemId}/{id}`.
 
 
 # Shipments
