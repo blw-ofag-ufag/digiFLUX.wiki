@@ -126,13 +126,13 @@ The shipment details are provided as ProductShipmentCreationType structure in th
 |attribute|meaning|type|cardinality|unique|
 |---|---|---|---|---|
 |shippedFromStock|the stock of the sender (typically identified by their BUR)|structure|1|-|
-|- sourceSystemId|BUR/DFLID|text|-|-|
+|- sourceSystemId|`BUR`/`DFLID`|text|-|-|
 |- id|the sender's BUR|text|-|-|
 |shippedToStock|the stock of the recipient(typically identified by their DFLID)|structure|1|-|
-|- sourceSystemId|"BUR"/"DFLID"|text|-|-|
+|- sourceSystemId|`BUR`/`DFLID`|text|-|-|
 |- id|the sender's BUR|text|-|-|
 |product|the product being delivered|structure|1|-|
-|> sourceSystemId|system that generated the identifier("INFOFITOZ"/"RPC", etc. see below)|text|-|-|
+|> sourceSystemId|system that generated the identifier(`INFOFITOZ`/`RPC`, etc. see below)|text|-|-|
 |> id|identifier of the product "e. g. "W-2070"|text|-|-|
 |productFamily|enum value specifying the product family (see below)|text|1|-|
 |quantity|enum value specifying the product family (see below)|number with max 6 decimal places|1|-|
