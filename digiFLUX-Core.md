@@ -95,7 +95,7 @@ To search for shipments via the API, use `GET {{baseUrl}}/digiflux/core/transact
 
 ### get shipment details
 _sender and recipient process_  
-![](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/2d1e03032ed24302a8ad07fb34e7ee0591e5c4ea/resources/get%20shipment%20details.svg)
+![](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/b4edd85a0b0e353644f71c694668036714bff86b/resources/get%20shipment%20details.svg)
 The system provides the details of a shipment specified by its ID.  
 To obtain the details of a shipment via the API, use `GET {{baseUrl}}/digiflux/core/transactions/shipments/{sourceSystemId}/{id}`.
 
