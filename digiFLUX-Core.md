@@ -67,7 +67,7 @@ If a newly created shipment isn't deleted within this 30 minutes time window, th
 
 ### accept or reject shipment
 _recipient process_  
-![BPMN diagram of the process "accept or reject shipment"](https://raw.githubusercontent.com/blw-ofag-ufag/digiFLUX/f4baf01b4bfc365c10e8d5149dc93fab8fbfa7e4/resources/accept%20or%20reject%20shipment.svg)
+![BPMN diagram of the process "accept or reject shipment"](https://resources/accept or reject shipment.svg)
 If the recipient decided to accept or reject shipments manually, they can provide the appropriate feedback via the digiFLUX web application or via an API call. If the recipient chose the setting "accept manually with automated acceptance after 15 days" the system will change the state of transactions in the state *sent* to *accepted* after the deadline. A shipment can be accepted or rejected via the web digiFLUX application or the API.  
 
 To accept a shipment via the API, use `PUT {{baseUrl}}/digiflux/core/transactions/shipments/{sourceSystemId}/{id}/status` with `newStatus` set to `ACCEPTED`.  
