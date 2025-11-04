@@ -9,10 +9,9 @@ Access to the digiFLUX portal and its API is granted via the [Agate IAM](https:/
 
 ## identifiers for digiFLUX entities
 
-Shipments and other digiFLUX entities are identified via the complex (eCH compliant) attribute id. Every entry is assigned an internal id by the digiFLUX system. It is composed of two elements, the source system reference and the actual identifier.
+Shipments and other digiFLUX entities are identified via the complex (and [eCH](https://www.ech.ch/de) compliant) attribute `id`. Every entry is assigned an internal id by the digiFLUX system. It is composed of two elements, the source system reference and the actual identifier.
 
-
-The sourceSystemId of the internal identifier is always "DIGIFLUX".
+The `sourceSystemId` of the internal identifier is always "DIGIFLUX".
 
 	{
 	  "id": {
@@ -22,7 +21,7 @@ The sourceSystemId of the internal identifier is always "DIGIFLUX".
 	}
 
 
-Every instance of a core digiFLUX entity can additionally have one or more alternateIds. They have the same structure, i. e. they are also composed of a source system reference and the actual identifier. This e. g. allows vendors to mark their shipment entries with an identier that is meaningful to their own system landscape. For shipments, the `sourceSystemId` will be the sender's Swiss company ID (the UID) in the compact form.
+Every instance of a core digiFLUX entity can additionally have one or more alternateIds. They have the same structure, i. e. they are also composed of a source system reference and the actual identifier. This e. g. allows vendors to mark their shipment entries with an identier that is meaningful to their own system landscape. For shipments, the `sourceSystemId` will be the sender's Swiss company ID (the UID) written in the compact form.
 
 	{
 	  "alternateId": {
