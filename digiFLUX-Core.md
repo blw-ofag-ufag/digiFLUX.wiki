@@ -143,7 +143,7 @@ The shipment details are provided as ProductShipmentCreationType structure in th
 |- sourceSystemId|your company's UID|text in the format CHE123456789|1|-|
 |- id|identifier of delivery form your own ERP system|text|1|-|
 |deliveryNumber|informational text, e. g. the delivery slip no|text|0-1|-|
-|shippedFromAddress|sender information if shippedFromStock cannot be used|structure|0-1|yes|
+|shippedFromAddress|sender information if shippedFromStock cannot be used|structure|0-1|-|
 |- organisationName|to be used if sender is a legal entity|text|*|-|
 |- firstName|to be used if sender is an individual|text|*|-|
 |- lastName|to be used if sender is an individual|text|*|-|
@@ -152,22 +152,17 @@ The shipment details are provided as ProductShipmentCreationType structure in th
 |- zipCode|postal code of the sender address|text|1|-|
 |- town|location of the sender address|text|1|-|
 |- canton|canton of the sender address (optional also for Swiss addresses)|one of the official abbreviations `AG`, `AR`...`ZG`, `ZH`|0-1|-|
-|- country|postal code of the sender address|one of the official abbreviations `AG`, `AR`...`ZG`, `ZH`|0-1|-|
+|- country|postal code of the sender address|text|0-1|-|
+|- phoneNumber |the sender's phone #|text|0-1|-|
+|- emailAddress |postal code of the sender address|text (valid email format)|0-1|-|
+|shippedToAddress|recipient information if shippedToStock cannot be used|structure|0-1|yes|
+|- *substructe*|identical to the one of `shippedFromAddress`|see `shippedFromAddress`|0-1|-|
 
-\* if `shippedFromAddress` or `shippedToAddress` are used to specify, respectively, the sheipment's sender or the recipient either `organisationName` or `firstName` and `lastName` must be provided.
 
-shippedFromAddress": {
-	    "organisationName": "string",
-	    "firstName": "string",
-	    "lastName": "string",
-	    "street": "string",
-	    "houseNumber": "string",
-	    "zipCode": "string",
-	    "town": "string",
-	    "canton": "AG",
-	    "country": "AD",
-	    "phoneNumber": "string",
-	    "emailAddress": "string"
+\* if `shippedFromAddress` or `shippedToAddress` are used to specify, respectively, the following conditions apply:
+- shipment's sender or the recipient either `organisationName` or `firstName` and `lastName` must be provided.
+- either phoneNumber or emailAddress must be provided (or both)
+
 
 
 
