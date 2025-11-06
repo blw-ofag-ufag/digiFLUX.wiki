@@ -266,11 +266,12 @@ Delivery amounts have to be classified with a unit for mass, volume or countable
 |TRADE_PRODUCT|❌|❌|✅|
 
 
-Canton
+**Canton**
 
 [ AG, AI, AR, BE, BL, BS, FR, GE, GL, GR, JU, LU, NE, NW, OW, SG, SH, SO, SZ, TG, TI, UR, VD, VS, ZG, ZH ]
 
-Country
+**Country**
+
 [ AD, AE, AF, AG, AI, AL, AM, AO, AQ, AR, AS, AT, AU, AW, AX, AZ, BA, BB, BD, BE, BF, BG, BH, BI, BJ, BL, BM, BN, BO, BQ, BR, BS, BT, BV, BW, BY, BZ, CA, CC, CD, CF, CG, CH, CI, CK, CL, CM, CN, CO, CR, CU, CV, CW, CX, CY, CZ, DE, DJ, DK, DM, DO, DZ, EC, EE, EG, EH, ER, ES, ET, FI, FJ, FK, FM, FO, FR, GA, GB, GD, GE, GF, GG, GH, GI, GL, GM, GN, GP, GQ, GR, GS, GT, GU, GW, GY, HK, HM, HN, HR, HT, HU, ID, IE, IL, IM, IN, IO, IQ, IR, IS, IT, JE, JM, JO, JP, KE, KG, KH, KI, KM, KN, KP, KR, KW, KY, KZ, LA, LB, LC, LI, LK, LR, LS, LT, LU, LV, LY, MA, MC, MD, ME, MF, MG, MH, MK, ML, MM, MN, MO, MP, MQ, MR, MS, MT, MU, MV, MW, MX, MY, MZ, NA, NC, NE, NF, NG, NI, NL, NO, NP, NR, NU, NZ, OM, PA, PE, PF, PG, PH, PK, PL, PM, PN, PR, PS, PT, PW, PY, QA, RE, RO, RS, RU, RW, SA, SB, SC, SD, SE, SG, SH, SI, SJ, SK, SL, SM, SN, SO, SR, SS, ST, SV, SX, SY, SZ, TC, TD, TF, TG, TH, TJ, TK, TL, TM, TN, TO, TR, TT, TV, TW, TZ, UA, UG, UM, US, UY, UZ, VA, VC, VE, VG, VI, VN, VU, WF, WS, YE, YT, ZA, ZM, ZW ]
 
 The applicable transaction unit for a specific product is specified in its entry in the digiFLUX product catalogue.
@@ -278,148 +279,8 @@ The applicable transaction unit for a specific product is specified in its entry
 > [!NOTE]
 > For trade products (products sold in containers such as bottles or bags and labelled with a GTIN bar code) the product definition contains information about the contents. If a vendor sells e. g. two 3.5 liter bottles of a specific plant protection product, the recipient's inventory of said product will be increased by 7 liters.
 
-<table>
-  <tr>
-    <th>Header 1</th>
-    <th>Header 2</th>
-  </tr>
-  <tr>
-    <td style="background-color: rgb(255, 99, 71);">Cell a</td>
-    <td style="background-color: green;">Cell b</td>
-  </tr>
-</table>
 
-## Structure of a shipment record in json format
-
-    {  
-      "id": {  
-        "id": "string",  
-        "sourceSystemId": "string"  
-      },  
-      "alternateId": {  
-        "id": "string",  
-        "sourceSystemId": "string"  
-      },  
-      "product": {  
-        "id": "string",  
-        "sourceSystemId": "string"  
-      },  
-      "productFamily": "string",  
-      "productCategoryCode": "string",  
-      "productCategoryDe": "string",  
-      "productCategoryFr": "string",  
-      "productCategoryIt": "string",  
-      "productCategoryEn": "string",  
-      "shippedFromStock": {  
-        "id": "string",  
-        "sourceSystemId": "string"  
-      },  
-      "shippedToStock": {  
-        "id": "string",  
-        "sourceSystemId": "string"  
-      },  
-      "quantity": {  
-        "value": 0,  
-        "unit": "kg"  
-      },  
-      "shipmentDate": "YYYY-MM-DD",  
-      "productShipmentStatus": {  
-        "id": "string",  
-        "sourceSystemId": "string"  
-      },  
-      "comment": "string",  
-      "rejectionReason": "string",  
-      "lastModifiedAt": "YYYY-MM-DD",  
-      "backupToAddress": {  
-        "name": "string",  
-        "givenName": "string",  
-        "zip": "string",  
-        "city": "string",  
-        "canton": "AG",  
-        "email": "string",  
-        "dateOfBirth": "YYYY-MM-DD",  
-        "phone": "string"  
-      },  
-      "shippedFromAddress": {  
-        "companyName": "string",  
-        "firstName": "string",  
-        "lastName": "string",  
-        "street": "string",  
-        "streetNumber": "string",  
-        "postalCode": "string",  
-        "city": "string",  
-        "canton": "AG",  
-        "country": "CH",  
-        "phoneNumber": "string",  
-        "email": "string"  
-      },  
-      "shippedToAddress": {  
-        "companyName": "string",  
-        "firstName": "string",  
-        "lastName": "string",  
-        "street": "string",  
-        "streetNumber": "string",  
-        "postalCode": "string",  
-        "city": "string",  
-        "canton": "AG",  
-        "country": "CH",  
-        "phoneNumber": "string",  
-        "email": "string"  
-      }  
-    }  
 
 ### Note
 To determine a recipient's BUR number, they can consult the [Business and Enterprise Register](https://www.bfs.admin.ch/bfs/en/home/registers/enterprise-register/business-enterprise-register.html) provided by the Federal Statistical Office. You can apply to use their API to submit queries or obtain data in xml format. For details see the [BURWeb page](https://www.bfs.admin.ch/bfs/de/home/register/unternehmensregister/betriebs-unternehmensregister/burweb.html#1561454613).
-
-## File upload
-To add new shipments to digiFLUX via the file upload function, the data must be structured according to this [xlxs template](https://github.com/blw-ofag-ufag/digiFLUX/blob/main/resources/Import-Lieferungen.xlsx). A version with sample data can be found [here](https://github.com/blw-ofag-ufag/digiFLUX/blob/main/resources/Import%20Lieferungen%20-%20Sample.xlsx).
-
-
-
-
-|Column|must|format|example / note|corresponding API attribute|eCH std|
-|---|---|---|---|---|---|
-|Liefer-Nr.<br>*Delivery-No external*||||||
-|Kassensystem<br>|||||
-|Name Kassensystem<br>*external system name*|||||
-|Delivery date<br>*Lieferdatum*|y|YYYY-MM-DD|2024-31-12|shipmentDate|y|
-|Comment<br>*Kommentar*|n|text|"Ihre Bestellung vom 20.10.2024"|comment|y|
-|Product-ID<br>*Produkt-ID*|y|text|||y|
-|Quantity<br>*Menge*|y|num|5.000|quantity.value||
-|Unit<br>*Einheit*|y|["KG", "M3", "PC"]|farmyard & recycled fertilisers must be declared in "KG" or "M3" |quantity.unit||
-|ID Sender inventory<br>*ID Abgeber Vorrat*|y|text||||
-|Typ Abgeber Vorrat<br>*Type Sender inventory*|y|["DIGIFLUX", "BUR", "AGATE"]|DIGIFLUX → id is digiFLUX inventory ID<br>BUR → id is a BUR no<br>AGATE → id is Agate no of a person|shippedFromStock.id||
-|Firstname Sender inventory<br>*Vorname Abgeber Vorrat*|cond|text|mandatory for pseudo inventory with private address|shippedToAddress.lastName|n|
-|<br>*Nachname Abgeber Vorrat*|cond|text||shippedToAddress.lastName||
-|Lastname Sender inventory<br>*Company name Sender inventory*|Cond|text|see above|shippedToAddress.companyName||
-|Street Sender inventory<br>*Straße Abgeber Vorrat*|cond|text|see above|||
-|House number Sender inventory<br>*Hausnummer Abgeber Vorrat*|cond|text|see above|||
-|Postal code Sender inventory<br>*Postleitzahl Abgeber Vorrat*|cond|text|see above|||
-|City Sender inventory<br>*Stadt Abgeber Vorrat*|cond|text|see above|||
-|Country Sender inventory<br>*Land Abgeber Vorrat*|cond|text|see above|||
-|Canton Sender inventory<br>*Kanton Abgeber Vorrat*|cond|text|see above|||
-|Phone number Sender inventory<br>*Telefonnummer Abgeber Vorrat*|cond|text|see above|||
-|Email Sender inventory<br>*E-Mail Abgeber Vorrat*|cond|text|see above|||
-|ID Recipient inventory<br>*ID Empfänger Vorrat*|cond|text|see above|||
-|Type Recipient inventory<br>*Typ Empfänger Vorrat*||||
-|Firstname Recipient inventory<br>*Vorname Empfänger Vorrat*|cond|text|mandatory if type recipient inventory|||
-|Lastname Recipient inventory<br>*Nachname Empfänger Vorrat*|cond|text|see above|||
-|Company name Recipient inventory<br>*Firmenname Empfänger Vorrat*|cond|text|see above|||
-|Street Recipient inventory<br>*Straße Empfänger Vorrat*|cond|text|see above|||
-|House number Recipient inventory<br>*Hausnummer Empfänger Vorrat*|cond|text|see above|||
-|Postal code Recipient inventory<br>*Postleitzahl Empfänger Vorrat*|cond|text|see above|||
-|City Recipient inventory<br>*Stadt Empfänger Vorrat*|cond|text|see above|||
-|Country Recipient inventory<br>*Land Empfänger Vorrat*|cond|text|see above|||
-|Canton Recipient inventory<br>*Kanton Empfänger Vorrat*|cond|text|see above|||
-|Phone number Recipient inventory<br>*Telefonnummer Empfänger Vorrat*|cond|text|see above|||
-|Email Recipient inventory<br>*E-Mail Empfänger Vorrat*|cond|text|see above|||
-|Proxy <br>*Backup*|yes|bool|[TRUE, FALSE]|TRUE if backup address is used||
-|Proxy Lastname<br>*Backup Nachname*|cond|text|mandatory of Backup is set to TRUE|backupToAddress.name||
-|Proxy Firstname<br>*Backup Vorname*|cond|text|see above|backupToAddress.givenName||
-|Proxy Birthdate<br>*Backup Geburtsdatum*|cond|YYYY-MM-DD|see above|backupToAddress.dateOfBirth||
-|Proxy Email<br>*Backup E-Mail*|cond|text|see above|backupToAddress.email||
-|Proxy Postalcode<br>*Backup Postleitzahl*|cond|text|see above|backupToAddress.zip||
-|Proxy City<br>*Backup Ort*|cond|text|see above|backupToAddress.city||
-|Proxy Canton<br>*Backup Kanton*|cond|text|see above|backupToAddress.canton||
-|Proxy Phone<br>*Backup Telefon*|cond|text|see above|backupToAddress.phone||
 
