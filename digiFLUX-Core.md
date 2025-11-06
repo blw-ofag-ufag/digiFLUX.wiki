@@ -155,11 +155,11 @@ The shipment details are provided as ProductShipmentCreationType structure in th
 |- country|postal code of the sender address|text|0-1|-|
 |- phoneNumber |the sender's phone #|text|0-1|-|
 |- emailAddress |postal code of the sender address|text (valid email format)|0-1|-|
-|shippedToAddress|recipient information if shippedToStock cannot be used|structure|0-1|yes|
+|shippedToAddress|recipient information if shippedToStock cannot be used|structure|0-1|-|
 |- *substructe*|identical to the one of `shippedFromAddress`|see `shippedFromAddress`|0-1|-|
 |proxyAddress|recipient details if shipmentis to a (Switzerland-based) proxy|structure|0-1|-|
-|- firstName|-|text|*|-|
-|- lastName|-|text|*|-|
+|- firstName|-|text|1|-|
+|- lastName|-|text|1|-|
 |- swissZipCode|-|4 digit # as text|1|-|
 |- town|location of the sender address|text|1|-|
 |- canton|-|one of the official abbreviations `AG`, `AR`...`ZG`, `ZH`|0-1|-|
@@ -167,15 +167,13 @@ The shipment details are provided as ProductShipmentCreationType structure in th
 |- emailAddress|-|text (valid email format)|0-1|-|
 |specialDeliveryType|signifies shipment as return or cancellation|`RETURN`/`CANCELLATION`|0-1|-|
 |affectedDelivery|reference to shipment being returned or cancelled|structure|0-1|-|
-|- sourceSystemId|`BUR`/`DFLID`/`DIGIFLUX`|text|1|-|
-|- id|the if of the affected shipment|text|1|-|
+|- sourceSystemId|`BUR`/`DFLID`/`DIGIFLUX`|text|0-1|-|
+|- id|the if of the affected shipment|text|0-1|-|
 
 
 \* if `shippedFromAddress` or `shippedToAddress` are used to specify, respectively, the following conditions apply:
 - shipment's sender or the recipient either `organisationName` or `firstName` and `lastName` must be provided.
 - either phoneNumber or emailAddress must be provided (or both)
-
-
 
 
 ### delete a newly created shipment
