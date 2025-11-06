@@ -157,6 +157,18 @@ The shipment details are provided as ProductShipmentCreationType structure in th
 |- emailAddress |postal code of the sender address|text (valid email format)|0-1|-|
 |shippedToAddress|recipient information if shippedToStock cannot be used|structure|0-1|yes|
 |- *substructe*|identical to the one of `shippedFromAddress`|see `shippedFromAddress`|0-1|-|
+|proxyAddress|recipient details if shipmentis to a (Switzerland-based) proxy|structure|0-1|-|
+|- firstName|-|text|*|-|
+|- lastName|-|text|*|-|
+|- swissZipCode|-|4 digit # as text|1|-|
+|- town|location of the sender address|text|1|-|
+|- canton|-|one of the official abbreviations `AG`, `AR`...`ZG`, `ZH`|0-1|-|
+|- phoneNumber|-|text|0-1|-|
+|- emailAddress|-|text (valid email format)|0-1|-|
+|specialDeliveryType|signifies shipment as return or cancellation|`RETURN`/`CANCELLATION`|0-1|-|
+|affectedDelivery|reference to shipment being returned or cancelled|structure|0-1|-|
+|- sourceSystemId|`BUR`/`DFLID`/`DIGIFLUX`|text|1|-|
+|- id|the if of the affected shipment|text|1|-|
 
 
 \* if `shippedFromAddress` or `shippedToAddress` are used to specify, respectively, the following conditions apply:
@@ -257,6 +269,7 @@ Delivery amounts have to be classified with a unit for mass, volume or countable
 
 
 Canton
+
 [ AG, AI, AR, BE, BL, BS, FR, GE, GL, GR, JU, LU, NE, NW, OW, SG, SH, SO, SZ, TG, TI, UR, VD, VS, ZG, ZH ]
 
 Country
