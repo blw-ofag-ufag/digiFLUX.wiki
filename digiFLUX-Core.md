@@ -280,7 +280,3 @@ The applicable transaction unit for a specific product is specified in its entry
 > For trade products (products sold in containers such as bottles or bags and labelled with a GTIN bar code) the product definition contains information about the contents. If a vendor sells e. g. two 3.5 liter bottles of a specific plant protection product, the recipient's inventory of said product will be increased by 7 liters.
 
 
-
-### Note
-To determine a recipient's BUR number, they can consult the [Business and Enterprise Register](https://www.bfs.admin.ch/bfs/en/home/registers/enterprise-register/business-enterprise-register.html) provided by the Federal Statistical Office. You can apply to use their API to submit queries or obtain data in xml format. For details see the [BURWeb page](https://www.bfs.admin.ch/bfs/de/home/register/unternehmensregister/betriebs-unternehmensregister/burweb.html#1561454613).
-
