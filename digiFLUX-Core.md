@@ -2,7 +2,13 @@
 
 ## access to digiFLUX
 
-Access to the digiFLUX portal and its API is granted via the [Agate IAM](https://www.blw.admin.ch/de/anwendung-agate). For all calls mentioned below the base URL is thus https://agate.ch/.
+To use the digiFLUX API third parties need to [order a technical user via the digiFLUX support portal](https://blw-ofag-ufag.atlassian.net/servicedesk/customer/portal/42/group/81/create/144). This technical user will be granted read and write access rights to all of the stocks (locations) the company has registered in digiFLUX. The tech user is used to authenticate the third party system.
+Once the third party system has obtained a valid access token, it can call any of the digiFLUX API services. digiFLUX uses the [Agate IAM](https://www.blw.admin.ch/de/anwendung-agate) for identity and access management.
+
+As an example, to submit shipments the comminication between the different systems will typically look like this:
+![Third party system authenticating itself and then calling digiFLUX repeatedly](https://github.com/blw-ofag-ufag/digiFLUX/blob/main/resources/activity%20diagram%20report%20delivieries%20via%20API.png)
+
+## Base URLs
 
 ## identifiers for digiFLUX entities
 
