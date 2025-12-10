@@ -14,6 +14,17 @@ As an example, to submit shipments the comminication between the different syste
 
 # Supporting documentation
 
+* [link to openapi file for shipments](https://rf-vp.agate.ch/digiflux/core/transactions/q/publicapi)
+* [link to openapi file for stocks](https://rf-vp.agate.ch/digiflux/core/stocks/q/publicapi)
+* [Swagger documentation of shipments API services](https://app.swaggerhub.com/apis/blwadminch/digiflux-trans-api/0.1)
+* [Swagger documentation of stocks API services](https://app.swaggerhub.com/apis/blwadminch/digiflux-stocks-api/1.0.0)
+* presentation "Usage of digiFLUX API (PDF)"
+* presentation "Liefermeldung via Dateiupload (PDF, currently only available in German, introduces the shipment process from a business perspective and describes how to submit shipment notifications via file upload. The file upload template uses the same attribute names, therefore presentation should also be informative for anyone using the API"
+* [sample shell script to submit, accept and check shipment](https://github.com/blw-ofag-ufag/digiFLUX/blob/main/resources/digiFLUX_API_stocks_testscript_1_0.sh)
+* [sample shell script to obtain the dflid of a stock](https://github.com/blw-ofag-ufag/digiFLUX/blob/main/resources/digiFLUX_API_stocks_testscript_1_0.sh)
+
+
+
 
 ## identifiers for digiFLUX entities
 
