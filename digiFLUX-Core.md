@@ -262,7 +262,6 @@ To obtain the details of a shipment via the API, use `GET {{baseUrl}}/digiflux/c
 * FARM_MANURE_RECYCLING
 * FEEDSTUFF
 * TRADE_PRODUCT _(for products identified by their GTIN)_
-* DRESSED_SEED _(currently not in use)_
 
 **unit** (of delivered quantities)
 Delivery amounts have to be classified with a unit for mass, volume or countable entities. The following units are permissible:
