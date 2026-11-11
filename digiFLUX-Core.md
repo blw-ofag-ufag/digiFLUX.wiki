@@ -10,7 +10,7 @@ As an example, to submit shipments the comminication between the different syste
 
 ## Base URLs
 * for tech user authentication: https://idp-rf.agate.ch/auth/realms/agate/protocol/openid-connect/token
-* for digiFLUX API calls: https://wsg.isceco.admin.ch/agriculture/
+* for digiFLUX API calls: https://wsg.isceco.admin.ch/agriculture/ 
 
 ## Supporting documentation
 
